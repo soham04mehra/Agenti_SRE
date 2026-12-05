@@ -40,3 +40,5 @@ class IncidentState(TypedDict):
     status: IncidentStatus                      # "investigating", "resolved", "insufficient_evidence", "unresolved_conflict", "failed"
     degraded: bool                              # True if one or more diagnostic sources were unavailable
     final_report: Optional[Dict[str, Any]]      # Final generated Root Cause Analysis report
+    llm_initial_suspicions: List[str]           # LLM's initial hypotheses from alert text alone, before tools run
+    llm_generated: bool                         # True if final report narrative was written by LLM

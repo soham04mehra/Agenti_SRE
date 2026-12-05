@@ -1,30 +1,122 @@
+import json
 from typing import Dict, Any
+from langchain_core.prompts import ChatPromptTemplate
 from agent.state import IncidentState
 from agent.confidence import evaluate_all_hypotheses
 from agent.llm import llm
 from agent.citation import CitationRecord
 from tools.registry import execute_tool_by_name
 
-def understand_incident(state: IncidentState) -> Dict[str, Any]:
-    """Node 1: Parse raw incident description into structured fields."""
-    desc = state.get("raw_description", "")
-    
-    affected_service = state.get("affected_service")
-    if not affected_service:
-        if "payment" in desc.lower():
-            affected_service = "payment_service"
-        elif "order" in desc.lower():
-            affected_service = "order_service"
-        else:
-            affected_service = "payment_service"
+# === UNDERSTAND_PROMPT ===
+UNDERSTAND_PROMPT = ChatPromptTemplate.from_messages([
+    ("system", """You are an expert SRE (Site Reliability Engineer) triaging a production incident.
 
-    return {
-        "affected_service": affected_service,
-        "symptom": state.get("symptom") or "High error rate / performance degradation detected",
-        "severity": state.get("severity") or "HIGH",
-        "status": "investigating",
-        "degraded": state.get("degraded", False)
-    }
+Analyze the raw incident alert and extract structured information.
+
+The only known services are: payment_service, order_service.
+If the alert doesn't clearly match order_service, default to payment_service.
+
+Respond with ONLY a valid JSON object. No explanation, no markdown, no preamble.
+
+{{
+  "affected_service": "payment_service" or "order_service",
+  "symptom": "one concise sentence describing the observed symptom",
+  "severity": "LOW" or "MEDIUM" or "HIGH" or "CRITICAL",
+  "suspected_causes": ["up to 3 short strings of what might be wrong based on the alert text alone"]
+}}"""),
+    ("human", "Raw incident alert:\n{raw_description}")
+])
+
+# === REPORT_PROMPT ===
+REPORT_PROMPT = ChatPromptTemplate.from_messages([
+    ("system", """You are a senior SRE writing a production incident Root Cause Analysis report.
+
+You will be given:
+- The incident description
+- The confirmed root cause (or reason for abstention)
+- The evidence gathered (supporting and contradicting)
+- The confidence score (0.0 to 1.0)
+- The LLM's initial suspicions from alert triage
+
+Write a concise, technically precise RCA report. Use plain engineering language.
+
+Respond with ONLY a valid JSON object:
+{{
+  "executive_summary": "2-3 sentences. What broke, why, and what the blast radius was.",
+  "root_cause_explanation": "3-5 sentences. Technical explanation of the confirmed root cause with specific references to the evidence.",
+  "contributing_factors": ["list of 2-4 strings, each a contributing factor or observation from evidence"],
+  "recommended_actions": [
+    "Specific action 1 with concrete detail (e.g. scale max_connections from 10 to 50 in db config)",
+    "Specific action 2",
+    "Specific action 3"
+  ],
+  "prevention": "1-2 sentences on how to prevent this class of incident in future."
+}}
+
+Be specific. Reference actual metric values and log messages from the evidence. Do not be generic."""),
+    ("human", """Incident: {incident_description}
+
+Status: {status}
+Confidence Score: {confidence_score}
+Confirmed Root Cause: {root_cause_id}
+
+Initial LLM Suspicions at triage: {llm_suspicions}
+
+Supporting Evidence:
+{supporting_evidence}
+
+Contradicting Evidence:
+{contradicting_evidence}""")
+])
+
+def understand_incident(state: IncidentState) -> Dict[str, Any]:
+    """Node 1: Parse raw incident description into structured fields using LLM with rule-based fallback."""
+    desc = state.get("raw_description", "")
+
+    # Invoke the LLM to extract structured incident triage fields
+    try:
+        chain = UNDERSTAND_PROMPT | llm
+        response = chain.invoke({"raw_description": desc})
+
+        # Strip markdown code fences if the model wraps the JSON response
+        content = response.content.strip()
+        if content.startswith("```"):
+            content = content.split("```")[1]
+            if content.startswith("json"):
+                content = content[4:]
+        content = content.strip()
+
+        parsed = json.loads(content)
+
+        return {
+            "affected_service": parsed.get("affected_service", "payment_service"),
+            "symptom": parsed.get("symptom", desc[:120]),
+            "severity": parsed.get("severity", "HIGH"),
+            "llm_initial_suspicions": parsed.get("suspected_causes", []),
+            "status": "investigating",
+            "degraded": state.get("degraded", False)
+        }
+
+    except Exception as e:
+        # Fall back to deterministic keyword matching if LLM call or JSON parsing fails
+        print(f"[understand_incident] LLM unavailable: {e}, falling back to rules")
+        affected_service = state.get("affected_service")
+        if not affected_service:
+            if "payment" in desc.lower():
+                affected_service = "payment_service"
+            elif "order" in desc.lower():
+                affected_service = "order_service"
+            else:
+                affected_service = "payment_service"
+
+        return {
+            "affected_service": affected_service,
+            "symptom": state.get("symptom") or "High error rate / performance degradation detected",
+            "severity": state.get("severity") or "HIGH",
+            "llm_initial_suspicions": [],
+            "status": "investigating",
+            "degraded": state.get("degraded", False)
+        }
 
 def plan_investigation(state: IncidentState) -> Dict[str, Any]:
     """Node 2: Formulate hypotheses and select diagnostic tool calls."""
@@ -408,7 +500,7 @@ def evaluate_confidence_node(state: IncidentState) -> Dict[str, Any]:
     }
 
 def generate_report(state: IncidentState) -> Dict[str, Any]:
-    """Node 6: Produce evidence-backed RCA report with explicit status schemas."""
+    """Node 6: Produce evidence-backed RCA report with LLM-generated narrative and template fallback."""
     status = state.get("status")
     best_score = state.get("confidence_score", 0.0)
     hypotheses = state.get("hypotheses", [])
@@ -421,8 +513,18 @@ def generate_report(state: IncidentState) -> Dict[str, Any]:
     contradicting = [e for e in evidence if e.get("classification") == "contradicts"]
     evidence_by_source = CitationRecord.group_by_source_type(evidence)
 
+    # Format evidence items for the LLM prompt, capped at 10 items
+    def fmt_evidence(ev_list):
+        if not ev_list:
+            return "None"
+        return "\n".join(
+            f"- [{e.get('hypothesis_id')}] {e.get('summary')} (source: {e.get('source', 'unknown')})"
+            for e in ev_list[:10]
+        )
+
+    # Build the deterministic report skeleton based on terminal status
     if status == "insufficient_evidence":
-        report = {
+        base_report = {
             "title": "Incident Investigation Report - Insufficient Evidence",
             "status": "INSUFFICIENT_EVIDENCE",
             "confidence_score": best_score,
@@ -432,9 +534,10 @@ def generate_report(state: IncidentState) -> Dict[str, Any]:
             "evidence_by_source": evidence_by_source,
             "degraded": degraded
         }
+        rc_id = "insufficient_evidence"
     elif status == "unresolved_conflict":
         conflict_target = top_hypo.get("title") if top_hypo else "system components"
-        report = {
+        base_report = {
             "title": "Incident Investigation Report - Unresolved Contradiction",
             "status": "UNRESOLVED_CONFLICT",
             "confidence_score": best_score,
@@ -445,16 +548,20 @@ def generate_report(state: IncidentState) -> Dict[str, Any]:
             "evidence_by_source": evidence_by_source,
             "degraded": degraded
         }
+        rc_id = f"unresolved_conflict:{top_hypo.get('id') if top_hypo else 'unknown'}"
     elif status == "failed":
-        report = {
-            "title": "Incident Investigation Report - System Failure",
-            "status": "FAILED",
-            "confidence_score": 0.0,
-            "root_cause_summary": "Diagnostic investigation halted due to system or tool infrastructure failure.",
-            "recommended_actions": ["Verify observability tool agents, network reachability, and rerun investigation."],
-            "evidence": evidence,
-            "evidence_by_source": evidence_by_source,
-            "degraded": True
+        # Return immediately on failed investigations without calling the LLM
+        return {
+            "final_report": {
+                "title": "Incident Investigation Report - System Failure",
+                "status": "FAILED",
+                "confidence_score": 0.0,
+                "root_cause_summary": "Diagnostic investigation halted due to system or tool infrastructure failure.",
+                "recommended_actions": ["Verify observability tool agents, network reachability, and rerun investigation."],
+                "evidence": evidence,
+                "evidence_by_source": evidence_by_source,
+                "degraded": True
+            }
         }
     else:
         # "resolved" or legacy "sufficient_confidence"
@@ -464,7 +571,7 @@ def generate_report(state: IncidentState) -> Dict[str, Any]:
         if len(supported_hypos) > 1:
             rc_ids = [h.get("id") for h in supported_hypos]
             titles = [h.get("title") for h in supported_hypos]
-            report = {
+            base_report = {
                 "title": f"Root Cause Analysis - Concurrent Faults Detected ({', '.join(titles)})",
                 "status": "RESOLVED",
                 "is_multi_cause": True,
@@ -477,9 +584,10 @@ def generate_report(state: IncidentState) -> Dict[str, Any]:
                 "recommended_actions": ["Address concurrent faults simultaneously: review recent deployment rollback and scale connection pool."],
                 "degraded": degraded
             }
+            rc_id = ", ".join(rc_ids)
         else:
             rc_id = top_hypo.get("id") if top_hypo else "unknown"
-            report = {
+            base_report = {
                 "title": f"Root Cause Analysis - {top_hypo.get('title') if top_hypo else 'Unknown'}",
                 "status": "RESOLVED",
                 "is_multi_cause": False,
@@ -492,6 +600,50 @@ def generate_report(state: IncidentState) -> Dict[str, Any]:
                 "degraded": degraded
             }
 
+    # Invoke the LLM to write a grounded narrative on top of the deterministic skeleton
+    try:
+        chain = REPORT_PROMPT | llm
+        response = chain.invoke({
+            "incident_description": state.get("raw_description", ""),
+            "status": (status or "unknown").upper(),
+            "confidence_score": f"{best_score:.2f}",
+            "root_cause_id": rc_id,
+            "llm_suspicions": json.dumps(state.get("llm_initial_suspicions", [])),
+            "supporting_evidence": fmt_evidence(supporting),
+            "contradicting_evidence": fmt_evidence(contradicting)
+        })
+
+        # Strip markdown code fences if the model wraps the JSON response
+        content = response.content.strip()
+        if content.startswith("```"):
+            content = content.split("```")[1]
+            if content.startswith("json"):
+                content = content[4:]
+        content = content.strip()
+
+        llm_narrative = json.loads(content)
+
+        # Merge LLM narrative fields into the deterministic skeleton
+        base_report["executive_summary"] = llm_narrative.get("executive_summary", "")
+        base_report["root_cause_explanation"] = llm_narrative.get("root_cause_explanation", "")
+        base_report["contributing_factors"] = llm_narrative.get("contributing_factors", [])
+        base_report["recommended_actions"] = llm_narrative.get("recommended_actions", [])
+        base_report["prevention"] = llm_narrative.get("prevention", "")
+        base_report["llm_generated"] = True
+
+    except Exception as e:
+        # Fall back to template values if LLM call or JSON parsing fails
+        print(f"[generate_report] LLM unavailable: {e}, using template fallback")
+        base_report["root_cause_summary"] = (
+            f"Confirmed Root Cause: {rc_id}" if status == "resolved"
+            else f"Investigation status: {status}"
+        )
+        base_report["recommended_actions"] = [
+            "Review telemetry evidence and apply targeted remediation",
+            "Engage on-call SRE for manual triage if conflict persists"
+        ]
+        base_report["llm_generated"] = False
+
     return {
-        "final_report": report
+        "final_report": base_report
     }
