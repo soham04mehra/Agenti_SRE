@@ -1,0 +1,152 @@
+[
+  {
+    "id": "p01",
+    "level": "INFO",
+    "message": "All 10 SQL client slots are currently occupied; incoming checkout thread waiting on pool",
+    "expected_hypothesis": "db_pool_exhaustion"
+  },
+  {
+    "id": "p02",
+    "level": "WARNING",
+    "message": "PostgreSQL connection lease acquisition stalled after 5000ms, 10/10 active sockets",
+    "expected_hypothesis": "db_pool_exhaustion"
+  },
+  {
+    "id": "p03",
+    "level": "ERROR",
+    "message": "Unable to borrow database handle from pool: capacity 10 reached for req_a1b2c3d4",
+    "expected_hypothesis": "db_pool_exhaustion"
+  },
+  {
+    "id": "p04",
+    "level": "ERROR",
+    "message": "Postgres pool saturated with 18 queued callers waiting for a free DB connection",
+    "expected_hypothesis": "db_pool_exhaustion"
+  },
+  {
+    "id": "p05",
+    "level": "WARNING",
+    "message": "Relational store connection wait queue overflowed while 10 workers hold open sessions",
+    "expected_hypothesis": "db_pool_exhaustion"
+  },
+  {
+    "id": "p06",
+    "level": "ERROR",
+    "message": "External card processor failed to respond within 30s deadline for tx_99aa11bb",
+    "expected_hypothesis": "downstream_timeout"
+  },
+  {
+    "id": "p07",
+    "level": "WARNING",
+    "message": "Upstream bank gateway socket read hung for 28500ms before aborting",
+    "expected_hypothesis": "downstream_timeout"
+  },
+  {
+    "id": "p08",
+    "level": "ERROR",
+    "message": "Third-party payment provider RPC exceeded 25000ms SLA threshold",
+    "expected_hypothesis": "downstream_timeout"
+  },
+  {
+    "id": "p09",
+    "level": "INFO",
+    "message": "Retrying stalled HTTP POST to remote acquirer API after 30000ms silence",
+    "expected_hypothesis": "downstream_timeout"
+  },
+  {
+    "id": "p10",
+    "level": "ERROR",
+    "message": "Partner settlement endpoint failed waiting on TLS response bytes from remote bank",
+    "expected_hypothesis": "downstream_timeout"
+  },
+  {
+    "id": "p11",
+    "level": "WARNING",
+    "message": "Worker process resident memory climbed to 1920MB with GC thrashing",
+    "expected_hypothesis": "memory_leak"
+  },
+  {
+    "id": "p12",
+    "level": "ERROR",
+    "message": "Process OOM killer risk: worker RSS at 1980MB and objects not reclaiming after requests",
+    "expected_hypothesis": "memory_leak"
+  },
+  {
+    "id": "p13",
+    "level": "INFO",
+    "message": "Profiler noted 420MB/hour steady object retention in payment session cache",
+    "expected_hypothesis": "memory_leak"
+  },
+  {
+    "id": "p14",
+    "level": "WARNING",
+    "message": "Container RAM consumption crossed 93% of 2048MB limit without dropping",
+    "expected_hypothesis": "memory_leak"
+  },
+  {
+    "id": "p15",
+    "level": "ERROR",
+    "message": "OutOfMemory pressure: allocation failed for 64MB buffer, 1940MB held by unfreed sessions",
+    "expected_hypothesis": "memory_leak"
+  },
+  {
+    "id": "p16",
+    "level": "ERROR",
+    "message": "Startup config check failed after release v2.4.1: malformed gateway hostname",
+    "expected_hypothesis": "bad_deployment"
+  },
+  {
+    "id": "p17",
+    "level": "ERROR",
+    "message": "All payment requests failing since deploy v2.4.1 pushed unreachable endpoint setting",
+    "expected_hypothesis": "bad_deployment"
+  },
+  {
+    "id": "p18",
+    "level": "WARNING",
+    "message": "Rollout v2.4.1 introduced broken environment variable for payment gateway address",
+    "expected_hypothesis": "bad_deployment"
+  },
+  {
+    "id": "p19",
+    "level": "INFO",
+    "message": "CI/CD release v2.4.1 applied new PAYMENT_GATEWAY_URL pointing to non-existent host",
+    "expected_hypothesis": "bad_deployment"
+  },
+  {
+    "id": "p20",
+    "level": "ERROR",
+    "message": "Post-deploy regression: version v2.4.1 routes traffic to unresolvable port 9999",
+    "expected_hypothesis": "bad_deployment"
+  },
+  {
+    "id": "n01",
+    "level": "INFO",
+    "message": "Healthcheck ping /health returned 200 OK in 2ms",
+    "expected_hypothesis": "irrelevant"
+  },
+  {
+    "id": "n02",
+    "level": "INFO",
+    "message": "Scheduled metrics flush completed for payment_service",
+    "expected_hypothesis": "irrelevant"
+  },
+  {
+    "id": "n03",
+    "level": "WARNING",
+    "message": "Benign cache miss for promo_banner_v1, falling back to default banner",
+    "expected_hypothesis": "irrelevant"
+  },
+  {
+    "id": "n04",
+    "level": "INFO",
+    "message": "User usr_88776655 logged out cleanly",
+    "expected_hypothesis": "irrelevant"
+  },
+  {
+    "id": "n05",
+    "level": "INFO",
+    "message": "Background currency rate refresh finished in 14ms",
+    "expected_hypothesis": "irrelevant"
+  }
+]
