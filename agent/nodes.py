@@ -174,7 +174,13 @@ def execute_tools(state: IncidentState) -> Dict[str, Any]:
                 query = "timeout"
             output = execute_tool_by_name(tool_name, query=query, service_name=service_name)
         elif tool_name == "retrieve_similar_incidents":
-            output = execute_tool_by_name(tool_name, query=state.get("symptom", "service error"))
+            hypotheses = state.get("hypotheses", [])
+            top_hyp = max(hypotheses, key=lambda h: h.get("confidence_score", 0.0), default=None)
+            if top_hyp and top_hyp.get("confidence_score", 0.0) > 0:
+                hint = f"{top_hyp.get('id', '')} {state.get('symptom', '')}".strip()
+            else:
+                hint = state.get("symptom") or state.get("raw_description") or "service error"
+            output = execute_tool_by_name(tool_name, query=hint)
         else:
             output = {"status": "skipped"}
 
