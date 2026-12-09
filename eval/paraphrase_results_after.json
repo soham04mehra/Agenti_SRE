@@ -1,0 +1,10 @@
+{
+  "mode": "llm",
+  "total_signal_lines": 20,
+  "noise_lines_per_run": 5,
+  "correct_citations_found": 20,
+  "false_citations_added": 0,
+  "dropped_judgments": 0,
+  "llm_judgment_used": true,
+  "average_latency_sec": 5.8436
+}
