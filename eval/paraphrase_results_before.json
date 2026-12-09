@@ -1,0 +1,10 @@
+{
+  "mode": "rules",
+  "total_signal_lines": 20,
+  "noise_lines_per_run": 5,
+  "correct_citations_found": 0,
+  "false_citations_added": 0,
+  "dropped_judgments": 0,
+  "llm_judgment_used": false,
+  "average_latency_sec": 0.0001
+}
