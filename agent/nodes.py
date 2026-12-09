@@ -1,11 +1,25 @@
 import json
+import logging
 from typing import Dict, Any
 from langchain_core.prompts import ChatPromptTemplate
 from agent.state import IncidentState
 from agent.confidence import evaluate_all_hypotheses
 from agent.llm import llm
 from agent.citation import CitationRecord
+from agent.hypotheses import HYPOTHESES
+from agent.judgment import (
+    build_citations,
+    build_evidence_index,
+    deployment_items,
+    group_into_templates,
+    judge_evidence,
+    load_metric_baseline,
+    metric_items,
+    rank_templates,
+)
 from tools.registry import execute_tool_by_name
+
+logger = logging.getLogger(__name__)
 
 # === UNDERSTAND_PROMPT ===
 UNDERSTAND_PROMPT = ChatPromptTemplate.from_messages([
@@ -199,11 +213,8 @@ def execute_tools(state: IncidentState) -> Dict[str, Any]:
         "degraded": degraded
     }
 
-def observe_evidence(state: IncidentState) -> Dict[str, Any]:
-    """
-    Node 4: Inspects real diagnostic tool outputs from raw_data_refs.
-    Extracts tamper-evident supporting and contradicting citations with SHA-256 hashes.
-    """
+def _observe_evidence_rules(state: IncidentState) -> Dict[str, Any]:
+    """Rule-based fallback for extracting citations from diagnostic tool outputs."""
     evidence = list(state.get("evidence", []))
     existing_summaries = {e.get("summary") for e in evidence}
     raw_data_refs = state.get("raw_data_refs", [])
@@ -453,6 +464,60 @@ def observe_evidence(state: IncidentState) -> Dict[str, Any]:
     return {
         "evidence": evidence
     }
+
+
+def _collect_tool_inputs(raw_data_refs: list[dict]) -> tuple[list[dict], dict, list[dict]]:
+    """Extract raw log entries, metrics dict, and deployment records from tool outputs."""
+    log_entries: list[dict] = []
+    metrics_data: dict = {}
+    deployments: list[dict] = []
+
+    for ref in raw_data_refs:
+        tool_name = ref.get("tool")
+        output = ref.get("output", {})
+        if not isinstance(output, dict) or output.get("status") != "success":
+            continue
+        if tool_name == "fetch_logs":
+            log_entries.extend(output.get("all_entries") if "all_entries" in output else output.get("logs", []))
+        elif tool_name == "query_metrics":
+            metrics_data = output.get("metrics", {})
+        elif tool_name == "get_deployments":
+            deployments.extend(output.get("deployments", []))
+    return log_entries, metrics_data, deployments
+
+
+def observe_evidence(state: IncidentState) -> Dict[str, Any]:
+    """Node 4: Build an evidence index from tool outputs and judge with one LLM call."""
+    raw_data_refs = state.get("raw_data_refs", [])
+    log_entries, metrics_data, deployments = _collect_tool_inputs(raw_data_refs)
+    service_name = state.get("affected_service") or "payment_service"
+
+    ranked = rank_templates(group_into_templates(log_entries))
+    metrics_list = metric_items(metrics_data, load_metric_baseline())
+    dep_list = deployment_items(deployments)
+    index = build_evidence_index(ranked, metrics_list, dep_list, service_name=service_name)
+
+    existing = list(state.get("evidence", []))
+    prior_drops = int(state.get("dropped_judgments", 0))
+    if not index:
+        return {"evidence": existing, "llm_judgment_used": False, "dropped_judgments": prior_drops}
+
+    try:
+        judgments = judge_evidence(index, HYPOTHESES)
+        new_citations, dropped = build_citations(judgments, index)
+        seen = {(e.get("source"), e.get("snippet"), e.get("hypothesis_id"), e.get("classification")) for e in existing}
+        for cit in new_citations:
+            key = (cit.get("source"), cit.get("snippet"), cit.get("hypothesis_id"), cit.get("classification"))
+            if key not in seen:
+                existing.append(cit)
+                seen.add(key)
+        return {"evidence": existing, "llm_judgment_used": True, "dropped_judgments": prior_drops + dropped}
+    except Exception as exc:
+        logger.warning("LLM judgment failed, falling back to rules: %s", exc)
+        fallback = _observe_evidence_rules(state)
+        fallback["llm_judgment_used"] = False
+        fallback["dropped_judgments"] = prior_drops
+        return fallback
 
 def evaluate_confidence_node(state: IncidentState) -> Dict[str, Any]:
     """Node 5: Pure Python calculation of deterministic confidence score and state transition."""
