@@ -1,5 +1,8 @@
 import os
+from dotenv import load_dotenv
 from langchain_openai import ChatOpenAI
+
+load_dotenv()
 
 # Shared LLM instance for SRE reasoning
 # Supports GROQ_API_KEY, GOOGLE_API_KEY (Gemini), and OPENAI_API_KEY with automatic fallbacks

@@ -5,6 +5,7 @@ from datetime import datetime, timezone
 from pathlib import Path
 from typing import Dict, Any, Optional
 
+from contextlib import asynccontextmanager
 from fastapi import FastAPI, HTTPException, BackgroundTasks
 from fastapi.middleware.cors import CORSMiddleware
 from fastapi.staticfiles import StaticFiles
@@ -12,9 +13,9 @@ from fastapi.responses import FileResponse
 from pydantic import BaseModel
 
 from config import BASE_DIR, LOGS_DIR, DATA_DIR
-from agent.graph import incident_agent_app
+from agent.graph import run_investigation
+from agent.observability import shutdown_langfuse
 from database.repository import save_incident_state, get_incident_state
-from eval.evaluate import evaluate_agent_benchmark
 from services.payment_service import PaymentService
 
 def setup_telemetry_for_request(description: str):
@@ -96,11 +97,19 @@ def setup_telemetry_for_request(description: str):
         except Exception:
             pass
 
+@asynccontextmanager
+async def lifespan(app: FastAPI):
+    """Manage FastAPI startup and graceful Langfuse shutdown."""
+    yield
+    shutdown_langfuse()
+
+
 # Initialize FastAPI App
 app = FastAPI(
     title="AI Incident Investigation & Recommendation Agent API",
     description="Agentic SRE Decision-Support System powered by LangGraph, MCP Tools & Deterministic Confidence Evaluation",
-    version="1.0.0"
+    version="1.0.0",
+    lifespan=lifespan,
 )
 
 # Enable CORS for web frontend
@@ -117,6 +126,8 @@ class IncidentRequest(BaseModel):
     raw_description: str
     affected_service: Optional[str] = None
     severity: Optional[str] = "HIGH"
+    user_id: Optional[str] = None
+    session_id: Optional[str] = None
 
 # API Endpoints
 
@@ -168,7 +179,12 @@ def investigate_incident(req: IncidentRequest):
 
     # Execute LangGraph workflow loop
     try:
-        final_state = incident_agent_app.invoke(initial_state)
+        final_state = run_investigation(
+            initial_state,
+            source="api",
+            user_id=req.user_id,
+            session_id=req.session_id,
+        )
         save_incident_state(final_state)
         return final_state
     except Exception as e:

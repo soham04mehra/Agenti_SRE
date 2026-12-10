@@ -1,5 +1,5 @@
 import json
-from agent.graph import incident_agent_app
+from agent.graph import run_investigation
 
 # Initial input state for test incident
 initial_state = {
@@ -25,7 +25,7 @@ initial_state = {
 }
 
 print("🚀 Starting LangGraph Agent Investigation Loop...")
-final_output = incident_agent_app.invoke(initial_state)
+final_output = run_investigation(initial_state, source="cli", flush=True)
 
 print("\n================ FINAL INCIDENT STATE ================")
 print(f"Status: {final_output.get('status')}")
