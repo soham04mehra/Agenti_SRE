@@ -1,0 +1,8 @@
+{
+  "has_bad_deployment": true,
+  "version": "v2026.12.11-141",
+  "changes": "Promoted production routing target #23",
+  "config_diff": {
+    "EDGE_TARGET_URI": "http://bad-node-23.payments.invalid:8423"
+  }
+}

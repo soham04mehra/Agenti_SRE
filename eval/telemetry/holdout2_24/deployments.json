@@ -1,0 +1,8 @@
+{
+  "has_bad_deployment": true,
+  "version": "v2026.12.11-142",
+  "changes": "Promoted production routing target #24",
+  "config_diff": {
+    "SETTLEMENT_URI": "http://bad-node-24.payments.invalid:8424"
+  }
+}

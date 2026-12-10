@@ -1,0 +1,17 @@
+{
+  "scenario_id": "holdout2_17",
+  "expected_evidence": [
+    "[node-17] [runtime-mem] pod=pay-worker-11 rss=1890MiB cap=2048MiB gc_pause=390ms freed=0B",
+    "[node-17] [watchdog] uncollected cache slabs consumed >91% container RAM budget",
+    "error_rate=0.07",
+    "latency_ms=1003.0",
+    "memory_usage_mb=1959.0"
+  ],
+  "expected_evidence_ids": [
+    "L1",
+    "L2",
+    "M1",
+    "M2",
+    "M3"
+  ]
+}

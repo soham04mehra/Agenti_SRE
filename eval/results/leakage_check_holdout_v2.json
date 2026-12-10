@@ -1,0 +1,14 @@
+{
+  "reference_files": [
+    "eval/dev_set.json",
+    "eval/holdout_set.json"
+  ],
+  "target_file": "eval/holdout_v2.json",
+  "reference_count": 45,
+  "target_count": 30,
+  "pairs_checked": 1350,
+  "flagged_pair_count": 0,
+  "flagged_target_scenario_count": 0,
+  "reason_counts": {},
+  "flagged_pairs": []
+}

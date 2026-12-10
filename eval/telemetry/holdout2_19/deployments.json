@@ -1,0 +1,8 @@
+{
+  "has_bad_deployment": true,
+  "version": "v2026.12.11-137",
+  "changes": "Promoted production routing target #19",
+  "config_diff": {
+    "CARD_AUTH_ENDPOINT": "http://bad-node-19.payments.invalid:8419"
+  }
+}

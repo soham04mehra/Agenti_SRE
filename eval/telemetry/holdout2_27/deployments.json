@@ -1,0 +1,6 @@
+{
+  "has_bad_deployment": true,
+  "version": "v2026.12.11-027-s27",
+  "changes": "Refactored internal README runbook and alerting comments (ref #27)",
+  "config_diff": {}
+}

@@ -1,0 +1,17 @@
+{
+  "scenario_id": "holdout2_18",
+  "expected_evidence": [
+    "[node-18] Allocated object count grew linearly over 6 hours to 1960MB resident out of 2048MB ceiling.",
+    "[node-18] Frequent stop-the-world compaction cycles degraded response speed while RAM stayed pinned high.",
+    "error_rate=0.08",
+    "latency_ms=1012.0",
+    "memory_usage_mb=1966.0"
+  ],
+  "expected_evidence_ids": [
+    "L2",
+    "L3",
+    "M1",
+    "M2",
+    "M3"
+  ]
+}

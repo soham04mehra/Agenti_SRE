@@ -1,0 +1,4 @@
+{"timestamp": "2026-12-11T11:24:00Z", "service": "payment_service", "level": "INFO", "message": "tls-watch: internal webhook certificate expires in 58 days"}
+{"timestamp": "2026-12-11T11:24:19Z", "service": "payment_service", "level": "ERROR", "message": "[node-12] [partner-link] acquirer-apac tcp read hung past 27300ms budget; peer silent"}
+{"timestamp": "2026-12-11T11:24:38Z", "service": "payment_service", "level": "WARNING", "message": "[node-12] [card-auth] remote authorization channel failed to acknowledge frame"}
+{"timestamp": "2026-12-11T11:24:57Z", "service": "payment_service", "level": "INFO", "message": "audit-shipper: flushed 120 compliance events to cold bucket"}

@@ -1,0 +1,5 @@
+{"timestamp": "2026-12-11T13:40:00Z", "service": "payment_service", "level": "INFO", "message": "tls-watch: internal webhook certificate expires in 58 days"}
+{"timestamp": "2026-12-11T13:40:19Z", "service": "payment_service", "level": "ERROR", "message": "[node-20] Configuration manifest shipped in release v2026.12.11-122 pointed webhook router at dead internal port."}
+{"timestamp": "2026-12-11T13:40:38Z", "service": "payment_service", "level": "WARNING", "message": "[node-20] Zero requests succeeded following rollout due to malformed runtime destination property."}
+{"timestamp": "2026-12-11T13:40:57Z", "service": "payment_service", "level": "INFO", "message": "audit-shipper: flushed 120 compliance events to cold bucket"}
+{"timestamp": "2026-12-11T13:41:16Z", "service": "payment_service", "level": "WARNING", "message": "feature-flags: fallback local snapshot served for promo_banner_v4"}

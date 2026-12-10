@@ -1,0 +1,7 @@
+{
+  "scenario_id": "holdout2_27",
+  "expected_evidence": [
+    "[probe-27] Brief 480ms response bump cleared after single retry; p95 steady at 43ms"
+  ],
+  "expected_evidence_ids": []
+}

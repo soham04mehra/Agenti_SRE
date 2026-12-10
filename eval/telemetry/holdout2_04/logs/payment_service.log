@@ -1,0 +1,4 @@
+{"timestamp": "2026-12-11T09:08:00Z", "service": "payment_service", "level": "INFO", "message": "tls-watch: internal webhook certificate expires in 58 days"}
+{"timestamp": "2026-12-11T09:08:19Z", "service": "payment_service", "level": "ERROR", "message": "[node-04] [pg-proxy] worker-pool-08 timed out after 4480ms acquiring primary DB handle (11/11 pinned)"}
+{"timestamp": "2026-12-11T09:08:38Z", "service": "payment_service", "level": "WARNING", "message": "[node-04] [ledger-writer] backlog=31 transactions queued awaiting free session"}
+{"timestamp": "2026-12-11T09:08:57Z", "service": "payment_service", "level": "INFO", "message": "audit-shipper: flushed 120 compliance events to cold bucket"}

@@ -1,0 +1,6 @@
+{
+  "has_bad_deployment": false,
+  "version": "v2026.12.11-011",
+  "changes": "Routine dependency security patch #11 (no runtime config change)",
+  "config_diff": {}
+}

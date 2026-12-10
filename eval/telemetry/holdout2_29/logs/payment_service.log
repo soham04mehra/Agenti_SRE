@@ -1,0 +1,5 @@
+{"timestamp": "2026-12-11T16:13:00Z", "service": "payment_service", "level": "INFO", "message": "audit-shipper: flushed 120 compliance events to cold bucket"}
+{"timestamp": "2026-12-11T16:13:19Z", "service": "payment_service", "level": "ERROR", "message": "[sql-router] pod-29 waiting callers=21/10 slots err=LEASE_WAIT_TIMEOUT dur=4320ms"}
+{"timestamp": "2026-12-11T16:13:38Z", "service": "payment_service", "level": "ERROR", "message": "[egress-gw] upstream=acquirer-29 elapsed=26200ms status=READ_TIMEOUT"}
+{"timestamp": "2026-12-11T16:13:57Z", "service": "payment_service", "level": "WARNING", "message": "feature-flags: fallback local snapshot served for promo_banner_v4"}
+{"timestamp": "2026-12-11T16:14:16Z", "service": "payment_service", "level": "INFO", "message": "scheduler-cron: nightly reconciliation digest check skipped (off-window)"}

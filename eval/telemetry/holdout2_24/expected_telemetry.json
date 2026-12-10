@@ -1,0 +1,17 @@
+{
+  "scenario_id": "holdout2_24",
+  "expected_evidence": [
+    "[node-24] Transactions started bouncing cleanly right when the new deployment finished rolling out.",
+    "[node-24] Rolled-out settings pointed card clearing to a nonexistent destination hostname.",
+    "error_rate=0.95",
+    "latency_ms=139.0",
+    "SETTLEMENT_URI=http://bad-node-24.payments.invalid:8424"
+  ],
+  "expected_evidence_ids": [
+    "L1",
+    "L2",
+    "M1",
+    "M2",
+    "D1"
+  ]
+}

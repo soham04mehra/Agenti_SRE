@@ -1,0 +1,17 @@
+{
+  "scenario_id": "holdout2_19",
+  "expected_evidence": [
+    "[node-19] [boot-cfg] key=SETTLEMENT_URI val=http://unroutable-acquirer.invalid:8443 err=NXDOMAIN",
+    "[node-19] [traffic-gate] 99% outbound traffic failed immediately after rollout v2026.12.11-119",
+    "error_rate=0.98",
+    "latency_ms=134.0",
+    "CARD_AUTH_ENDPOINT=http://bad-node-19.payments.invalid:8419"
+  ],
+  "expected_evidence_ids": [
+    "L1",
+    "L2",
+    "M1",
+    "M2",
+    "D1"
+  ]
+}

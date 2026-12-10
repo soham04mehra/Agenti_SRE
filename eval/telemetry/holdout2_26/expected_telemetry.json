@@ -1,0 +1,7 @@
+{
+  "scenario_id": "holdout2_26",
+  "expected_evidence": [
+    "[ingress-26] Unclassified HTTP 500 on POST /confirm without upstream cause tag"
+  ],
+  "expected_evidence_ids": []
+}

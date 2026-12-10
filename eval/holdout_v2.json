@@ -1,0 +1,590 @@
+[
+  {
+    "scenario_id": "holdout2_01",
+    "prompt_family": "symptom",
+    "incident_description": "Shoppers see 500 errors after waiting roughly 4 seconds at final order confirmation.",
+    "hidden_ground_truth": "db_pool_exhaustion",
+    "fault_seed": {
+      "fault_type": "db_pool_exhaustion",
+      "service": "payment_service",
+      "style": "syslog_compact",
+      "variant": "hold2_v01_db_pool_exhaustion",
+      "log_variant_idx": 0,
+      "scenario_num": 1
+    },
+    "expected_symptoms": [
+      "4s confirmation stall",
+      "high 500 errors"
+    ],
+    "lineage_id": "lin_holdout2_01"
+  },
+  {
+    "scenario_id": "holdout2_02",
+    "prompt_family": "symptom",
+    "incident_description": "Afternoon traffic surge caused purchase writes to queue until handlers aborted cleanly.",
+    "hidden_ground_truth": "db_pool_exhaustion",
+    "fault_seed": {
+      "fault_type": "db_pool_exhaustion",
+      "service": "payment_service",
+      "style": "audit_narrative",
+      "variant": "hold2_v02_db_pool_exhaustion",
+      "log_variant_idx": 1,
+      "scenario_num": 2
+    },
+    "expected_symptoms": [
+      "queued purchase writes",
+      "handler abort"
+    ],
+    "lineage_id": "lin_holdout2_02"
+  },
+  {
+    "scenario_id": "holdout2_03",
+    "prompt_family": "operational_report",
+    "incident_description": "Worker CPU sits below 15% while checkout latency jumped past 4.3s under heavy write burst.",
+    "hidden_ground_truth": "db_pool_exhaustion",
+    "fault_seed": {
+      "fault_type": "db_pool_exhaustion",
+      "service": "payment_service",
+      "style": "support_ticket",
+      "variant": "hold2_v03_db_pool_exhaustion",
+      "log_variant_idx": 0,
+      "scenario_num": 3
+    },
+    "expected_symptoms": [
+      "low CPU wait",
+      "4.3s write latency"
+    ],
+    "lineage_id": "lin_holdout2_03"
+  },
+  {
+    "scenario_id": "holdout2_04",
+    "prompt_family": "operational_report",
+    "incident_description": "Dashboard tag tweak deployed earlier, now checkout worker p99 sits at 4.5s with high query waits.",
+    "hidden_ground_truth": "db_pool_exhaustion",
+    "fault_seed": {
+      "fault_type": "db_pool_exhaustion",
+      "service": "payment_service",
+      "style": "syslog_compact",
+      "variant": "hold2_v04_db_pool_exhaustion",
+      "include_benign_deploy": true,
+      "benign_idx": 0,
+      "log_variant_idx": 1,
+      "scenario_num": 4
+    },
+    "expected_symptoms": [
+      "misleading deploy",
+      "query queue waits"
+    ],
+    "lineage_id": "lin_holdout2_04"
+  },
+  {
+    "scenario_id": "holdout2_05",
+    "prompt_family": "ambiguous_conflicting",
+    "incident_description": "Alerts split between slow card network and blocked database writers; errors hit 81%.",
+    "hidden_ground_truth": "db_pool_exhaustion",
+    "fault_seed": {
+      "fault_type": "db_pool_exhaustion",
+      "service": "payment_service",
+      "style": "audit_narrative",
+      "variant": "hold2_v05_db_pool_exhaustion",
+      "log_variant_idx": 0,
+      "scenario_num": 5
+    },
+    "expected_symptoms": [
+      "81% error rate",
+      "blocked writers"
+    ],
+    "lineage_id": "lin_holdout2_05"
+  },
+  {
+    "scenario_id": "holdout2_06",
+    "prompt_family": "ambiguous_conflicting",
+    "incident_description": "Customers hit slow failures; unclear if partner bank hung or backend storage queue filled.",
+    "hidden_ground_truth": "db_pool_exhaustion",
+    "fault_seed": {
+      "fault_type": "db_pool_exhaustion",
+      "service": "payment_service",
+      "style": "support_ticket",
+      "variant": "hold2_v06_db_pool_exhaustion",
+      "log_variant_idx": 1,
+      "scenario_num": 6
+    },
+    "expected_symptoms": [
+      "slow failures",
+      "storage queue full"
+    ],
+    "lineage_id": "lin_holdout2_06"
+  },
+  {
+    "scenario_id": "holdout2_07",
+    "prompt_family": "symptom",
+    "incident_description": "Payment confirmation pages spin past 25 seconds before browser sessions give up.",
+    "hidden_ground_truth": "downstream_timeout",
+    "fault_seed": {
+      "fault_type": "downstream_timeout",
+      "service": "payment_service",
+      "style": "audit_narrative",
+      "variant": "hold2_v07_downstream_timeout",
+      "log_variant_idx": 0,
+      "scenario_num": 7
+    },
+    "expected_symptoms": [
+      "25s browser spin",
+      "aborted payments"
+    ],
+    "lineage_id": "lin_holdout2_07"
+  },
+  {
+    "scenario_id": "holdout2_08",
+    "prompt_family": "symptom",
+    "incident_description": "Three quarters of card authorizations fail after half-minute delays with no local crash.",
+    "hidden_ground_truth": "downstream_timeout",
+    "fault_seed": {
+      "fault_type": "downstream_timeout",
+      "service": "payment_service",
+      "style": "support_ticket",
+      "variant": "hold2_v08_downstream_timeout",
+      "log_variant_idx": 1,
+      "scenario_num": 8
+    },
+    "expected_symptoms": [
+      "30s hang",
+      "high failure share"
+    ],
+    "lineage_id": "lin_holdout2_08"
+  },
+  {
+    "scenario_id": "holdout2_09",
+    "prompt_family": "operational_report",
+    "incident_description": "DB leases stay healthy around 3 active, yet overall API RTT ballooned past 24 seconds.",
+    "hidden_ground_truth": "downstream_timeout",
+    "fault_seed": {
+      "fault_type": "downstream_timeout",
+      "service": "payment_service",
+      "style": "syslog_compact",
+      "variant": "hold2_v09_downstream_timeout",
+      "log_variant_idx": 0,
+      "scenario_num": 9
+    },
+    "expected_symptoms": [
+      "healthy DB",
+      "24s API RTT"
+    ],
+    "lineage_id": "lin_holdout2_09"
+  },
+  {
+    "scenario_id": "holdout2_10",
+    "prompt_family": "operational_report",
+    "incident_description": "Log-rotation patch shipped today; meanwhile external acquirer RPC durations crossed 27s.",
+    "hidden_ground_truth": "downstream_timeout",
+    "fault_seed": {
+      "fault_type": "downstream_timeout",
+      "service": "payment_service",
+      "style": "audit_narrative",
+      "variant": "hold2_v10_downstream_timeout",
+      "include_benign_deploy": true,
+      "benign_idx": 1,
+      "log_variant_idx": 1,
+      "scenario_num": 10
+    },
+    "expected_symptoms": [
+      "benign log deploy",
+      "27s external RTT"
+    ],
+    "lineage_id": "lin_holdout2_10"
+  },
+  {
+    "scenario_id": "holdout2_11",
+    "prompt_family": "ambiguous_conflicting",
+    "incident_description": "On-call suspects local connection starvation or remote clearing partner unresponsiveness.",
+    "hidden_ground_truth": "downstream_timeout",
+    "fault_seed": {
+      "fault_type": "downstream_timeout",
+      "service": "payment_service",
+      "style": "support_ticket",
+      "variant": "hold2_v11_downstream_timeout",
+      "log_variant_idx": 0,
+      "scenario_num": 11
+    },
+    "expected_symptoms": [
+      "26s stalls",
+      "normal DB pool"
+    ],
+    "lineage_id": "lin_holdout2_11"
+  },
+  {
+    "scenario_id": "holdout2_12",
+    "prompt_family": "ambiguous_conflicting",
+    "incident_description": "Latency climbed sharply to ~29s right as regional batch sync started; error_rate near 0.79.",
+    "hidden_ground_truth": "downstream_timeout",
+    "fault_seed": {
+      "fault_type": "downstream_timeout",
+      "service": "payment_service",
+      "style": "syslog_compact",
+      "variant": "hold2_v12_downstream_timeout",
+      "log_variant_idx": 1,
+      "scenario_num": 12
+    },
+    "expected_symptoms": [
+      "29s spike",
+      "0.79 error rate"
+    ],
+    "lineage_id": "lin_holdout2_12"
+  },
+  {
+    "scenario_id": "holdout2_13",
+    "prompt_family": "symptom",
+    "incident_description": "API responsiveness degraded steadily over 5 hours with tiny 6% HTTP failures.",
+    "hidden_ground_truth": "memory_leak",
+    "fault_seed": {
+      "fault_type": "memory_leak",
+      "service": "payment_service",
+      "style": "support_ticket",
+      "variant": "hold2_v13_memory_leak",
+      "log_variant_idx": 0,
+      "scenario_num": 13
+    },
+    "expected_symptoms": [
+      "gradual slowdown",
+      "6% HTTP errors"
+    ],
+    "lineage_id": "lin_holdout2_13"
+  },
+  {
+    "scenario_id": "holdout2_14",
+    "prompt_family": "symptom",
+    "incident_description": "Same steady request rate since noon, but checkout replies now take ~900ms vs 45ms baseline.",
+    "hidden_ground_truth": "memory_leak",
+    "fault_seed": {
+      "fault_type": "memory_leak",
+      "service": "payment_service",
+      "style": "syslog_compact",
+      "variant": "hold2_v14_memory_leak",
+      "log_variant_idx": 1,
+      "scenario_num": 14
+    },
+    "expected_symptoms": [
+      "flat QPS",
+      "900ms latency drift"
+    ],
+    "lineage_id": "lin_holdout2_14"
+  },
+  {
+    "scenario_id": "holdout2_15",
+    "prompt_family": "operational_report",
+    "incident_description": "Older worker containers hover near 1.9GB allocated and trigger multi-hundred-ms collector pauses.",
+    "hidden_ground_truth": "memory_leak",
+    "fault_seed": {
+      "fault_type": "memory_leak",
+      "service": "payment_service",
+      "style": "audit_narrative",
+      "variant": "hold2_v15_memory_leak",
+      "log_variant_idx": 0,
+      "scenario_num": 15
+    },
+    "expected_symptoms": [
+      "1.9GB container usage",
+      "collector pauses"
+    ],
+    "lineage_id": "lin_holdout2_15"
+  },
+  {
+    "scenario_id": "holdout2_16",
+    "prompt_family": "operational_report",
+    "incident_description": "Container RSS curve climbed monotonically all afternoon without any corresponding deploy or DB lock.",
+    "hidden_ground_truth": "memory_leak",
+    "fault_seed": {
+      "fault_type": "memory_leak",
+      "service": "payment_service",
+      "style": "support_ticket",
+      "variant": "hold2_v16_memory_leak",
+      "log_variant_idx": 1,
+      "scenario_num": 16
+    },
+    "expected_symptoms": [
+      "monotonic RAM climb",
+      "healthy dependencies"
+    ],
+    "lineage_id": "lin_holdout2_16"
+  },
+  {
+    "scenario_id": "holdout2_17",
+    "prompt_family": "ambiguous_conflicting",
+    "incident_description": "Slow responses ~880ms could stem from bad network peers or worker runtime exhaustion.",
+    "hidden_ground_truth": "memory_leak",
+    "fault_seed": {
+      "fault_type": "memory_leak",
+      "service": "payment_service",
+      "style": "syslog_compact",
+      "variant": "hold2_v17_memory_leak",
+      "log_variant_idx": 0,
+      "scenario_num": 17
+    },
+    "expected_symptoms": [
+      "880ms slowdown",
+      "high RSS"
+    ],
+    "lineage_id": "lin_holdout2_17"
+  },
+  {
+    "scenario_id": "holdout2_18",
+    "prompt_family": "ambiguous_conflicting",
+    "incident_description": "Intermittent 503 blips and ~930ms tail latencies; triage divided between DB queue or worker footprint.",
+    "hidden_ground_truth": "memory_leak",
+    "fault_seed": {
+      "fault_type": "memory_leak",
+      "service": "payment_service",
+      "style": "audit_narrative",
+      "variant": "hold2_v18_memory_leak",
+      "log_variant_idx": 1,
+      "scenario_num": 18
+    },
+    "expected_symptoms": [
+      "930ms tail",
+      "retained RAM"
+    ],
+    "lineage_id": "lin_holdout2_18"
+  },
+  {
+    "scenario_id": "holdout2_19",
+    "prompt_family": "symptom",
+    "incident_description": "Every single checkout started bouncing in ~120ms starting cleanly at 16:05 UTC.",
+    "hidden_ground_truth": "bad_deployment",
+    "fault_seed": {
+      "fault_type": "bad_deployment",
+      "service": "payment_service",
+      "style": "syslog_compact",
+      "variant": "hold2_v19_bad_deployment",
+      "log_variant_idx": 0,
+      "scenario_num": 19
+    },
+    "expected_symptoms": [
+      "instant 100% failure",
+      "120ms fast bounce"
+    ],
+    "lineage_id": "lin_holdout2_19"
+  },
+  {
+    "scenario_id": "holdout2_20",
+    "prompt_family": "symptom",
+    "incident_description": "Purchase error ratio jumped straight from zero to near total outage within one minute.",
+    "hidden_ground_truth": "bad_deployment",
+    "fault_seed": {
+      "fault_type": "bad_deployment",
+      "service": "payment_service",
+      "style": "audit_narrative",
+      "variant": "hold2_v20_bad_deployment",
+      "log_variant_idx": 1,
+      "scenario_num": 20
+    },
+    "expected_symptoms": [
+      "step-change 98% errors",
+      "fast fail"
+    ],
+    "lineage_id": "lin_holdout2_20"
+  },
+  {
+    "scenario_id": "holdout2_21",
+    "prompt_family": "operational_report",
+    "incident_description": "Right after production config rollout finished, synthetic DNS checks for payment outbound failed.",
+    "hidden_ground_truth": "bad_deployment",
+    "fault_seed": {
+      "fault_type": "bad_deployment",
+      "service": "payment_service",
+      "style": "support_ticket",
+      "variant": "hold2_v21_bad_deployment",
+      "log_variant_idx": 0,
+      "scenario_num": 21
+    },
+    "expected_symptoms": [
+      "post-rollout outage",
+      "DNS lookup error"
+    ],
+    "lineage_id": "lin_holdout2_21"
+  },
+  {
+    "scenario_id": "holdout2_22",
+    "prompt_family": "operational_report",
+    "incident_description": "Canary release went to 100% and host lookup exceptions flooded app stdout instantaneously.",
+    "hidden_ground_truth": "bad_deployment",
+    "fault_seed": {
+      "fault_type": "bad_deployment",
+      "service": "payment_service",
+      "style": "syslog_compact",
+      "variant": "hold2_v22_bad_deployment",
+      "log_variant_idx": 1,
+      "scenario_num": 22
+    },
+    "expected_symptoms": [
+      "canary 100%",
+      "host lookup exception"
+    ],
+    "lineage_id": "lin_holdout2_22"
+  },
+  {
+    "scenario_id": "holdout2_23",
+    "prompt_family": "ambiguous_conflicting",
+    "incident_description": "Fast-failing transactions look like either expired TLS keys or a misconfigured release diff.",
+    "hidden_ground_truth": "bad_deployment",
+    "fault_seed": {
+      "fault_type": "bad_deployment",
+      "service": "payment_service",
+      "style": "audit_narrative",
+      "variant": "hold2_v23_bad_deployment",
+      "log_variant_idx": 0,
+      "scenario_num": 23
+    },
+    "expected_symptoms": [
+      "fast-fail rejections",
+      "recent diff"
+    ],
+    "lineage_id": "lin_holdout2_23"
+  },
+  {
+    "scenario_id": "holdout2_24",
+    "prompt_family": "ambiguous_conflicting",
+    "incident_description": "Partner gateway stopped accepting checkouts suddenly right when ops promoted a hotfix.",
+    "hidden_ground_truth": "bad_deployment",
+    "fault_seed": {
+      "fault_type": "bad_deployment",
+      "service": "payment_service",
+      "style": "support_ticket",
+      "variant": "hold2_v24_bad_deployment",
+      "log_variant_idx": 1,
+      "scenario_num": 24
+    },
+    "expected_symptoms": [
+      "hotfix overlap",
+      "instant rejection"
+    ],
+    "lineage_id": "lin_holdout2_24"
+  },
+  {
+    "scenario_id": "holdout2_25",
+    "prompt_family": "symptom",
+    "incident_description": "Two users noticed brief checkout glitches, though app log shipping had no captured entries.",
+    "hidden_ground_truth": "unresolved",
+    "fault_seed": {
+      "fault_type": "unresolved",
+      "service": "payment_service",
+      "style": "syslog_compact",
+      "variant": "hold2_v25_missing_logs",
+      "unresolved_kind": "missing_logs",
+      "missing_signal": true,
+      "log_variant_idx": 0,
+      "scenario_num": 25
+    },
+    "expected_symptoms": [
+      "missing logs",
+      "brief glitch"
+    ],
+    "lineage_id": "lin_holdout2_25"
+  },
+  {
+    "scenario_id": "holdout2_26",
+    "prompt_family": "symptom",
+    "incident_description": "Generic 500 alerts fired momentarily, while the metrics exporter snapshot came back empty.",
+    "hidden_ground_truth": "unresolved",
+    "fault_seed": {
+      "fault_type": "unresolved",
+      "service": "payment_service",
+      "style": "audit_narrative",
+      "variant": "hold2_v26_missing_metrics_snapshot",
+      "unresolved_kind": "missing_metrics_snapshot",
+      "missing_signal": true,
+      "log_variant_idx": 0,
+      "scenario_num": 26
+    },
+    "expected_symptoms": [
+      "missing metrics",
+      "generic 500 only"
+    ],
+    "lineage_id": "lin_holdout2_26"
+  },
+  {
+    "scenario_id": "holdout2_27",
+    "prompt_family": "operational_report",
+    "incident_description": "One 480ms spike appeared after docs deploy and returned to baseline 43ms within one probe tick.",
+    "hidden_ground_truth": "unresolved",
+    "fault_seed": {
+      "fault_type": "unresolved",
+      "service": "payment_service",
+      "style": "support_ticket",
+      "variant": "hold2_v27_transient_recovered",
+      "unresolved_kind": "transient_recovered",
+      "include_benign_deploy": true,
+      "benign_idx": 2,
+      "log_variant_idx": 0,
+      "scenario_num": 27
+    },
+    "expected_symptoms": [
+      "self-recovered blip",
+      "benign deploy"
+    ],
+    "lineage_id": "lin_holdout2_27"
+  },
+  {
+    "scenario_id": "holdout2_28",
+    "prompt_family": "operational_report",
+    "incident_description": "Pager webhook triggered spuriously but only routine health checks and missing metrics exist.",
+    "hidden_ground_truth": "unresolved",
+    "fault_seed": {
+      "fault_type": "unresolved",
+      "service": "payment_service",
+      "style": "syslog_compact",
+      "variant": "hold2_v28_empty_window",
+      "unresolved_kind": "empty_window",
+      "missing_signal": true,
+      "log_variant_idx": 0,
+      "scenario_num": 28
+    },
+    "expected_symptoms": [
+      "benign noise only",
+      "missing metrics"
+    ],
+    "lineage_id": "lin_holdout2_28"
+  },
+  {
+    "scenario_id": "holdout2_29",
+    "prompt_family": "ambiguous_conflicting",
+    "incident_description": "Logs simultaneously report exhausted database writer leases and 26s acquirer RPC hangs.",
+    "hidden_ground_truth": "unresolved",
+    "fault_seed": {
+      "fault_type": "unresolved",
+      "service": "payment_service",
+      "style": "audit_narrative",
+      "variant": "hold2_v29_dual_competing_evidence",
+      "unresolved_kind": "dual_competing_evidence",
+      "log_variant_idx": 0,
+      "scenario_num": 29
+    },
+    "expected_symptoms": [
+      "competing signals",
+      "equal evidence"
+    ],
+    "lineage_id": "lin_holdout2_29"
+  },
+  {
+    "scenario_id": "holdout2_30",
+    "prompt_family": "ambiguous_conflicting",
+    "incident_description": "Monitoring flagged a minor latency bump post-tag-deploy, with metric snapshots completely absent.",
+    "hidden_ground_truth": "unresolved",
+    "fault_seed": {
+      "fault_type": "unresolved",
+      "service": "payment_service",
+      "style": "support_ticket",
+      "variant": "hold2_v30_false_deploy_missing_metrics",
+      "unresolved_kind": "false_deploy_missing_metrics",
+      "missing_signal": true,
+      "include_benign_deploy": true,
+      "benign_idx": 3,
+      "log_variant_idx": 0,
+      "scenario_num": 30
+    },
+    "expected_symptoms": [
+      "missing metrics",
+      "harmless tag diff"
+    ],
+    "lineage_id": "lin_holdout2_30"
+  }
+]

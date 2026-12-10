@@ -1,0 +1,2 @@
+{"timestamp": "2026-12-11T15:56:00Z", "service": "payment_service", "level": "INFO", "message": "tls-watch: internal webhook certificate expires in 58 days"}
+{"timestamp": "2026-12-11T15:56:19Z", "service": "payment_service", "level": "INFO", "message": "audit-shipper: flushed 120 compliance events to cold bucket"}

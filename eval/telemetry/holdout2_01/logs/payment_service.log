@@ -1,0 +1,4 @@
+{"timestamp": "2026-12-11T08:17:00Z", "service": "payment_service", "level": "INFO", "message": "fx-sync: downloaded daily settlement conversion table (48 currencies)"}
+{"timestamp": "2026-12-11T08:17:19Z", "service": "payment_service", "level": "ERROR", "message": "[node-01] [sql-router] checkout-pod-a: waiting callers=27/10 slots err=LEASE_WAIT_TIMEOUT dur=4150ms"}
+{"timestamp": "2026-12-11T08:17:38Z", "service": "payment_service", "level": "WARNING", "message": "[node-01] [tx-engine] writer worker paused; storage lease queue saturated"}
+{"timestamp": "2026-12-11T08:17:57Z", "service": "payment_service", "level": "WARNING", "message": "edge-cache: stale pricing banner refreshed after TTL expiry"}

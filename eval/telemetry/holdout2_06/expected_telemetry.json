@@ -1,0 +1,17 @@
+{
+  "scenario_id": "holdout2_06",
+  "expected_evidence": [
+    "[node-06] Billing submission failed after sitting in line behind maxed-out backend persistence handles.",
+    "[node-06] Checkout threads backed up waiting for every busy datastore connection slot to clear.",
+    "error_rate=0.83",
+    "latency_ms=4370.0",
+    "db_connections_active=10"
+  ],
+  "expected_evidence_ids": [
+    "L2",
+    "L3",
+    "M1",
+    "M2",
+    "M3"
+  ]
+}

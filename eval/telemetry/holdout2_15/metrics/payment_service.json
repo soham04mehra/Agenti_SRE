@@ -1,0 +1,9 @@
+{
+  "service": "payment_service",
+  "error_rate": 0.09,
+  "latency_ms": 985.0,
+  "db_connections_active": 2,
+  "memory_usage_mb": 1945.0,
+  "dependency_latency_ms": 21.0,
+  "updated_at": "2026-12-11T12:19:00Z"
+}

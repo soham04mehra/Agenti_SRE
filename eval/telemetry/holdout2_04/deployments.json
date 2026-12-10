@@ -1,0 +1,8 @@
+{
+  "has_bad_deployment": true,
+  "version": "v2026.12.11-004-s04",
+  "changes": "Updated Prometheus metric histogram buckets in docs/dashboards (ref #4)",
+  "config_diff": {
+    "PROM_BUCKET_MODE": "v2"
+  }
+}

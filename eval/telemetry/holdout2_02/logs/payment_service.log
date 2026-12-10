@@ -1,0 +1,5 @@
+{"timestamp": "2026-12-11T08:34:00Z", "service": "payment_service", "level": "WARNING", "message": "edge-cache: stale pricing banner refreshed after TTL expiry"}
+{"timestamp": "2026-12-11T08:34:19Z", "service": "payment_service", "level": "ERROR", "message": "[node-02] Storage multiplexer rejected checkout request following a 4610ms wait for 12 occupied backend leases."}
+{"timestamp": "2026-12-11T08:34:38Z", "service": "payment_service", "level": "WARNING", "message": "[node-02] Queued invoice inserts piled up at 29 pending threads because active database clients never returned."}
+{"timestamp": "2026-12-11T08:34:57Z", "service": "payment_service", "level": "INFO", "message": "token-reaper: pruned 7 idle anonymous cart keys"}
+{"timestamp": "2026-12-11T08:35:16Z", "service": "payment_service", "level": "INFO", "message": "tls-watch: internal webhook certificate expires in 58 days"}

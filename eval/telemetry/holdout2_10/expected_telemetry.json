@@ -1,0 +1,17 @@
+{
+  "scenario_id": "holdout2_10",
+  "expected_evidence": [
+    "[node-10] External fraud-check webhook at partner-gateway-03 exceeded 28900ms read deadline before aborting.",
+    "[node-10] Cross-network banking call sat unresponsive for nearly half a minute on TLS read.",
+    "error_rate=0.72",
+    "latency_ms=26300.0",
+    "dependency_latency_ms=25800.0"
+  ],
+  "expected_evidence_ids": [
+    "L2",
+    "L3",
+    "M1",
+    "M2",
+    "M3"
+  ]
+}

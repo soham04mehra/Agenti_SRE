@@ -1,0 +1,5 @@
+{"timestamp": "2026-12-11T09:59:00Z", "service": "payment_service", "level": "INFO", "message": "scheduler-cron: nightly reconciliation digest check skipped (off-window)"}
+{"timestamp": "2026-12-11T09:59:19Z", "service": "payment_service", "level": "ERROR", "message": "[node-07] Outbound card capture request to clearing-west stalled for 26400ms with zero response payload."}
+{"timestamp": "2026-12-11T09:59:38Z", "service": "payment_service", "level": "WARNING", "message": "[node-07] Remote merchant acquirer socket remained open past SLA without sending completion status."}
+{"timestamp": "2026-12-11T09:59:57Z", "service": "payment_service", "level": "INFO", "message": "probe-agent: /readyz responded HTTP 200 in 3ms"}
+{"timestamp": "2026-12-11T10:00:16Z", "service": "payment_service", "level": "INFO", "message": "fx-sync: downloaded daily settlement conversion table (48 currencies)"}

@@ -1,0 +1,17 @@
+{
+  "scenario_id": "holdout2_20",
+  "expected_evidence": [
+    "[node-20] Configuration manifest shipped in release v2026.12.11-122 pointed webhook router at dead internal port.",
+    "[node-20] Zero requests succeeded following rollout due to malformed runtime destination property.",
+    "error_rate=0.95",
+    "latency_ms=135.0",
+    "OUTBOUND_AUTH_URI=http://bad-node-20.payments.invalid:8420"
+  ],
+  "expected_evidence_ids": [
+    "L1",
+    "L2",
+    "M1",
+    "M2",
+    "D1"
+  ]
+}

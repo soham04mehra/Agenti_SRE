@@ -1,0 +1,4 @@
+{"timestamp": "2026-12-11T13:23:00Z", "service": "payment_service", "level": "INFO", "message": "token-reaper: pruned 7 idle anonymous cart keys"}
+{"timestamp": "2026-12-11T13:23:19Z", "service": "payment_service", "level": "ERROR", "message": "[node-19] [boot-cfg] key=SETTLEMENT_URI val=http://unroutable-acquirer.invalid:8443 err=NXDOMAIN"}
+{"timestamp": "2026-12-11T13:23:38Z", "service": "payment_service", "level": "ERROR", "message": "[node-19] [traffic-gate] 99% outbound traffic failed immediately after rollout v2026.12.11-119"}
+{"timestamp": "2026-12-11T13:23:57Z", "service": "payment_service", "level": "INFO", "message": "tls-watch: internal webhook certificate expires in 58 days"}

@@ -1,0 +1,17 @@
+{
+  "scenario_id": "holdout2_22",
+  "expected_evidence": [
+    "[node-22] [cfg-loader] unknown host broke-edge.internal:9001 from env=CARD_AUTH_ENDPOINT err=EAI_NONAME",
+    "[node-22] [dispatch-health] every checkout dispatch aborted since push v2026.12.11-120",
+    "error_rate=0.97",
+    "latency_ms=137.0",
+    "ACQUIRER_HOST=http://bad-node-22.payments.invalid:8422"
+  ],
+  "expected_evidence_ids": [
+    "L2",
+    "L3",
+    "M1",
+    "M2",
+    "D1"
+  ]
+}

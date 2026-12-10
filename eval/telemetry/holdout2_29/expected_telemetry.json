@@ -1,0 +1,8 @@
+{
+  "scenario_id": "holdout2_29",
+  "expected_evidence": [
+    "[sql-router] pod-29 waiting callers=21/10 slots err=LEASE_WAIT_TIMEOUT dur=4320ms",
+    "[egress-gw] upstream=acquirer-29 elapsed=26200ms status=READ_TIMEOUT"
+  ],
+  "expected_evidence_ids": []
+}

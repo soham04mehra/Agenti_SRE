@@ -1,0 +1,6 @@
+{"timestamp": "2026-12-11T14:48:00Z", "service": "payment_service", "level": "INFO", "message": "probe-agent: /readyz responded HTTP 200 in 3ms"}
+{"timestamp": "2026-12-11T14:48:19Z", "service": "payment_service", "level": "ERROR", "message": "[node-24] Transactions started bouncing cleanly right when the new deployment finished rolling out."}
+{"timestamp": "2026-12-11T14:48:38Z", "service": "payment_service", "level": "ERROR", "message": "[node-24] Rolled-out settings pointed card clearing to a nonexistent destination hostname."}
+{"timestamp": "2026-12-11T14:48:57Z", "service": "payment_service", "level": "INFO", "message": "fx-sync: downloaded daily settlement conversion table (48 currencies)"}
+{"timestamp": "2026-12-11T14:49:16Z", "service": "payment_service", "level": "WARNING", "message": "edge-cache: stale pricing banner refreshed after TTL expiry"}
+{"timestamp": "2026-12-11T14:49:35Z", "service": "payment_service", "level": "INFO", "message": "token-reaper: pruned 7 idle anonymous cart keys"}

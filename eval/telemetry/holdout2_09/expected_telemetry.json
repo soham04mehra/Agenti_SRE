@@ -1,0 +1,17 @@
+{
+  "scenario_id": "holdout2_09",
+  "expected_evidence": [
+    "[node-09] [egress-gw] upstream=stripe-eu-edge elapsed=24800ms status=READ_TIMEOUT",
+    "[node-09] [settlement-client] socket hung waiting for external responder headers",
+    "error_rate=0.8",
+    "latency_ms=26180.0",
+    "dependency_latency_ms=25690.0"
+  ],
+  "expected_evidence_ids": [
+    "L1",
+    "L2",
+    "M1",
+    "M2",
+    "M3"
+  ]
+}

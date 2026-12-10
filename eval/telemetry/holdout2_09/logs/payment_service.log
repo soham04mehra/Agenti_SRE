@@ -1,0 +1,4 @@
+{"timestamp": "2026-12-11T10:33:00Z", "service": "payment_service", "level": "INFO", "message": "fx-sync: downloaded daily settlement conversion table (48 currencies)"}
+{"timestamp": "2026-12-11T10:33:19Z", "service": "payment_service", "level": "ERROR", "message": "[node-09] [egress-gw] upstream=stripe-eu-edge elapsed=24800ms status=READ_TIMEOUT"}
+{"timestamp": "2026-12-11T10:33:38Z", "service": "payment_service", "level": "WARNING", "message": "[node-09] [settlement-client] socket hung waiting for external responder headers"}
+{"timestamp": "2026-12-11T10:33:57Z", "service": "payment_service", "level": "WARNING", "message": "edge-cache: stale pricing banner refreshed after TTL expiry"}

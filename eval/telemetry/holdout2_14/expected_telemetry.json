@@ -1,0 +1,17 @@
+{
+  "scenario_id": "holdout2_14",
+  "expected_evidence": [
+    "[node-14] [jvm-native] live_set=1942MiB max=2048MiB major_collections=14/min freed_pct=1.2",
+    "[node-14] [oom-sentinel] container headroom critically low after hours of steady retention",
+    "error_rate=0.08",
+    "latency_ms=976.0",
+    "memory_usage_mb=1938.0"
+  ],
+  "expected_evidence_ids": [
+    "L2",
+    "L3",
+    "M1",
+    "M2",
+    "M3"
+  ]
+}

@@ -1,0 +1,17 @@
+{
+  "scenario_id": "holdout2_04",
+  "expected_evidence": [
+    "[node-04] [pg-proxy] worker-pool-08 timed out after 4480ms acquiring primary DB handle (11/11 pinned)",
+    "[node-04] [ledger-writer] backlog=31 transactions queued awaiting free session",
+    "error_rate=0.79",
+    "latency_ms=4280.0",
+    "db_connections_active=11"
+  ],
+  "expected_evidence_ids": [
+    "L1",
+    "L2",
+    "M1",
+    "M2",
+    "M3"
+  ]
+}

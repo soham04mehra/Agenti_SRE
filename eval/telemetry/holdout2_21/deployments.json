@@ -1,0 +1,8 @@
+{
+  "has_bad_deployment": true,
+  "version": "v2026.12.11-139",
+  "changes": "Promoted production routing target #21",
+  "config_diff": {
+    "WEBHOOK_ROUTER": "http://bad-node-21.payments.invalid:8421"
+  }
+}

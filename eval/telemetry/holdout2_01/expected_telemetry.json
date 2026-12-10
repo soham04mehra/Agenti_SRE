@@ -1,0 +1,17 @@
+{
+  "scenario_id": "holdout2_01",
+  "expected_evidence": [
+    "[node-01] [sql-router] checkout-pod-a: waiting callers=27/10 slots err=LEASE_WAIT_TIMEOUT dur=4150ms",
+    "[node-01] [tx-engine] writer worker paused; storage lease queue saturated",
+    "error_rate=0.81",
+    "latency_ms=4145.0",
+    "db_connections_active=11"
+  ],
+  "expected_evidence_ids": [
+    "L1",
+    "L2",
+    "M1",
+    "M2",
+    "M3"
+  ]
+}

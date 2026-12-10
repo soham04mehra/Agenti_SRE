@@ -1,0 +1,6 @@
+{"timestamp": "2026-12-11T11:07:00Z", "service": "payment_service", "level": "INFO", "message": "token-reaper: pruned 7 idle anonymous cart keys"}
+{"timestamp": "2026-12-11T11:07:19Z", "service": "payment_service", "level": "ERROR", "message": "[node-11] Customer card approvals hung past 25 seconds while waiting on the bank network partner."}
+{"timestamp": "2026-12-11T11:07:38Z", "service": "payment_service", "level": "WARNING", "message": "[node-11] Third-party clearing house never answered verification pings before browsers disconnected."}
+{"timestamp": "2026-12-11T11:07:57Z", "service": "payment_service", "level": "INFO", "message": "tls-watch: internal webhook certificate expires in 58 days"}
+{"timestamp": "2026-12-11T11:08:16Z", "service": "payment_service", "level": "INFO", "message": "audit-shipper: flushed 120 compliance events to cold bucket"}
+{"timestamp": "2026-12-11T11:08:35Z", "service": "payment_service", "level": "WARNING", "message": "feature-flags: fallback local snapshot served for promo_banner_v4"}

@@ -1,0 +1,17 @@
+{
+  "scenario_id": "holdout2_15",
+  "expected_evidence": [
+    "[node-15] Process memory telemetry indicates session buffer tables retained 1915MB without shrinking between cycles.",
+    "[node-15] Worker node spent 42% of wall time in full collection pauses as free container headroom vanished.",
+    "error_rate=0.09",
+    "latency_ms=985.0",
+    "memory_usage_mb=1945.0"
+  ],
+  "expected_evidence_ids": [
+    "L1",
+    "L2",
+    "M1",
+    "M2",
+    "M3"
+  ]
+}

@@ -1,0 +1,17 @@
+{
+  "scenario_id": "holdout2_13",
+  "expected_evidence": [
+    "[node-13] Worker nodes gradually bloated over the afternoon and stopped giving back unused buffer memory.",
+    "[node-13] Service got progressively slower every hour as container RAM approached full exhaustion.",
+    "error_rate=0.07",
+    "latency_ms=967.0",
+    "memory_usage_mb=1931.0"
+  ],
+  "expected_evidence_ids": [
+    "L1",
+    "L2",
+    "M1",
+    "M2",
+    "M3"
+  ]
+}

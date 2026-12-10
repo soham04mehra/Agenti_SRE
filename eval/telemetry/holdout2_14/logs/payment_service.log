@@ -1,0 +1,4 @@
+{"timestamp": "2026-12-11T11:58:00Z", "service": "payment_service", "level": "WARNING", "message": "feature-flags: fallback local snapshot served for promo_banner_v4"}
+{"timestamp": "2026-12-11T11:58:19Z", "service": "payment_service", "level": "WARNING", "message": "[node-14] [jvm-native] live_set=1942MiB max=2048MiB major_collections=14/min freed_pct=1.2"}
+{"timestamp": "2026-12-11T11:58:38Z", "service": "payment_service", "level": "ERROR", "message": "[node-14] [oom-sentinel] container headroom critically low after hours of steady retention"}
+{"timestamp": "2026-12-11T11:58:57Z", "service": "payment_service", "level": "INFO", "message": "scheduler-cron: nightly reconciliation digest check skipped (off-window)"}

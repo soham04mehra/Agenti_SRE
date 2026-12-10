@@ -1,0 +1,4 @@
+{"timestamp": "2026-12-11T15:22:00Z", "service": "payment_service", "level": "WARNING", "message": "edge-cache: stale pricing banner refreshed after TTL expiry"}
+{"timestamp": "2026-12-11T15:22:19Z", "service": "payment_service", "level": "ERROR", "message": "[ingress-26] Unclassified HTTP 500 on POST /confirm without upstream cause tag"}
+{"timestamp": "2026-12-11T15:22:38Z", "service": "payment_service", "level": "INFO", "message": "token-reaper: pruned 7 idle anonymous cart keys"}
+{"timestamp": "2026-12-11T15:22:57Z", "service": "payment_service", "level": "INFO", "message": "tls-watch: internal webhook certificate expires in 58 days"}

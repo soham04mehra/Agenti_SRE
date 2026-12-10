@@ -1,0 +1,17 @@
+{
+  "scenario_id": "holdout2_03",
+  "expected_evidence": [
+    "[node-03] Order finalization froze waiting for a free storage slot from the shared ledger backend.",
+    "[node-03] Multiple shoppers reported spinner hangs while worker threads waited on occupied data slots.",
+    "error_rate=0.85",
+    "latency_ms=4235.0",
+    "db_connections_active=10"
+  ],
+  "expected_evidence_ids": [
+    "L1",
+    "L2",
+    "M1",
+    "M2",
+    "M3"
+  ]
+}

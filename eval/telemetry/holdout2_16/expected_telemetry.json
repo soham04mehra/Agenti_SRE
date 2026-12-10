@@ -1,0 +1,17 @@
+{
+  "scenario_id": "holdout2_16",
+  "expected_evidence": [
+    "[node-16] Hosts kept consuming more resident RAM post-noon until request workers slowed down severely.",
+    "[node-16] Support engineering observed steady footprint growth nearing container memory limit.",
+    "error_rate=0.06",
+    "latency_ms=994.0",
+    "memory_usage_mb=1952.0"
+  ],
+  "expected_evidence_ids": [
+    "L1",
+    "L2",
+    "M1",
+    "M2",
+    "M3"
+  ]
+}

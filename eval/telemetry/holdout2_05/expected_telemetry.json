@@ -1,0 +1,17 @@
+{
+  "scenario_id": "holdout2_05",
+  "expected_evidence": [
+    "[node-05] Persistence coordinator exhausted all 10 pooled datastore readers on shard-west after 4200ms wait.",
+    "[node-05] Checkout commit coroutine stalled while 22 queued writes awaited an idle relational handle.",
+    "error_rate=0.81",
+    "latency_ms=4325.0",
+    "db_connections_active=12"
+  ],
+  "expected_evidence_ids": [
+    "L1",
+    "L2",
+    "M1",
+    "M2",
+    "M3"
+  ]
+}

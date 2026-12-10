@@ -1,0 +1,6 @@
+{"timestamp": "2026-12-11T09:42:00Z", "service": "payment_service", "level": "WARNING", "message": "feature-flags: fallback local snapshot served for promo_banner_v4"}
+{"timestamp": "2026-12-11T09:42:19Z", "service": "payment_service", "level": "ERROR", "message": "[node-06] Billing submission failed after sitting in line behind maxed-out backend persistence handles."}
+{"timestamp": "2026-12-11T09:42:38Z", "service": "payment_service", "level": "WARNING", "message": "[node-06] Checkout threads backed up waiting for every busy datastore connection slot to clear."}
+{"timestamp": "2026-12-11T09:42:57Z", "service": "payment_service", "level": "INFO", "message": "scheduler-cron: nightly reconciliation digest check skipped (off-window)"}
+{"timestamp": "2026-12-11T09:43:16Z", "service": "payment_service", "level": "INFO", "message": "probe-agent: /readyz responded HTTP 200 in 3ms"}
+{"timestamp": "2026-12-11T09:43:35Z", "service": "payment_service", "level": "INFO", "message": "fx-sync: downloaded daily settlement conversion table (48 currencies)"}

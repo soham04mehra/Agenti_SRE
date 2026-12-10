@@ -1,0 +1,17 @@
+{
+  "scenario_id": "holdout2_07",
+  "expected_evidence": [
+    "[node-07] Outbound card capture request to clearing-west stalled for 26400ms with zero response payload.",
+    "[node-07] Remote merchant acquirer socket remained open past SLA without sending completion status.",
+    "error_rate=0.76",
+    "latency_ms=25940.0",
+    "dependency_latency_ms=25470.0"
+  ],
+  "expected_evidence_ids": [
+    "L1",
+    "L2",
+    "M1",
+    "M2",
+    "M3"
+  ]
+}

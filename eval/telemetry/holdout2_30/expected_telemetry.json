@@ -1,0 +1,7 @@
+{
+  "scenario_id": "holdout2_30",
+  "expected_evidence": [
+    "[trace-probe] Minor 65ms response jitter recorded around deploy tag window 30"
+  ],
+  "expected_evidence_ids": []
+}

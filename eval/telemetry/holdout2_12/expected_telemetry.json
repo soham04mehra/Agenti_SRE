@@ -1,0 +1,17 @@
+{
+  "scenario_id": "holdout2_12",
+  "expected_evidence": [
+    "[node-12] [partner-link] acquirer-apac tcp read hung past 27300ms budget; peer silent",
+    "[node-12] [card-auth] remote authorization channel failed to acknowledge frame",
+    "error_rate=0.76",
+    "latency_ms=26540.0",
+    "dependency_latency_ms=26020.0"
+  ],
+  "expected_evidence_ids": [
+    "L1",
+    "L2",
+    "M1",
+    "M2",
+    "M3"
+  ]
+}

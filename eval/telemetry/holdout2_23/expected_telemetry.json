@@ -1,0 +1,17 @@
+{
+  "scenario_id": "holdout2_23",
+  "expected_evidence": [
+    "[node-23] Artifact v2026.12.11-121 altered environment binding OUTBOUND_AUTH_URI to an unresolvable host.",
+    "[node-23] Immediate post-cutover health probe failed name resolution on new merchant target string.",
+    "error_rate=0.98",
+    "latency_ms=138.0",
+    "EDGE_TARGET_URI=http://bad-node-23.payments.invalid:8423"
+  ],
+  "expected_evidence_ids": [
+    "L1",
+    "L2",
+    "M1",
+    "M2",
+    "D1"
+  ]
+}

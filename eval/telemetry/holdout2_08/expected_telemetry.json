@@ -1,0 +1,17 @@
+{
+  "scenario_id": "holdout2_08",
+  "expected_evidence": [
+    "[node-08] Purchases stalled at partner bank handoff with no confirmation returned within half a minute.",
+    "[node-08] External acquiring network stayed completely silent during card authorization.",
+    "error_rate=0.78",
+    "latency_ms=26060.0",
+    "dependency_latency_ms=25580.0"
+  ],
+  "expected_evidence_ids": [
+    "L1",
+    "L2",
+    "M1",
+    "M2",
+    "M3"
+  ]
+}

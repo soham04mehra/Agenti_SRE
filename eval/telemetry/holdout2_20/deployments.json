@@ -1,0 +1,8 @@
+{
+  "has_bad_deployment": true,
+  "version": "v2026.12.11-138",
+  "changes": "Promoted production routing target #20",
+  "config_diff": {
+    "OUTBOUND_AUTH_URI": "http://bad-node-20.payments.invalid:8420"
+  }
+}

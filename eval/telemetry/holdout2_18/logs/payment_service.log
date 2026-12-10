@@ -1,0 +1,5 @@
+{"timestamp": "2026-12-11T13:06:00Z", "service": "payment_service", "level": "WARNING", "message": "edge-cache: stale pricing banner refreshed after TTL expiry"}
+{"timestamp": "2026-12-11T13:06:19Z", "service": "payment_service", "level": "WARNING", "message": "[node-18] Allocated object count grew linearly over 6 hours to 1960MB resident out of 2048MB ceiling."}
+{"timestamp": "2026-12-11T13:06:38Z", "service": "payment_service", "level": "ERROR", "message": "[node-18] Frequent stop-the-world compaction cycles degraded response speed while RAM stayed pinned high."}
+{"timestamp": "2026-12-11T13:06:57Z", "service": "payment_service", "level": "INFO", "message": "token-reaper: pruned 7 idle anonymous cart keys"}
+{"timestamp": "2026-12-11T13:07:16Z", "service": "payment_service", "level": "INFO", "message": "tls-watch: internal webhook certificate expires in 58 days"}

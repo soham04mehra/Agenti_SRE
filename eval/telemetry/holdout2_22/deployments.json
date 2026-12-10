@@ -1,0 +1,8 @@
+{
+  "has_bad_deployment": true,
+  "version": "v2026.12.11-140",
+  "changes": "Promoted production routing target #22",
+  "config_diff": {
+    "ACQUIRER_HOST": "http://bad-node-22.payments.invalid:8422"
+  }
+}

@@ -1,0 +1,8 @@
+{
+  "has_bad_deployment": true,
+  "version": "v2026.12.11-030-s30",
+  "changes": "Updated telemetry span sampling tag docs; zero traffic URL changes (ref #30)",
+  "config_diff": {
+    "TRACE_TAG_ENV": "prod-eu"
+  }
+}

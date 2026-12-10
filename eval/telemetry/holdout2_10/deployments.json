@@ -1,0 +1,8 @@
+{
+  "has_bad_deployment": true,
+  "version": "v2026.12.11-010-s10",
+  "changes": "Adjusted debug log rotation size and structured JSON spacing (ref #10)",
+  "config_diff": {
+    "LOG_ROTATE_MB": 50
+  }
+}

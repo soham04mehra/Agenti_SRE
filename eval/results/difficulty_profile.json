@@ -1,0 +1,62 @@
+{
+  "dev": {
+    "count": 30,
+    "prompt_family_counts": {
+      "symptom": 10,
+      "operational_report": 10,
+      "ambiguous_conflicting": 10
+    },
+    "ground_truth_counts": {
+      "db_pool_exhaustion": 6,
+      "downstream_timeout": 6,
+      "memory_leak": 6,
+      "bad_deployment": 6,
+      "unresolved": 6
+    },
+    "avg_noise_log_lines": 2.8667,
+    "missing_signal_count": 4,
+    "avg_retrieved_templates": 4.6667,
+    "config_a_rules_correct": 11,
+    "config_a_rules_pct": 36.67
+  },
+  "holdout": {
+    "count": 15,
+    "prompt_family_counts": {
+      "symptom": 5,
+      "operational_report": 5,
+      "ambiguous_conflicting": 5
+    },
+    "ground_truth_counts": {
+      "db_pool_exhaustion": 3,
+      "downstream_timeout": 3,
+      "memory_leak": 3,
+      "bad_deployment": 3,
+      "unresolved": 3
+    },
+    "avg_noise_log_lines": 2.7333,
+    "missing_signal_count": 2,
+    "avg_retrieved_templates": 4.4667,
+    "config_a_rules_correct": 6,
+    "config_a_rules_pct": 40.0
+  },
+  "holdout_v2": {
+    "count": 30,
+    "prompt_family_counts": {
+      "symptom": 10,
+      "operational_report": 10,
+      "ambiguous_conflicting": 10
+    },
+    "ground_truth_counts": {
+      "db_pool_exhaustion": 6,
+      "downstream_timeout": 6,
+      "memory_leak": 6,
+      "bad_deployment": 6,
+      "unresolved": 6
+    },
+    "avg_noise_log_lines": 2.9333,
+    "missing_signal_count": 4,
+    "avg_retrieved_templates": 4.7,
+    "config_a_rules_correct": 11,
+    "config_a_rules_pct": 36.67
+  }
+}

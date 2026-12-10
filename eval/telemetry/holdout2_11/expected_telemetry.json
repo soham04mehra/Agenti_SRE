@@ -1,0 +1,17 @@
+{
+  "scenario_id": "holdout2_11",
+  "expected_evidence": [
+    "[node-11] Customer card approvals hung past 25 seconds while waiting on the bank network partner.",
+    "[node-11] Third-party clearing house never answered verification pings before browsers disconnected.",
+    "error_rate=0.74",
+    "latency_ms=26420.0",
+    "dependency_latency_ms=25910.0"
+  ],
+  "expected_evidence_ids": [
+    "L1",
+    "L2",
+    "M1",
+    "M2",
+    "M3"
+  ]
+}

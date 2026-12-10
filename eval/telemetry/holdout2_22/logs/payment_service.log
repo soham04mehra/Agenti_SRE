@@ -1,0 +1,4 @@
+{"timestamp": "2026-12-11T14:14:00Z", "service": "payment_service", "level": "WARNING", "message": "feature-flags: fallback local snapshot served for promo_banner_v4"}
+{"timestamp": "2026-12-11T14:14:19Z", "service": "payment_service", "level": "ERROR", "message": "[node-22] [cfg-loader] unknown host broke-edge.internal:9001 from env=CARD_AUTH_ENDPOINT err=EAI_NONAME"}
+{"timestamp": "2026-12-11T14:14:38Z", "service": "payment_service", "level": "ERROR", "message": "[node-22] [dispatch-health] every checkout dispatch aborted since push v2026.12.11-120"}
+{"timestamp": "2026-12-11T14:14:57Z", "service": "payment_service", "level": "INFO", "message": "scheduler-cron: nightly reconciliation digest check skipped (off-window)"}

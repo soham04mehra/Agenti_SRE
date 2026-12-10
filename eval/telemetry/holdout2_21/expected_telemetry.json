@@ -1,0 +1,17 @@
+{
+  "scenario_id": "holdout2_21",
+  "expected_evidence": [
+    "[node-21] Every checkout failed seconds after engineering shipped the afternoon configuration bundle.",
+    "[node-21] Latest release swapped production target address to a host that fails lookup immediately.",
+    "error_rate=0.96",
+    "latency_ms=136.0",
+    "WEBHOOK_ROUTER=http://bad-node-21.payments.invalid:8421"
+  ],
+  "expected_evidence_ids": [
+    "L1",
+    "L2",
+    "M1",
+    "M2",
+    "D1"
+  ]
+}
