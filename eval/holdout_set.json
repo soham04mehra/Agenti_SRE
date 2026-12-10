@@ -1,0 +1,244 @@
+[
+  {
+    "scenario_id": "scn_hold_01",
+    "prompt_family": "symptom",
+    "incident_description": "Order payment step keeps stalling for ~4s under burst traffic before throwing connection wait errors.",
+    "hidden_ground_truth": "db_pool_exhaustion",
+    "fault_seed": {
+      "fault_type": "db_pool_exhaustion",
+      "service": "payment_service",
+      "style": "terse_ops",
+      "variant": "hold_burst"
+    },
+    "expected_symptoms": [
+      "4s stall",
+      "connection wait errors"
+    ]
+  },
+  {
+    "scenario_id": "scn_hold_02",
+    "prompt_family": "operational_report",
+    "incident_description": "Database proxy metrics are healthy on disk I/O, yet app workers block waiting to lease a SQL handle.",
+    "hidden_ground_truth": "db_pool_exhaustion",
+    "fault_seed": {
+      "fault_type": "db_pool_exhaustion",
+      "service": "payment_service",
+      "style": "verbose_structured",
+      "variant": "hold_lease"
+    },
+    "expected_symptoms": [
+      "SQL handle wait",
+      "elevated failure rate"
+    ]
+  },
+  {
+    "scenario_id": "scn_hold_03",
+    "prompt_family": "ambiguous_conflicting",
+    "incident_description": "Latency shot past 4s and errors climbed; team suspects either remote bank slowness or local worker starvation.",
+    "hidden_ground_truth": "db_pool_exhaustion",
+    "fault_seed": {
+      "fault_type": "db_pool_exhaustion",
+      "service": "payment_service",
+      "style": "vague_customer",
+      "variant": "hold_starvation"
+    },
+    "expected_symptoms": [
+      "4s latency",
+      "local pool contention"
+    ]
+  },
+  {
+    "scenario_id": "scn_hold_04",
+    "prompt_family": "symptom",
+    "incident_description": "Transactions hang for almost half a minute while awaiting external authorization confirmation.",
+    "hidden_ground_truth": "downstream_timeout",
+    "fault_seed": {
+      "fault_type": "downstream_timeout",
+      "service": "payment_service",
+      "style": "vague_customer",
+      "variant": "hold_ext_hang"
+    },
+    "expected_symptoms": [
+      "~28s hang",
+      "external auth failure"
+    ]
+  },
+  {
+    "scenario_id": "scn_hold_05",
+    "prompt_family": "operational_report",
+    "incident_description": "Outbound TLS sockets to the clearing vendor exceed the 25s read budget across all availability zones.",
+    "hidden_ground_truth": "downstream_timeout",
+    "fault_seed": {
+      "fault_type": "downstream_timeout",
+      "service": "payment_service",
+      "style": "terse_ops",
+      "variant": "hold_tls"
+    },
+    "expected_symptoms": [
+      "25s+ read stall",
+      "clearing vendor slow"
+    ]
+  },
+  {
+    "scenario_id": "scn_hold_06",
+    "prompt_family": "ambiguous_conflicting",
+    "incident_description": "Error rate hit 76% with 28s response times; unsure if internal threading or an external partner caused the delay.",
+    "hidden_ground_truth": "downstream_timeout",
+    "fault_seed": {
+      "fault_type": "downstream_timeout",
+      "service": "payment_service",
+      "style": "verbose_structured",
+      "variant": "hold_partner"
+    },
+    "expected_symptoms": [
+      "76% errors",
+      "28s external delay"
+    ]
+  },
+  {
+    "scenario_id": "scn_hold_07",
+    "prompt_family": "symptom",
+    "incident_description": "Payment API gets progressively slower over several hours without a jump in request volume.",
+    "hidden_ground_truth": "memory_leak",
+    "fault_seed": {
+      "fault_type": "memory_leak",
+      "service": "payment_service",
+      "style": "vague_customer",
+      "variant": "hold_slow_drift"
+    },
+    "expected_symptoms": [
+      "progressive slowdown",
+      "flat QPS"
+    ]
+  },
+  {
+    "scenario_id": "scn_hold_08",
+    "prompt_family": "operational_report",
+    "incident_description": "Heap profiler shows resident memory approaching 1.9GB and frequent major pause cycles on older workers.",
+    "hidden_ground_truth": "memory_leak",
+    "fault_seed": {
+      "fault_type": "memory_leak",
+      "service": "payment_service",
+      "style": "terse_ops",
+      "variant": "hold_profiler"
+    },
+    "expected_symptoms": [
+      "1.9GB RSS",
+      "major pause cycles"
+    ]
+  },
+  {
+    "scenario_id": "scn_hold_09",
+    "prompt_family": "ambiguous_conflicting",
+    "incident_description": "Gradual latency climb to ~900ms with minor error blip; could be database lock contention or memory growth.",
+    "hidden_ground_truth": "memory_leak",
+    "fault_seed": {
+      "fault_type": "memory_leak",
+      "service": "payment_service",
+      "style": "verbose_structured",
+      "variant": "hold_lock_vs_mem"
+    },
+    "expected_symptoms": [
+      "900ms latency",
+      "high memory usage"
+    ]
+  },
+  {
+    "scenario_id": "scn_hold_10",
+    "prompt_family": "symptom",
+    "incident_description": "All payment traffic started failing right away at 18:22 UTC with immediate connection refusal errors.",
+    "hidden_ground_truth": "bad_deployment",
+    "fault_seed": {
+      "fault_type": "bad_deployment",
+      "service": "payment_service",
+      "style": "verbose_structured",
+      "variant": "hold_refusal"
+    },
+    "expected_symptoms": [
+      "immediate 100% errors",
+      "connection refusal"
+    ]
+  },
+  {
+    "scenario_id": "scn_hold_11",
+    "prompt_family": "operational_report",
+    "incident_description": "Canary rollout promoted to 100% and outbound requests immediately began hitting an unresolvable host.",
+    "hidden_ground_truth": "bad_deployment",
+    "fault_seed": {
+      "fault_type": "bad_deployment",
+      "service": "payment_service",
+      "style": "terse_ops",
+      "variant": "hold_canary"
+    },
+    "expected_symptoms": [
+      "canary promotion",
+      "unresolvable host"
+    ]
+  },
+  {
+    "scenario_id": "scn_hold_12",
+    "prompt_family": "ambiguous_conflicting",
+    "incident_description": "Every transaction fails within 130ms; some suspect revoked API credentials while a deploy just finished.",
+    "hidden_ground_truth": "bad_deployment",
+    "fault_seed": {
+      "fault_type": "bad_deployment",
+      "service": "payment_service",
+      "style": "vague_customer",
+      "variant": "hold_creds_vs_deploy"
+    },
+    "expected_symptoms": [
+      "130ms fast fail",
+      "post-deploy config"
+    ]
+  },
+  {
+    "scenario_id": "scn_hold_13",
+    "prompt_family": "symptom",
+    "incident_description": "Users saw sporadic checkout glitches over the last 30 minutes, but telemetry shows no clear error signature.",
+    "hidden_ground_truth": "unresolved",
+    "fault_seed": {
+      "fault_type": "unresolved",
+      "service": "payment_service",
+      "style": "vague_customer",
+      "unresolved_kind": "missing_logs",
+      "missing_signal": true
+    },
+    "expected_symptoms": [
+      "sporadic glitches",
+      "missing error logs"
+    ]
+  },
+  {
+    "scenario_id": "scn_hold_14",
+    "prompt_family": "operational_report",
+    "incident_description": "Synthetic probe noticed one brief 550ms latency bump that self-healed within 10 seconds.",
+    "hidden_ground_truth": "unresolved",
+    "fault_seed": {
+      "fault_type": "unresolved",
+      "service": "payment_service",
+      "style": "terse_ops",
+      "unresolved_kind": "transient_spike_recovered"
+    },
+    "expected_symptoms": [
+      "transient bump",
+      "healthy baseline"
+    ]
+  },
+  {
+    "scenario_id": "scn_hold_15",
+    "prompt_family": "ambiguous_conflicting",
+    "incident_description": "Alert mentions elevated worker memory, but snapshot metrics file is unavailable and logs show only generic 500s.",
+    "hidden_ground_truth": "unresolved",
+    "fault_seed": {
+      "fault_type": "unresolved",
+      "service": "payment_service",
+      "style": "verbose_structured",
+      "unresolved_kind": "missing_metrics_snapshot",
+      "missing_signal": true
+    },
+    "expected_symptoms": [
+      "missing metrics",
+      "generic logs only"
+    ]
+  }
+]

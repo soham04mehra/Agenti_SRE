@@ -1,0 +1,491 @@
+[
+  {
+    "scenario_id": "scn_dev_01",
+    "prompt_family": "symptom",
+    "incident_description": "Checkout submissions are stalling for several seconds and roughly four out of five requests return 500.",
+    "hidden_ground_truth": "db_pool_exhaustion",
+    "fault_seed": {
+      "fault_type": "db_pool_exhaustion",
+      "service": "payment_service",
+      "style": "terse_ops",
+      "variant": "checkout_stall"
+    },
+    "expected_symptoms": [
+      "elevated 500 rate",
+      "multi-second checkout stalls"
+    ]
+  },
+  {
+    "scenario_id": "scn_dev_02",
+    "prompt_family": "symptom",
+    "incident_description": "Payment confirmations slowed dramatically under midday load and callers keep timing out on writes.",
+    "hidden_ground_truth": "db_pool_exhaustion",
+    "fault_seed": {
+      "fault_type": "db_pool_exhaustion",
+      "service": "payment_service",
+      "style": "verbose_structured",
+      "variant": "write_wait"
+    },
+    "expected_symptoms": [
+      "write timeouts",
+      "midday latency jump"
+    ]
+  },
+  {
+    "scenario_id": "scn_dev_03",
+    "prompt_family": "operational_report",
+    "incident_description": "Pager fired on checkout-worker p99 latency climbing past 4s; app nodes look idle on CPU.",
+    "hidden_ground_truth": "db_pool_exhaustion",
+    "fault_seed": {
+      "fault_type": "db_pool_exhaustion",
+      "service": "payment_service",
+      "style": "terse_ops",
+      "variant": "worker_wait"
+    },
+    "expected_symptoms": [
+      "p99 > 4s",
+      "low CPU while blocked"
+    ]
+  },
+  {
+    "scenario_id": "scn_dev_04",
+    "prompt_family": "operational_report",
+    "incident_description": "On-call noticed SQL client sessions stuck waiting for a free backend handle during the noon flash sale.",
+    "hidden_ground_truth": "db_pool_exhaustion",
+    "fault_seed": {
+      "fault_type": "db_pool_exhaustion",
+      "service": "payment_service",
+      "style": "vague_customer",
+      "variant": "noon_sale"
+    },
+    "expected_symptoms": [
+      "session acquisition wait",
+      "flash sale errors"
+    ]
+  },
+  {
+    "scenario_id": "scn_dev_05",
+    "prompt_family": "ambiguous_conflicting",
+    "incident_description": "Right after we pushed a routine telemetry formatter change, payment calls began failing with 5s waits.",
+    "hidden_ground_truth": "db_pool_exhaustion",
+    "fault_seed": {
+      "fault_type": "db_pool_exhaustion",
+      "service": "payment_service",
+      "style": "verbose_structured",
+      "adversarial_type": "benign_deploy_distractor",
+      "include_benign_deploy": true
+    },
+    "expected_symptoms": [
+      "benign deploy coincides with DB wait",
+      "high error rate"
+    ]
+  },
+  {
+    "scenario_id": "scn_dev_06",
+    "prompt_family": "ambiguous_conflicting",
+    "incident_description": "Support wonders if an upstream bank is down because transactions fail after hanging for a few seconds.",
+    "hidden_ground_truth": "db_pool_exhaustion",
+    "fault_seed": {
+      "fault_type": "db_pool_exhaustion",
+      "service": "payment_service",
+      "style": "vague_customer",
+      "variant": "misleading_upstream_guess"
+    },
+    "expected_symptoms": [
+      "caller assumes upstream stall",
+      "actual local DB wait"
+    ]
+  },
+  {
+    "scenario_id": "scn_dev_07",
+    "prompt_family": "symptom",
+    "incident_description": "Card authorization attempts take nearly half a minute before failing with 504 responses.",
+    "hidden_ground_truth": "downstream_timeout",
+    "fault_seed": {
+      "fault_type": "downstream_timeout",
+      "service": "payment_service",
+      "style": "terse_ops",
+      "variant": "auth_504"
+    },
+    "expected_symptoms": [
+      "~28s authorization delay",
+      "HTTP 504 errors"
+    ]
+  },
+  {
+    "scenario_id": "scn_dev_08",
+    "prompt_family": "symptom",
+    "incident_description": "Users see spinning payment screens for close to 30 seconds and then an error banner appears.",
+    "hidden_ground_truth": "downstream_timeout",
+    "fault_seed": {
+      "fault_type": "downstream_timeout",
+      "service": "payment_service",
+      "style": "vague_customer",
+      "variant": "spinner_hang"
+    },
+    "expected_symptoms": [
+      "long spinner wait",
+      "aborted authorization"
+    ]
+  },
+  {
+    "scenario_id": "scn_dev_09",
+    "prompt_family": "operational_report",
+    "incident_description": "Partner bank settlement sockets are hanging without returning response headers until client abort.",
+    "hidden_ground_truth": "downstream_timeout",
+    "fault_seed": {
+      "fault_type": "downstream_timeout",
+      "service": "payment_service",
+      "style": "verbose_structured",
+      "variant": "partner_hang"
+    },
+    "expected_symptoms": [
+      "outbound socket hang",
+      "elevated failure rate"
+    ]
+  },
+  {
+    "scenario_id": "scn_dev_10",
+    "prompt_family": "operational_report",
+    "incident_description": "Egress traces show outbound HTTPS calls to our external acquirer stalling around 28s per attempt.",
+    "hidden_ground_truth": "downstream_timeout",
+    "fault_seed": {
+      "fault_type": "downstream_timeout",
+      "service": "payment_service",
+      "style": "terse_ops",
+      "variant": "egress_stall"
+    },
+    "expected_symptoms": [
+      "egress latency ~28s",
+      "acquirer stall"
+    ]
+  },
+  {
+    "scenario_id": "scn_dev_11",
+    "prompt_family": "ambiguous_conflicting",
+    "incident_description": "Ops thought the local database might be locked, yet DB CPU is flat while checkout waits nearly 29s.",
+    "hidden_ground_truth": "downstream_timeout",
+    "fault_seed": {
+      "fault_type": "downstream_timeout",
+      "service": "payment_service",
+      "style": "verbose_structured",
+      "variant": "db_red_herring_text"
+    },
+    "expected_symptoms": [
+      "healthy DB",
+      "long external wait"
+    ]
+  },
+  {
+    "scenario_id": "scn_dev_12",
+    "prompt_family": "ambiguous_conflicting",
+    "incident_description": "High latency and 502/504 errors started around 14:10 UTC; team is unsure whether local workers or a vendor stalled.",
+    "hidden_ground_truth": "downstream_timeout",
+    "fault_seed": {
+      "fault_type": "downstream_timeout",
+      "service": "payment_service",
+      "style": "vague_customer",
+      "variant": "uncertain_origin"
+    },
+    "expected_symptoms": [
+      "502/504 errors",
+      "vendor stall"
+    ]
+  },
+  {
+    "scenario_id": "scn_dev_13",
+    "prompt_family": "symptom",
+    "incident_description": "Response times have been creeping upward for two hours and a few requests now fail intermittently.",
+    "hidden_ground_truth": "memory_leak",
+    "fault_seed": {
+      "fault_type": "memory_leak",
+      "service": "payment_service",
+      "style": "terse_ops",
+      "variant": "gradual_creep"
+    },
+    "expected_symptoms": [
+      "gradual slowdown",
+      "occasional errors"
+    ]
+  },
+  {
+    "scenario_id": "scn_dev_14",
+    "prompt_family": "symptom",
+    "incident_description": "Payment containers get sluggish after running for an hour and restart periodically under sustained traffic.",
+    "hidden_ground_truth": "memory_leak",
+    "fault_seed": {
+      "fault_type": "memory_leak",
+      "service": "payment_service",
+      "style": "vague_customer",
+      "variant": "container_sluggish"
+    },
+    "expected_symptoms": [
+      "progressive container slowdown",
+      "near-ceiling RAM"
+    ]
+  },
+  {
+    "scenario_id": "scn_dev_15",
+    "prompt_family": "operational_report",
+    "incident_description": "Prometheus shows worker RSS climbing monotonically from 300MB toward 1.9GB with longer stop-the-world pauses.",
+    "hidden_ground_truth": "memory_leak",
+    "fault_seed": {
+      "fault_type": "memory_leak",
+      "service": "payment_service",
+      "style": "verbose_structured",
+      "variant": "rss_monotonic"
+    },
+    "expected_symptoms": [
+      "RSS climb",
+      "long pause times"
+    ]
+  },
+  {
+    "scenario_id": "scn_dev_16",
+    "prompt_family": "operational_report",
+    "incident_description": "On-call spotted object counts in the session cache never shrinking between traffic bursts.",
+    "hidden_ground_truth": "memory_leak",
+    "fault_seed": {
+      "fault_type": "memory_leak",
+      "service": "payment_service",
+      "style": "terse_ops",
+      "variant": "cache_retention"
+    },
+    "expected_symptoms": [
+      "unreclaimed cache objects",
+      "climbing latency"
+    ]
+  },
+  {
+    "scenario_id": "scn_dev_17",
+    "prompt_family": "ambiguous_conflicting",
+    "incident_description": "Latency climbed from 50ms to 900ms since morning; someone mentioned a recent config tweak or possible resource growth.",
+    "hidden_ground_truth": "memory_leak",
+    "fault_seed": {
+      "fault_type": "memory_leak",
+      "service": "payment_service",
+      "style": "verbose_structured",
+      "include_benign_deploy": true,
+      "variant": "config_or_resource"
+    },
+    "expected_symptoms": [
+      "latency climb",
+      "resource growth"
+    ]
+  },
+  {
+    "scenario_id": "scn_dev_18",
+    "prompt_family": "ambiguous_conflicting",
+    "incident_description": "Intermittent slowdowns on long-lived worker pods while short-lived canary pods respond normally.",
+    "hidden_ground_truth": "memory_leak",
+    "fault_seed": {
+      "fault_type": "memory_leak",
+      "service": "payment_service",
+      "style": "vague_customer",
+      "variant": "pod_age_skew"
+    },
+    "expected_symptoms": [
+      "age-correlated slowdown",
+      "high pod memory"
+    ]
+  },
+  {
+    "scenario_id": "scn_dev_19",
+    "prompt_family": "symptom",
+    "incident_description": "Every single payment attempt began failing instantaneously right after 15:05 UTC with sub-200ms errors.",
+    "hidden_ground_truth": "bad_deployment",
+    "fault_seed": {
+      "fault_type": "bad_deployment",
+      "service": "payment_service",
+      "style": "terse_ops",
+      "variant": "instant_fail"
+    },
+    "expected_symptoms": [
+      "100% immediate failure",
+      "fast error response"
+    ]
+  },
+  {
+    "scenario_id": "scn_dev_20",
+    "prompt_family": "symptom",
+    "incident_description": "Checkout broke completely for all customers within seconds of the afternoon production update.",
+    "hidden_ground_truth": "bad_deployment",
+    "fault_seed": {
+      "fault_type": "bad_deployment",
+      "service": "payment_service",
+      "style": "vague_customer",
+      "variant": "afternoon_outage"
+    },
+    "expected_symptoms": [
+      "total outage after rollout",
+      "error_rate near 1.0"
+    ]
+  },
+  {
+    "scenario_id": "scn_dev_21",
+    "prompt_family": "operational_report",
+    "incident_description": "CI pipeline promoted build rel-2026.12.04 and immediately synthetic probes failed DNS lookup on the outbound target.",
+    "hidden_ground_truth": "bad_deployment",
+    "fault_seed": {
+      "fault_type": "bad_deployment",
+      "service": "payment_service",
+      "style": "verbose_structured",
+      "variant": "dns_rollout"
+    },
+    "expected_symptoms": [
+      "DNS failure after rollout",
+      "config target mismatch"
+    ]
+  },
+  {
+    "scenario_id": "scn_dev_22",
+    "prompt_family": "operational_report",
+    "incident_description": "Environment settings changed in the latest rollout and payment workers now reject every request at dispatch.",
+    "hidden_ground_truth": "bad_deployment",
+    "fault_seed": {
+      "fault_type": "bad_deployment",
+      "service": "payment_service",
+      "style": "terse_ops",
+      "variant": "env_dispatch"
+    },
+    "expected_symptoms": [
+      "env setting change",
+      "100% dispatch rejection"
+    ]
+  },
+  {
+    "scenario_id": "scn_dev_23",
+    "prompt_family": "ambiguous_conflicting",
+    "incident_description": "Error rate jumped to 98% suddenly; half the team suspects an external outage while others saw a pipeline finish.",
+    "hidden_ground_truth": "bad_deployment",
+    "fault_seed": {
+      "fault_type": "bad_deployment",
+      "service": "payment_service",
+      "style": "verbose_structured",
+      "variant": "vendor_vs_pipeline"
+    },
+    "expected_symptoms": [
+      "98% error rate",
+      "recent config rollout"
+    ]
+  },
+  {
+    "scenario_id": "scn_dev_24",
+    "prompt_family": "ambiguous_conflicting",
+    "incident_description": "Fast failures on payment initialization; latency is low so timeouts seem unlikely, maybe bad routing config.",
+    "hidden_ground_truth": "bad_deployment",
+    "fault_seed": {
+      "fault_type": "bad_deployment",
+      "service": "payment_service",
+      "style": "vague_customer",
+      "variant": "fast_fail_routing"
+    },
+    "expected_symptoms": [
+      "fast failure",
+      "routing misconfiguration"
+    ]
+  },
+  {
+    "scenario_id": "scn_dev_25",
+    "prompt_family": "symptom",
+    "incident_description": "A couple of shoppers reported slow page loads around lunch, though error charts stayed quiet.",
+    "hidden_ground_truth": "unresolved",
+    "fault_seed": {
+      "fault_type": "unresolved",
+      "service": "payment_service",
+      "style": "vague_customer",
+      "adversarial_type": "missing_expected_signal",
+      "unresolved_kind": "missing_metrics_snapshot",
+      "missing_signal": true
+    },
+    "expected_symptoms": [
+      "vague slowdown",
+      "missing fault telemetry"
+    ]
+  },
+  {
+    "scenario_id": "scn_dev_26",
+    "prompt_family": "symptom",
+    "incident_description": "Single HTTP 500 spike appeared briefly in dashboards with no accompanying stack trace or metric anomaly.",
+    "hidden_ground_truth": "unresolved",
+    "fault_seed": {
+      "fault_type": "unresolved",
+      "service": "payment_service",
+      "style": "terse_ops",
+      "unresolved_kind": "generic_500_missing_signal",
+      "missing_signal": true
+    },
+    "expected_symptoms": [
+      "generic 500 only",
+      "missing root-cause log"
+    ]
+  },
+  {
+    "scenario_id": "scn_dev_27",
+    "prompt_family": "operational_report",
+    "incident_description": "Automated monitor saw latency jump briefly to 620ms for 20 seconds before settling right back to 46ms.",
+    "hidden_ground_truth": "unresolved",
+    "fault_seed": {
+      "fault_type": "unresolved",
+      "service": "payment_service",
+      "style": "verbose_structured",
+      "adversarial_type": "transient_spike_recovered",
+      "unresolved_kind": "transient_spike_recovered"
+    },
+    "expected_symptoms": [
+      "transient spike recovered",
+      "current metrics healthy"
+    ]
+  },
+  {
+    "scenario_id": "scn_dev_28",
+    "prompt_family": "operational_report",
+    "incident_description": "Log collector returned empty entries for the incident window while service health metrics appear unremarkable.",
+    "hidden_ground_truth": "unresolved",
+    "fault_seed": {
+      "fault_type": "unresolved",
+      "service": "payment_service",
+      "style": "terse_ops",
+      "unresolved_kind": "missing_logs",
+      "missing_signal": true
+    },
+    "expected_symptoms": [
+      "missing logs",
+      "healthy metrics"
+    ]
+  },
+  {
+    "scenario_id": "scn_dev_29",
+    "prompt_family": "ambiguous_conflicting",
+    "incident_description": "Checkout failures show both blocked local SQL slots and stalled external bank sockets at the exact same timestamp.",
+    "hidden_ground_truth": "unresolved",
+    "fault_seed": {
+      "fault_type": "unresolved",
+      "service": "payment_service",
+      "style": "terse_ops",
+      "adversarial_type": "dual_competing_evidence",
+      "unresolved_kind": "dual_competing_evidence"
+    },
+    "expected_symptoms": [
+      "competing DB and upstream signals",
+      "near-tie conflict"
+    ]
+  },
+  {
+    "scenario_id": "scn_dev_30",
+    "prompt_family": "ambiguous_conflicting",
+    "incident_description": "Alert claims a bad configuration rollout broke checkout, but release diff touched only logging format and metrics show normal errors.",
+    "hidden_ground_truth": "unresolved",
+    "fault_seed": {
+      "fault_type": "unresolved",
+      "service": "payment_service",
+      "style": "verbose_structured",
+      "unresolved_kind": "false_deploy_alarm",
+      "missing_signal": true
+    },
+    "expected_symptoms": [
+      "benign deploy",
+      "missing fault evidence"
+    ]
+  }
+]
