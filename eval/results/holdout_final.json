@@ -1,0 +1,1100 @@
+{
+  "config": "config_c",
+  "metrics": {
+    "count": 15,
+    "classification": {
+      "overall_accuracy": {
+        "numerator": 14,
+        "denominator": 15,
+        "ratio": "14/15",
+        "pct": 93.33
+      },
+      "per_hypothesis": {
+        "db_pool_exhaustion": {
+          "precision": {
+            "numerator": 2,
+            "denominator": 2,
+            "ratio": "2/2",
+            "pct": 100.0
+          },
+          "recall": {
+            "numerator": 2,
+            "denominator": 3,
+            "ratio": "2/3",
+            "pct": 66.67
+          },
+          "f1": 0.8
+        },
+        "downstream_timeout": {
+          "precision": {
+            "numerator": 3,
+            "denominator": 3,
+            "ratio": "3/3",
+            "pct": 100.0
+          },
+          "recall": {
+            "numerator": 3,
+            "denominator": 3,
+            "ratio": "3/3",
+            "pct": 100.0
+          },
+          "f1": 1.0
+        },
+        "memory_leak": {
+          "precision": {
+            "numerator": 3,
+            "denominator": 3,
+            "ratio": "3/3",
+            "pct": 100.0
+          },
+          "recall": {
+            "numerator": 3,
+            "denominator": 3,
+            "ratio": "3/3",
+            "pct": 100.0
+          },
+          "f1": 1.0
+        },
+        "bad_deployment": {
+          "precision": {
+            "numerator": 3,
+            "denominator": 3,
+            "ratio": "3/3",
+            "pct": 100.0
+          },
+          "recall": {
+            "numerator": 3,
+            "denominator": 3,
+            "ratio": "3/3",
+            "pct": 100.0
+          },
+          "f1": 1.0
+        },
+        "unresolved": {
+          "precision": {
+            "numerator": 3,
+            "denominator": 4,
+            "ratio": "3/4",
+            "pct": 75.0
+          },
+          "recall": {
+            "numerator": 3,
+            "denominator": 3,
+            "ratio": "3/3",
+            "pct": 100.0
+          },
+          "f1": 0.8571
+        }
+      },
+      "macro_f1": 0.9314,
+      "confusion_matrix": {
+        "db_pool_exhaustion": {
+          "db_pool_exhaustion": 2,
+          "downstream_timeout": 0,
+          "memory_leak": 0,
+          "bad_deployment": 0,
+          "unresolved": 1
+        },
+        "downstream_timeout": {
+          "db_pool_exhaustion": 0,
+          "downstream_timeout": 3,
+          "memory_leak": 0,
+          "bad_deployment": 0,
+          "unresolved": 0
+        },
+        "memory_leak": {
+          "db_pool_exhaustion": 0,
+          "downstream_timeout": 0,
+          "memory_leak": 3,
+          "bad_deployment": 0,
+          "unresolved": 0
+        },
+        "bad_deployment": {
+          "db_pool_exhaustion": 0,
+          "downstream_timeout": 0,
+          "memory_leak": 0,
+          "bad_deployment": 3,
+          "unresolved": 0
+        },
+        "unresolved": {
+          "db_pool_exhaustion": 0,
+          "downstream_timeout": 0,
+          "memory_leak": 0,
+          "bad_deployment": 0,
+          "unresolved": 3
+        }
+      }
+    },
+    "evidence_quality": {
+      "evidence_precision": {
+        "numerator": 48,
+        "denominator": 52,
+        "ratio": "48/52",
+        "pct": 92.31
+      },
+      "evidence_recall": {
+        "numerator": 48,
+        "denominator": 62,
+        "ratio": "48/62",
+        "pct": 77.42
+      },
+      "relevant_retrieved": 48,
+      "irrelevant_retrieved": 4,
+      "relevant_missed": 14
+    },
+    "citation_quality": {
+      "structural_validity": {
+        "numerator": 52,
+        "denominator": 52,
+        "ratio": "52/52",
+        "pct": 100.0
+      }
+    },
+    "abstention": {
+      "correct_abstention": {
+        "numerator": 3,
+        "denominator": 3,
+        "ratio": "3/3",
+        "pct": 100.0
+      },
+      "incorrect_abstention": {
+        "numerator": 1,
+        "denominator": 12,
+        "ratio": "1/12",
+        "pct": 8.33
+      },
+      "false_confidence_on_unresolved": {
+        "numerator": 0,
+        "denominator": 3,
+        "ratio": "0/3",
+        "pct": 0.0
+      },
+      "false_confidence_overall": {
+        "numerator": 0,
+        "denominator": 15,
+        "ratio": "0/15",
+        "pct": 0.0
+      }
+    },
+    "performance": {
+      "avg_latency_sec": 15.5259,
+      "p50_latency_sec": 6.8263,
+      "p95_latency_sec": 36.3215,
+      "avg_llm_calls": 4.8,
+      "total_llm_calls": 72,
+      "avg_cost_usd": 0.001083,
+      "total_cost_usd": 0.016251
+    }
+  },
+  "records": [
+    {
+      "config": "config_c",
+      "scenario_id": "scn_hold_01",
+      "prompt_family": "symptom",
+      "adversarial_type": null,
+      "predicted": "unresolved",
+      "actual": "db_pool_exhaustion",
+      "status": "insufficient_evidence",
+      "confidence_score": 0.0,
+      "citations": [
+        {
+          "source": "deployments/order_service/history",
+          "source_type": "deployments",
+          "line_start": null,
+          "line_end": null,
+          "snippet": "Routine dependency patch bump with no runtime config edits",
+          "snippet_hash": "b574bc92e0d622fc",
+          "classification": "contradicts",
+          "hypothesis_id": "bad_deployment",
+          "summary": "Deployments: Routine dependency patch bump with no runtime config edits; config_diff empty, so no broken setting introduced.",
+          "evidence_id": "D1"
+        }
+      ],
+      "latency_sec": 3.4596,
+      "llm_calls": 3,
+      "input_tokens": 1320,
+      "output_tokens": 1942,
+      "estimated_cost_usd": 0.001363,
+      "judgment_method": "llm",
+      "dropped_judgments": 0
+    },
+    {
+      "config": "config_c",
+      "scenario_id": "scn_hold_02",
+      "prompt_family": "operational_report",
+      "adversarial_type": null,
+      "predicted": "db_pool_exhaustion",
+      "actual": "db_pool_exhaustion",
+      "status": "resolved",
+      "confidence_score": 0.83,
+      "citations": [
+        {
+          "source": "data/logs/payment_service.log",
+          "source_type": "logs",
+          "line_start": 2,
+          "line_end": 2,
+          "snippet": "Worker process checkout-worker-04 failed to borrow a PostgreSQL handle within the 4500ms budget because all 10 pooled sockets are occupied.",
+          "snippet_hash": "459c9d72a17109fe",
+          "classification": "supports",
+          "hypothesis_id": "db_pool_exhaustion",
+          "summary": "Logs: Worker process failed to borrow a PostgreSQL handle because all 10 pooled sockets are occupied.",
+          "evidence_id": "L1"
+        },
+        {
+          "source": "data/logs/payment_service.log",
+          "source_type": "logs",
+          "line_start": 3,
+          "line_end": 3,
+          "snippet": "Relational datastore connection queue backed up with 19 waiting payment writes.",
+          "snippet_hash": "c80ebbb469c68312",
+          "classification": "supports",
+          "hypothesis_id": "db_pool_exhaustion",
+          "summary": "Logs: Relational datastore connection queue backed up with waiting payment writes.",
+          "evidence_id": "L2"
+        },
+        {
+          "source": "data/metrics/payment_service.json",
+          "source_type": "metrics",
+          "line_start": null,
+          "line_end": null,
+          "snippet": "error_rate=0.84",
+          "snippet_hash": "1e3b787b4e46acf3",
+          "classification": "supports",
+          "hypothesis_id": "db_pool_exhaustion",
+          "summary": "Metrics: High error rate metric corresponding with resource exhaustion.",
+          "evidence_id": "M1"
+        },
+        {
+          "source": "data/metrics/payment_service.json",
+          "source_type": "metrics",
+          "line_start": null,
+          "line_end": null,
+          "snippet": "latency_ms=4350.0",
+          "snippet_hash": "416023aac8a9ce2d",
+          "classification": "supports",
+          "hypothesis_id": "db_pool_exhaustion",
+          "summary": "Metrics: Extremely high latency metric pointing to waiting requests.",
+          "evidence_id": "M2"
+        },
+        {
+          "source": "data/metrics/payment_service.json",
+          "source_type": "metrics",
+          "line_start": null,
+          "line_end": null,
+          "snippet": "db_connections_active=10",
+          "snippet_hash": "3638c5487fd9be72",
+          "classification": "supports",
+          "hypothesis_id": "db_pool_exhaustion",
+          "summary": "Metrics: Active database connections are at the pool limit of 10.",
+          "evidence_id": "M3"
+        }
+      ],
+      "latency_sec": 5.8025,
+      "llm_calls": 4,
+      "input_tokens": 1376,
+      "output_tokens": 1156,
+      "estimated_cost_usd": 0.0009,
+      "judgment_method": "llm",
+      "dropped_judgments": 0
+    },
+    {
+      "config": "config_c",
+      "scenario_id": "scn_hold_03",
+      "prompt_family": "ambiguous_conflicting",
+      "adversarial_type": null,
+      "predicted": "db_pool_exhaustion",
+      "actual": "db_pool_exhaustion",
+      "status": "resolved",
+      "confidence_score": 0.83,
+      "citations": [
+        {
+          "source": "data/logs/payment_service.log",
+          "source_type": "logs",
+          "line_start": 2,
+          "line_end": 2,
+          "snippet": "Checkout handler gave up after waiting too long for the shared ledger store to hand back a free slot.",
+          "snippet_hash": "cf89a1af2153e5c1",
+          "classification": "supports",
+          "hypothesis_id": "db_pool_exhaustion",
+          "summary": "Logs: Log shows checkout handler waiting for a free slot from the ledger store.",
+          "evidence_id": "L1"
+        },
+        {
+          "source": "data/logs/payment_service.log",
+          "source_type": "logs",
+          "line_start": 3,
+          "line_end": 3,
+          "snippet": "Payment worker paused because every open storage slot was already busy.",
+          "snippet_hash": "f2eb665ff650a3b4",
+          "classification": "supports",
+          "hypothesis_id": "db_pool_exhaustion",
+          "summary": "Logs: Log indicates storage slots are busy, matching database pool exhaustion.",
+          "evidence_id": "L2"
+        },
+        {
+          "source": "data/metrics/payment_service.json",
+          "source_type": "metrics",
+          "line_start": null,
+          "line_end": null,
+          "snippet": "error_rate=0.84",
+          "snippet_hash": "1e3b787b4e46acf3",
+          "classification": "supports",
+          "hypothesis_id": "db_pool_exhaustion",
+          "summary": "Metrics: Elevated error rate aligns with database pool exhaustion symptoms.",
+          "evidence_id": "M1"
+        },
+        {
+          "source": "data/metrics/payment_service.json",
+          "source_type": "metrics",
+          "line_start": null,
+          "line_end": null,
+          "snippet": "latency_ms=4350.0",
+          "snippet_hash": "416023aac8a9ce2d",
+          "classification": "supports",
+          "hypothesis_id": "db_pool_exhaustion",
+          "summary": "Metrics: High latency aligns with requests waiting for available database connections.",
+          "evidence_id": "M2"
+        },
+        {
+          "source": "data/metrics/payment_service.json",
+          "source_type": "metrics",
+          "line_start": null,
+          "line_end": null,
+          "snippet": "db_connections_active=10",
+          "snippet_hash": "3638c5487fd9be72",
+          "classification": "supports",
+          "hypothesis_id": "db_pool_exhaustion",
+          "summary": "Metrics: Active database connections are significantly elevated above baseline.",
+          "evidence_id": "M3"
+        }
+      ],
+      "latency_sec": 19.8696,
+      "llm_calls": 4,
+      "input_tokens": 1379,
+      "output_tokens": 1533,
+      "estimated_cost_usd": 0.001127,
+      "judgment_method": "llm",
+      "dropped_judgments": 0
+    },
+    {
+      "config": "config_c",
+      "scenario_id": "scn_hold_04",
+      "prompt_family": "symptom",
+      "adversarial_type": null,
+      "predicted": "downstream_timeout",
+      "actual": "downstream_timeout",
+      "status": "resolved",
+      "confidence_score": 0.83,
+      "citations": [
+        {
+          "source": "data/logs/payment_service.log",
+          "source_type": "logs",
+          "line_start": 2,
+          "line_end": 2,
+          "snippet": "Card verification step kept spinning while waiting on the bank partner until the user attempt aborted.",
+          "snippet_hash": "738ad534f34ca8d6",
+          "classification": "supports",
+          "hypothesis_id": "downstream_timeout",
+          "summary": "Logs: Logs show card verification spinning waiting on bank partner, indicating external dependency delay.",
+          "evidence_id": "L1"
+        },
+        {
+          "source": "data/logs/payment_service.log",
+          "source_type": "logs",
+          "line_start": 3,
+          "line_end": 3,
+          "snippet": "External clearing vendor stayed silent for almost half a minute on authorization requests.",
+          "snippet_hash": "11749f31adea9da7",
+          "classification": "supports",
+          "hypothesis_id": "downstream_timeout",
+          "summary": "Logs: External clearing vendor silent for ~30s on auth requests, pointing to slow external dependency.",
+          "evidence_id": "L2"
+        },
+        {
+          "source": "data/metrics/payment_service.json",
+          "source_type": "metrics",
+          "line_start": null,
+          "line_end": null,
+          "snippet": "error_rate=0.76",
+          "snippet_hash": "39809eb3d019e875",
+          "classification": "supports",
+          "hypothesis_id": "downstream_timeout",
+          "summary": "Metrics: Error rate 0.76 far above baseline, likely due to timeouts from slow external calls.",
+          "evidence_id": "M1"
+        },
+        {
+          "source": "data/metrics/payment_service.json",
+          "source_type": "metrics",
+          "line_start": null,
+          "line_end": null,
+          "snippet": "latency_ms=28600.0",
+          "snippet_hash": "e775c85d79145a64",
+          "classification": "supports",
+          "hypothesis_id": "downstream_timeout",
+          "summary": "Metrics: Latency 28,600ms far exceeds baseline, consistent with downstream dependency delays.",
+          "evidence_id": "M2"
+        },
+        {
+          "source": "data/metrics/payment_service.json",
+          "source_type": "metrics",
+          "line_start": null,
+          "line_end": null,
+          "snippet": "dependency_latency_ms=28400.0",
+          "snippet_hash": "344ea7f1853f7891",
+          "classification": "supports",
+          "hypothesis_id": "downstream_timeout",
+          "summary": "Metrics: Dependency latency 28,400ms far above baseline, confirming slow external service.",
+          "evidence_id": "M3"
+        }
+      ],
+      "latency_sec": 37.3254,
+      "llm_calls": 3,
+      "input_tokens": 1625,
+      "output_tokens": 2329,
+      "estimated_cost_usd": 0.001641,
+      "judgment_method": "llm",
+      "dropped_judgments": 0
+    },
+    {
+      "config": "config_c",
+      "scenario_id": "scn_hold_05",
+      "prompt_family": "operational_report",
+      "adversarial_type": null,
+      "predicted": "downstream_timeout",
+      "actual": "downstream_timeout",
+      "status": "resolved",
+      "confidence_score": 0.83,
+      "citations": [
+        {
+          "source": "data/logs/payment_service.log",
+          "source_type": "logs",
+          "line_start": 2,
+          "line_end": 2,
+          "snippet": "egress_rpc: peer=acquirer-eu rtt=28400ms state=ABORT_READ",
+          "snippet_hash": "37d0091ae0d98f88",
+          "classification": "supports",
+          "hypothesis_id": "downstream_timeout",
+          "summary": "Logs: High RTT 28400ms and ABORT_READ indicates stalled external RPC.",
+          "evidence_id": "L1"
+        },
+        {
+          "source": "data/logs/payment_service.log",
+          "source_type": "logs",
+          "line_start": 3,
+          "line_end": 3,
+          "snippet": "bank_tls: outbound socket stalled awaiting response bytes",
+          "snippet_hash": "7eb972973133e195",
+          "classification": "supports",
+          "hypothesis_id": "downstream_timeout",
+          "summary": "Logs: Outbound socket stalled awaiting response bytes shows external dependency delay.",
+          "evidence_id": "L2"
+        },
+        {
+          "source": "data/metrics/payment_service.json",
+          "source_type": "metrics",
+          "line_start": null,
+          "line_end": null,
+          "snippet": "error_rate=0.76",
+          "snippet_hash": "39809eb3d019e875",
+          "classification": "supports",
+          "hypothesis_id": "downstream_timeout",
+          "summary": "Metrics: Error rate 0.76 far above baseline indicates many failures due to timeout.",
+          "evidence_id": "M1"
+        },
+        {
+          "source": "data/metrics/payment_service.json",
+          "source_type": "metrics",
+          "line_start": null,
+          "line_end": null,
+          "snippet": "latency_ms=28600.0",
+          "snippet_hash": "e775c85d79145a64",
+          "classification": "supports",
+          "hypothesis_id": "downstream_timeout",
+          "summary": "Metrics: Latency 28600ms far above baseline shows request delays.",
+          "evidence_id": "M2"
+        },
+        {
+          "source": "data/metrics/payment_service.json",
+          "source_type": "metrics",
+          "line_start": null,
+          "line_end": null,
+          "snippet": "dependency_latency_ms=28400.0",
+          "snippet_hash": "344ea7f1853f7891",
+          "classification": "supports",
+          "hypothesis_id": "downstream_timeout",
+          "summary": "Metrics: Dependency latency 28400ms far above baseline confirms slow external call.",
+          "evidence_id": "M3"
+        }
+      ],
+      "latency_sec": 27.2746,
+      "llm_calls": 3,
+      "input_tokens": 1579,
+      "output_tokens": 2647,
+      "estimated_cost_usd": 0.001825,
+      "judgment_method": "llm",
+      "dropped_judgments": 0
+    },
+    {
+      "config": "config_c",
+      "scenario_id": "scn_hold_06",
+      "prompt_family": "ambiguous_conflicting",
+      "adversarial_type": null,
+      "predicted": "downstream_timeout",
+      "actual": "downstream_timeout",
+      "status": "resolved",
+      "confidence_score": 0.83,
+      "citations": [
+        {
+          "source": "data/logs/payment_service.log",
+          "source_type": "logs",
+          "line_start": 2,
+          "line_end": 2,
+          "snippet": "Outbound HTTPS settlement call to partner clearinghouse stalled past 28100ms with no response header before client cancellation.",
+          "snippet_hash": "1ee88102aba99f5e",
+          "classification": "supports",
+          "hypothesis_id": "downstream_timeout",
+          "summary": "Logs: Outbound settlement call stalled >28s, indicating external dependency timeout.",
+          "evidence_id": "L1"
+        },
+        {
+          "source": "data/logs/payment_service.log",
+          "source_type": "logs",
+          "line_start": 3,
+          "line_end": 3,
+          "snippet": "External bank authorization socket hung beyond the 25000ms SLA.",
+          "snippet_hash": "c9ec4ffb9b0f99e9",
+          "classification": "supports",
+          "hypothesis_id": "downstream_timeout",
+          "summary": "Logs: Bank authorization socket hung >25s, showing external dependency delay.",
+          "evidence_id": "L2"
+        },
+        {
+          "source": "data/metrics/payment_service.json",
+          "source_type": "metrics",
+          "line_start": null,
+          "line_end": null,
+          "snippet": "error_rate=0.76",
+          "snippet_hash": "39809eb3d019e875",
+          "classification": "supports",
+          "hypothesis_id": "downstream_timeout",
+          "summary": "Metrics: Error rate 0.76 far above baseline, likely due to external dependency failures.",
+          "evidence_id": "M1"
+        },
+        {
+          "source": "data/metrics/payment_service.json",
+          "source_type": "metrics",
+          "line_start": null,
+          "line_end": null,
+          "snippet": "latency_ms=28600.0",
+          "snippet_hash": "e775c85d79145a64",
+          "classification": "supports",
+          "hypothesis_id": "downstream_timeout",
+          "summary": "Metrics: Request latency 28.6s far exceeds baseline, consistent with external timeout.",
+          "evidence_id": "M2"
+        },
+        {
+          "source": "data/metrics/payment_service.json",
+          "source_type": "metrics",
+          "line_start": null,
+          "line_end": null,
+          "snippet": "dependency_latency_ms=28400.0",
+          "snippet_hash": "344ea7f1853f7891",
+          "classification": "supports",
+          "hypothesis_id": "downstream_timeout",
+          "summary": "Metrics: Dependency latency 28.4s far above baseline, confirming external service delay.",
+          "evidence_id": "M3"
+        }
+      ],
+      "latency_sec": 26.4195,
+      "llm_calls": 3,
+      "input_tokens": 1621,
+      "output_tokens": 2479,
+      "estimated_cost_usd": 0.001731,
+      "judgment_method": "llm",
+      "dropped_judgments": 0
+    },
+    {
+      "config": "config_c",
+      "scenario_id": "scn_hold_07",
+      "prompt_family": "symptom",
+      "adversarial_type": null,
+      "predicted": "memory_leak",
+      "actual": "memory_leak",
+      "status": "resolved",
+      "confidence_score": 0.83,
+      "citations": [
+        {
+          "source": "data/logs/payment_service.log",
+          "source_type": "logs",
+          "line_start": 2,
+          "line_end": 2,
+          "snippet": "Application container kept eating more RAM every ten minutes and stopped freeing old session buffers.",
+          "snippet_hash": "c40a3ff11cf947c3",
+          "classification": "supports",
+          "hypothesis_id": "memory_leak",
+          "summary": "Logs: Memory climbs, session buffers not freed, indicates leak.",
+          "evidence_id": "L1"
+        },
+        {
+          "source": "data/logs/payment_service.log",
+          "source_type": "logs",
+          "line_start": 3,
+          "line_end": 3,
+          "snippet": "Payment worker grew sluggish as process memory climbed close to the container ceiling.",
+          "snippet_hash": "65bbabcbae9ea1ec",
+          "classification": "supports",
+          "hypothesis_id": "memory_leak",
+          "summary": "Logs: Payment worker slow due to high memory, indicates leak.",
+          "evidence_id": "L2"
+        },
+        {
+          "source": "data/metrics/payment_service.json",
+          "source_type": "metrics",
+          "line_start": null,
+          "line_end": null,
+          "snippet": "error_rate=0.08",
+          "snippet_hash": "f4b68772f6094f83",
+          "classification": "supports",
+          "hypothesis_id": "memory_leak",
+          "summary": "Metrics: High error rate coincides with memory leak signs.",
+          "evidence_id": "M1"
+        },
+        {
+          "source": "data/metrics/payment_service.json",
+          "source_type": "metrics",
+          "line_start": null,
+          "line_end": null,
+          "snippet": "latency_ms=910.0",
+          "snippet_hash": "46883cafac0fc76d",
+          "classification": "supports",
+          "hypothesis_id": "memory_leak",
+          "summary": "Metrics: Latency spike aligns with memory leak indicators.",
+          "evidence_id": "M2"
+        },
+        {
+          "source": "data/metrics/payment_service.json",
+          "source_type": "metrics",
+          "line_start": null,
+          "line_end": null,
+          "snippet": "memory_usage_mb=1935.0",
+          "snippet_hash": "6e3738c872bf199d",
+          "classification": "supports",
+          "hypothesis_id": "memory_leak",
+          "summary": "Metrics: Memory usage far above baseline, indicates leak.",
+          "evidence_id": "M3"
+        }
+      ],
+      "latency_sec": 35.8913,
+      "llm_calls": 3,
+      "input_tokens": 1584,
+      "output_tokens": 2744,
+      "estimated_cost_usd": 0.001884,
+      "judgment_method": "llm",
+      "dropped_judgments": 0
+    },
+    {
+      "config": "config_c",
+      "scenario_id": "scn_hold_08",
+      "prompt_family": "operational_report",
+      "adversarial_type": null,
+      "predicted": "memory_leak",
+      "actual": "memory_leak",
+      "status": "resolved",
+      "confidence_score": 0.75,
+      "citations": [
+        {
+          "source": "data/logs/payment_service.log",
+          "source_type": "logs",
+          "line_start": 2,
+          "line_end": 2,
+          "snippet": "proc_mem: rss=1935MiB limit=2048MiB pause_ms=410 reclaim=0B",
+          "snippet_hash": "71be9b859dcd2a56",
+          "classification": "supports",
+          "hypothesis_id": "memory_leak",
+          "summary": "Logs: RSS memory at 1935 MiB close to 2048 MiB limit with high pause time.",
+          "evidence_id": "L1"
+        },
+        {
+          "source": "data/logs/payment_service.log",
+          "source_type": "logs",
+          "line_start": 3,
+          "line_end": 3,
+          "snippet": "alloc_guard: worker heap headroom below 6% after sustained traffic",
+          "snippet_hash": "292191b0d2ce33ef",
+          "classification": "supports",
+          "hypothesis_id": "memory_leak",
+          "summary": "Logs: Worker heap headroom below 6% indicates memory pressure.",
+          "evidence_id": "L2"
+        },
+        {
+          "source": "data/metrics/payment_service.json",
+          "source_type": "metrics",
+          "line_start": null,
+          "line_end": null,
+          "snippet": "memory_usage_mb=1935.0",
+          "snippet_hash": "6e3738c872bf199d",
+          "classification": "supports",
+          "hypothesis_id": "memory_leak",
+          "summary": "Metrics: Memory usage at 1935.0 MB is far above the baseline of 256.0 MB.",
+          "evidence_id": "M3"
+        }
+      ],
+      "latency_sec": 30.4161,
+      "llm_calls": 4,
+      "input_tokens": 1295,
+      "output_tokens": 1084,
+      "estimated_cost_usd": 0.000845,
+      "judgment_method": "llm",
+      "dropped_judgments": 0
+    },
+    {
+      "config": "config_c",
+      "scenario_id": "scn_hold_09",
+      "prompt_family": "ambiguous_conflicting",
+      "adversarial_type": null,
+      "predicted": "memory_leak",
+      "actual": "memory_leak",
+      "status": "resolved",
+      "confidence_score": 0.75,
+      "citations": [
+        {
+          "source": "data/logs/payment_service.log",
+          "source_type": "logs",
+          "line_start": 2,
+          "line_end": 2,
+          "snippet": "Periodic runtime snapshot shows retained request cache objects grew to 1920MB out of 2048MB container limit without shrinking.",
+          "snippet_hash": "8f300bcef9a10775",
+          "classification": "supports",
+          "hypothesis_id": "memory_leak",
+          "summary": "Logs: Logs show retained request cache objects growing to near container limit without shrinking.",
+          "evidence_id": "L1"
+        },
+        {
+          "source": "data/logs/payment_service.log",
+          "source_type": "logs",
+          "line_start": 3,
+          "line_end": 3,
+          "snippet": "Worker pod hit stop-the-world collection stalls while memory consumption stayed pinned near 94%.",
+          "snippet_hash": "cb86d0beb2d81c3c",
+          "classification": "supports",
+          "hypothesis_id": "memory_leak",
+          "summary": "Logs: Logs show stop-the-world collection stalls with memory consumption pinned near 94%.",
+          "evidence_id": "L2"
+        },
+        {
+          "source": "data/metrics/payment_service.json",
+          "source_type": "metrics",
+          "line_start": null,
+          "line_end": null,
+          "snippet": "memory_usage_mb=1935.0",
+          "snippet_hash": "6e3738c872bf199d",
+          "classification": "supports",
+          "hypothesis_id": "memory_leak",
+          "summary": "Metrics: Metric shows memory usage at 1935MB, significantly above the baseline of 256MB.",
+          "evidence_id": "M3"
+        }
+      ],
+      "latency_sec": 18.9749,
+      "llm_calls": 5,
+      "input_tokens": 1295,
+      "output_tokens": 922,
+      "estimated_cost_usd": 0.000747,
+      "judgment_method": "llm",
+      "dropped_judgments": 0
+    },
+    {
+      "config": "config_c",
+      "scenario_id": "scn_hold_10",
+      "prompt_family": "symptom",
+      "adversarial_type": null,
+      "predicted": "bad_deployment",
+      "actual": "bad_deployment",
+      "status": "resolved",
+      "confidence_score": 0.83,
+      "citations": [
+        {
+          "source": "data/logs/payment_service.log",
+          "source_type": "logs",
+          "line_start": 2,
+          "line_end": 2,
+          "snippet": "Release rel-2026.12.04 changed service routing config to an unresolvable host address, causing immediate request failures.",
+          "snippet_hash": "bec749905ce03861",
+          "classification": "supports",
+          "hypothesis_id": "bad_deployment",
+          "summary": "Logs: Log shows release changed routing config to an unresolvable host address causing immediate request failures.",
+          "evidence_id": "L1"
+        },
+        {
+          "source": "data/logs/payment_service.log",
+          "source_type": "logs",
+          "line_start": 3,
+          "line_end": 3,
+          "snippet": "Post-deploy synthetic check failed DNS resolution for updated payment processor endpoint.",
+          "snippet_hash": "3d75812b9d3c964e",
+          "classification": "supports",
+          "hypothesis_id": "bad_deployment",
+          "summary": "Logs: Post-deploy check failed DNS resolution for updated endpoint.",
+          "evidence_id": "L2"
+        },
+        {
+          "source": "data/metrics/payment_service.json",
+          "source_type": "metrics",
+          "line_start": null,
+          "line_end": null,
+          "snippet": "error_rate=0.98",
+          "snippet_hash": "8ebcd8682fa12eb6",
+          "classification": "supports",
+          "hypothesis_id": "bad_deployment",
+          "summary": "Metrics: Massive spike in error rate immediately following the deployment.",
+          "evidence_id": "M1"
+        },
+        {
+          "source": "data/metrics/payment_service.json",
+          "source_type": "metrics",
+          "line_start": null,
+          "line_end": null,
+          "snippet": "latency_ms=130.0",
+          "snippet_hash": "01916799aea47d68",
+          "classification": "supports",
+          "hypothesis_id": "bad_deployment",
+          "summary": "Metrics: Latency significantly elevated above baseline.",
+          "evidence_id": "M2"
+        },
+        {
+          "source": "deployments/payment_service/history",
+          "source_type": "deployments",
+          "line_start": null,
+          "line_end": null,
+          "snippet": "PAY_GW_ENDPOINT=http://bad-gw.internal:8443",
+          "snippet_hash": "c6174b1bb419b5d6",
+          "classification": "supports",
+          "hypothesis_id": "bad_deployment",
+          "summary": "Deployments: Deployment changed the outbound processor endpoint to a bad internal configuration.",
+          "evidence_id": "D1"
+        }
+      ],
+      "latency_sec": 4.5729,
+      "llm_calls": 8,
+      "input_tokens": 1811,
+      "output_tokens": 788,
+      "estimated_cost_usd": 0.000744,
+      "judgment_method": "llm",
+      "dropped_judgments": 0
+    },
+    {
+      "config": "config_c",
+      "scenario_id": "scn_hold_11",
+      "prompt_family": "operational_report",
+      "adversarial_type": null,
+      "predicted": "bad_deployment",
+      "actual": "bad_deployment",
+      "status": "resolved",
+      "confidence_score": 0.75,
+      "citations": [
+        {
+          "source": "data/logs/payment_service.log",
+          "source_type": "logs",
+          "line_start": 2,
+          "line_end": 2,
+          "snippet": "boot_route: env=PAY_GW_ENDPOINT target=http://bad-gw.internal:8443 err=ENXDOMAIN",
+          "snippet_hash": "1aab12ebf817ffee",
+          "classification": "supports",
+          "hypothesis_id": "bad_deployment",
+          "summary": "Logs: Log shows an invalid environment variable or broken gateway URL right after boot/rollout.",
+          "evidence_id": "L1"
+        },
+        {
+          "source": "data/logs/payment_service.log",
+          "source_type": "logs",
+          "line_start": 3,
+          "line_end": 3,
+          "snippet": "dispatch: 100% egress rejected immediately post-rollout rel-2026.12.04",
+          "snippet_hash": "c97615ff671c14ce",
+          "classification": "supports",
+          "hypothesis_id": "bad_deployment",
+          "summary": "Logs: Log indicates immediate failure post-rollout of a recent release.",
+          "evidence_id": "L2"
+        },
+        {
+          "source": "data/metrics/payment_service.json",
+          "source_type": "metrics",
+          "line_start": null,
+          "line_end": null,
+          "snippet": "error_rate=0.98",
+          "snippet_hash": "8ebcd8682fa12eb6",
+          "classification": "supports",
+          "hypothesis_id": "bad_deployment",
+          "summary": "Metrics: Extreme spike in error rate aligns with a bad deployment.",
+          "evidence_id": "M1"
+        }
+      ],
+      "latency_sec": 4.149,
+      "llm_calls": 6,
+      "input_tokens": 1180,
+      "output_tokens": 624,
+      "estimated_cost_usd": 0.000551,
+      "judgment_method": "llm",
+      "dropped_judgments": 0
+    },
+    {
+      "config": "config_c",
+      "scenario_id": "scn_hold_12",
+      "prompt_family": "ambiguous_conflicting",
+      "adversarial_type": null,
+      "predicted": "bad_deployment",
+      "actual": "bad_deployment",
+      "status": "resolved",
+      "confidence_score": 0.8,
+      "citations": [
+        {
+          "source": "data/logs/payment_service.log",
+          "source_type": "logs",
+          "line_start": 2,
+          "line_end": 2,
+          "snippet": "Right after the afternoon update shipped, every payment attempt bounced immediately with a bad destination address.",
+          "snippet_hash": "8c5ae9ac73b862d0",
+          "classification": "supports",
+          "hypothesis_id": "bad_deployment",
+          "summary": "Logs: Errors started right after an update shipped due to a bad destination address.",
+          "evidence_id": "L1"
+        },
+        {
+          "source": "data/logs/payment_service.log",
+          "source_type": "logs",
+          "line_start": 3,
+          "line_end": 3,
+          "snippet": "New release pushed a broken target setting so checkout rejects every card dispatch at once.",
+          "snippet_hash": "f50a6655e6df9fc6",
+          "classification": "supports",
+          "hypothesis_id": "bad_deployment",
+          "summary": "Logs: A new release pushed a broken target setting causing checkout rejections.",
+          "evidence_id": "L2"
+        },
+        {
+          "source": "data/metrics/payment_service.json",
+          "source_type": "metrics",
+          "line_start": null,
+          "line_end": null,
+          "snippet": "error_rate=0.98",
+          "snippet_hash": "8ebcd8682fa12eb6",
+          "classification": "supports",
+          "hypothesis_id": "bad_deployment",
+          "summary": "Metrics: An extreme spike in error rate accompanies the bad release.",
+          "evidence_id": "M1"
+        },
+        {
+          "source": "data/metrics/payment_service.json",
+          "source_type": "metrics",
+          "line_start": null,
+          "line_end": null,
+          "snippet": "latency_ms=130.0",
+          "snippet_hash": "01916799aea47d68",
+          "classification": "supports",
+          "hypothesis_id": "bad_deployment",
+          "summary": "Metrics: Elevated latency accompanies the failed deployment.",
+          "evidence_id": "M2"
+        }
+      ],
+      "latency_sec": 3.7827,
+      "llm_calls": 6,
+      "input_tokens": 1214,
+      "output_tokens": 855,
+      "estimated_cost_usd": 0.000695,
+      "judgment_method": "llm",
+      "dropped_judgments": 0
+    },
+    {
+      "config": "config_c",
+      "scenario_id": "scn_hold_13",
+      "prompt_family": "symptom",
+      "adversarial_type": null,
+      "predicted": "unresolved",
+      "actual": "unresolved",
+      "status": "insufficient_evidence",
+      "confidence_score": 0.0,
+      "citations": [
+        {
+          "source": "deployments/order_service/history",
+          "source_type": "deployments",
+          "line_start": null,
+          "line_end": null,
+          "snippet": "Routine dependency patch bump with no runtime config edits",
+          "snippet_hash": "b574bc92e0d622fc",
+          "classification": "contradicts",
+          "hypothesis_id": "bad_deployment",
+          "summary": "Deployments: Routine dependency patch bump with no runtime config edits; config_diff empty, so no broken setting introduced.",
+          "evidence_id": "D1"
+        }
+      ],
+      "latency_sec": 2.7677,
+      "llm_calls": 4,
+      "input_tokens": 615,
+      "output_tokens": 470,
+      "estimated_cost_usd": 0.000374,
+      "judgment_method": "llm",
+      "dropped_judgments": 0
+    },
+    {
+      "config": "config_c",
+      "scenario_id": "scn_hold_14",
+      "prompt_family": "operational_report",
+      "adversarial_type": null,
+      "predicted": "unresolved",
+      "actual": "unresolved",
+      "status": "insufficient_evidence",
+      "confidence_score": 0.0,
+      "citations": [
+        {
+          "source": "deployments/payment_service/history",
+          "source_type": "deployments",
+          "line_start": null,
+          "line_end": null,
+          "snippet": "Routine dependency patch bump with no runtime config edits",
+          "snippet_hash": "b574bc92e0d622fc",
+          "classification": "contradicts",
+          "hypothesis_id": "bad_deployment",
+          "summary": "Deployments: Recent deployment only changed dependencies with no runtime config edits and no config changes.",
+          "evidence_id": "D1"
+        }
+      ],
+      "latency_sec": 6.8263,
+      "llm_calls": 8,
+      "input_tokens": 1449,
+      "output_tokens": 1164,
+      "estimated_cost_usd": 0.000916,
+      "judgment_method": "llm",
+      "dropped_judgments": 0
+    },
+    {
+      "config": "config_c",
+      "scenario_id": "scn_hold_15",
+      "prompt_family": "ambiguous_conflicting",
+      "adversarial_type": null,
+      "predicted": "unresolved",
+      "actual": "unresolved",
+      "status": "insufficient_evidence",
+      "confidence_score": 0.0,
+      "citations": [
+        {
+          "source": "deployments/payment_service/history",
+          "source_type": "deployments",
+          "line_start": null,
+          "line_end": null,
+          "snippet": "Routine dependency patch bump with no runtime config edits",
+          "snippet_hash": "b574bc92e0d622fc",
+          "classification": "contradicts",
+          "hypothesis_id": "bad_deployment",
+          "summary": "Deployments: Recent deployment only changed documentation with no config changes",
+          "evidence_id": "D1"
+        }
+      ],
+      "latency_sec": 5.3559,
+      "llm_calls": 8,
+      "input_tokens": 1468,
+      "output_tokens": 1146,
+      "estimated_cost_usd": 0.000908,
+      "judgment_method": "llm",
+      "dropped_judgments": 0
+    }
+  ]
+}

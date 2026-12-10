@@ -1,0 +1,362 @@
+[
+  {
+    "scenario_id": "scn_dev_01",
+    "config": "config_a",
+    "entries_seen": 2,
+    "templates_or_lines_used": 2
+  },
+  {
+    "scenario_id": "scn_dev_01",
+    "config": "config_b",
+    "entries_seen": 4,
+    "templates_or_lines_used": 4
+  },
+  {
+    "scenario_id": "scn_dev_02",
+    "config": "config_a",
+    "entries_seen": 3,
+    "templates_or_lines_used": 3
+  },
+  {
+    "scenario_id": "scn_dev_02",
+    "config": "config_b",
+    "entries_seen": 5,
+    "templates_or_lines_used": 5
+  },
+  {
+    "scenario_id": "scn_dev_03",
+    "config": "config_a",
+    "entries_seen": 2,
+    "templates_or_lines_used": 2
+  },
+  {
+    "scenario_id": "scn_dev_03",
+    "config": "config_b",
+    "entries_seen": 4,
+    "templates_or_lines_used": 4
+  },
+  {
+    "scenario_id": "scn_dev_04",
+    "config": "config_a",
+    "entries_seen": 3,
+    "templates_or_lines_used": 3
+  },
+  {
+    "scenario_id": "scn_dev_04",
+    "config": "config_b",
+    "entries_seen": 6,
+    "templates_or_lines_used": 6
+  },
+  {
+    "scenario_id": "scn_dev_05",
+    "config": "config_a",
+    "entries_seen": 3,
+    "templates_or_lines_used": 3
+  },
+  {
+    "scenario_id": "scn_dev_05",
+    "config": "config_b",
+    "entries_seen": 5,
+    "templates_or_lines_used": 5
+  },
+  {
+    "scenario_id": "scn_dev_06",
+    "config": "config_a",
+    "entries_seen": 3,
+    "templates_or_lines_used": 3
+  },
+  {
+    "scenario_id": "scn_dev_06",
+    "config": "config_b",
+    "entries_seen": 6,
+    "templates_or_lines_used": 6
+  },
+  {
+    "scenario_id": "scn_dev_07",
+    "config": "config_a",
+    "entries_seen": 2,
+    "templates_or_lines_used": 2
+  },
+  {
+    "scenario_id": "scn_dev_07",
+    "config": "config_b",
+    "entries_seen": 4,
+    "templates_or_lines_used": 4
+  },
+  {
+    "scenario_id": "scn_dev_08",
+    "config": "config_a",
+    "entries_seen": 3,
+    "templates_or_lines_used": 3
+  },
+  {
+    "scenario_id": "scn_dev_08",
+    "config": "config_b",
+    "entries_seen": 6,
+    "templates_or_lines_used": 6
+  },
+  {
+    "scenario_id": "scn_dev_09",
+    "config": "config_a",
+    "entries_seen": 3,
+    "templates_or_lines_used": 3
+  },
+  {
+    "scenario_id": "scn_dev_09",
+    "config": "config_b",
+    "entries_seen": 5,
+    "templates_or_lines_used": 5
+  },
+  {
+    "scenario_id": "scn_dev_10",
+    "config": "config_a",
+    "entries_seen": 2,
+    "templates_or_lines_used": 2
+  },
+  {
+    "scenario_id": "scn_dev_10",
+    "config": "config_b",
+    "entries_seen": 4,
+    "templates_or_lines_used": 4
+  },
+  {
+    "scenario_id": "scn_dev_11",
+    "config": "config_a",
+    "entries_seen": 3,
+    "templates_or_lines_used": 3
+  },
+  {
+    "scenario_id": "scn_dev_11",
+    "config": "config_b",
+    "entries_seen": 5,
+    "templates_or_lines_used": 5
+  },
+  {
+    "scenario_id": "scn_dev_12",
+    "config": "config_a",
+    "entries_seen": 3,
+    "templates_or_lines_used": 3
+  },
+  {
+    "scenario_id": "scn_dev_12",
+    "config": "config_b",
+    "entries_seen": 6,
+    "templates_or_lines_used": 6
+  },
+  {
+    "scenario_id": "scn_dev_13",
+    "config": "config_a",
+    "entries_seen": 2,
+    "templates_or_lines_used": 2
+  },
+  {
+    "scenario_id": "scn_dev_13",
+    "config": "config_b",
+    "entries_seen": 4,
+    "templates_or_lines_used": 4
+  },
+  {
+    "scenario_id": "scn_dev_14",
+    "config": "config_a",
+    "entries_seen": 3,
+    "templates_or_lines_used": 3
+  },
+  {
+    "scenario_id": "scn_dev_14",
+    "config": "config_b",
+    "entries_seen": 6,
+    "templates_or_lines_used": 6
+  },
+  {
+    "scenario_id": "scn_dev_15",
+    "config": "config_a",
+    "entries_seen": 3,
+    "templates_or_lines_used": 3
+  },
+  {
+    "scenario_id": "scn_dev_15",
+    "config": "config_b",
+    "entries_seen": 5,
+    "templates_or_lines_used": 5
+  },
+  {
+    "scenario_id": "scn_dev_16",
+    "config": "config_a",
+    "entries_seen": 2,
+    "templates_or_lines_used": 2
+  },
+  {
+    "scenario_id": "scn_dev_16",
+    "config": "config_b",
+    "entries_seen": 4,
+    "templates_or_lines_used": 4
+  },
+  {
+    "scenario_id": "scn_dev_17",
+    "config": "config_a",
+    "entries_seen": 3,
+    "templates_or_lines_used": 3
+  },
+  {
+    "scenario_id": "scn_dev_17",
+    "config": "config_b",
+    "entries_seen": 5,
+    "templates_or_lines_used": 5
+  },
+  {
+    "scenario_id": "scn_dev_18",
+    "config": "config_a",
+    "entries_seen": 3,
+    "templates_or_lines_used": 3
+  },
+  {
+    "scenario_id": "scn_dev_18",
+    "config": "config_b",
+    "entries_seen": 6,
+    "templates_or_lines_used": 6
+  },
+  {
+    "scenario_id": "scn_dev_19",
+    "config": "config_a",
+    "entries_seen": 2,
+    "templates_or_lines_used": 2
+  },
+  {
+    "scenario_id": "scn_dev_19",
+    "config": "config_b",
+    "entries_seen": 4,
+    "templates_or_lines_used": 4
+  },
+  {
+    "scenario_id": "scn_dev_20",
+    "config": "config_a",
+    "entries_seen": 3,
+    "templates_or_lines_used": 3
+  },
+  {
+    "scenario_id": "scn_dev_20",
+    "config": "config_b",
+    "entries_seen": 6,
+    "templates_or_lines_used": 6
+  },
+  {
+    "scenario_id": "scn_dev_21",
+    "config": "config_a",
+    "entries_seen": 3,
+    "templates_or_lines_used": 3
+  },
+  {
+    "scenario_id": "scn_dev_21",
+    "config": "config_b",
+    "entries_seen": 5,
+    "templates_or_lines_used": 5
+  },
+  {
+    "scenario_id": "scn_dev_22",
+    "config": "config_a",
+    "entries_seen": 2,
+    "templates_or_lines_used": 2
+  },
+  {
+    "scenario_id": "scn_dev_22",
+    "config": "config_b",
+    "entries_seen": 4,
+    "templates_or_lines_used": 4
+  },
+  {
+    "scenario_id": "scn_dev_23",
+    "config": "config_a",
+    "entries_seen": 3,
+    "templates_or_lines_used": 3
+  },
+  {
+    "scenario_id": "scn_dev_23",
+    "config": "config_b",
+    "entries_seen": 5,
+    "templates_or_lines_used": 5
+  },
+  {
+    "scenario_id": "scn_dev_24",
+    "config": "config_a",
+    "entries_seen": 3,
+    "templates_or_lines_used": 3
+  },
+  {
+    "scenario_id": "scn_dev_24",
+    "config": "config_b",
+    "entries_seen": 6,
+    "templates_or_lines_used": 6
+  },
+  {
+    "scenario_id": "scn_dev_25",
+    "config": "config_a",
+    "entries_seen": 2,
+    "templates_or_lines_used": 2
+  },
+  {
+    "scenario_id": "scn_dev_25",
+    "config": "config_b",
+    "entries_seen": 5,
+    "templates_or_lines_used": 5
+  },
+  {
+    "scenario_id": "scn_dev_26",
+    "config": "config_a",
+    "entries_seen": 1,
+    "templates_or_lines_used": 1
+  },
+  {
+    "scenario_id": "scn_dev_26",
+    "config": "config_b",
+    "entries_seen": 3,
+    "templates_or_lines_used": 3
+  },
+  {
+    "scenario_id": "scn_dev_27",
+    "config": "config_a",
+    "entries_seen": 2,
+    "templates_or_lines_used": 2
+  },
+  {
+    "scenario_id": "scn_dev_27",
+    "config": "config_b",
+    "entries_seen": 4,
+    "templates_or_lines_used": 4
+  },
+  {
+    "scenario_id": "scn_dev_28",
+    "config": "config_a",
+    "entries_seen": 0,
+    "templates_or_lines_used": 0
+  },
+  {
+    "scenario_id": "scn_dev_28",
+    "config": "config_b",
+    "entries_seen": 0,
+    "templates_or_lines_used": 0
+  },
+  {
+    "scenario_id": "scn_dev_29",
+    "config": "config_a",
+    "entries_seen": 2,
+    "templates_or_lines_used": 2
+  },
+  {
+    "scenario_id": "scn_dev_29",
+    "config": "config_b",
+    "entries_seen": 4,
+    "templates_or_lines_used": 4
+  },
+  {
+    "scenario_id": "scn_dev_30",
+    "config": "config_a",
+    "entries_seen": 2,
+    "templates_or_lines_used": 2
+  },
+  {
+    "scenario_id": "scn_dev_30",
+    "config": "config_b",
+    "entries_seen": 4,
+    "templates_or_lines_used": 4
+  }
+]

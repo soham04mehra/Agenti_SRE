@@ -1,0 +1,666 @@
+{
+  "configs": {
+    "config_a": {
+      "count": 30,
+      "classification": {
+        "overall_accuracy": {
+          "numerator": 10,
+          "denominator": 30,
+          "ratio": "10/30",
+          "pct": 33.33
+        },
+        "per_hypothesis": {
+          "db_pool_exhaustion": {
+            "precision": {
+              "numerator": 5,
+              "denominator": 6,
+              "ratio": "5/6",
+              "pct": 83.33
+            },
+            "recall": {
+              "numerator": 5,
+              "denominator": 6,
+              "ratio": "5/6",
+              "pct": 83.33
+            },
+            "f1": 0.8333
+          },
+          "downstream_timeout": {
+            "precision": {
+              "numerator": 0,
+              "denominator": 0,
+              "ratio": "0/0",
+              "pct": 0.0
+            },
+            "recall": {
+              "numerator": 0,
+              "denominator": 6,
+              "ratio": "0/6",
+              "pct": 0.0
+            },
+            "f1": 0.0
+          },
+          "memory_leak": {
+            "precision": {
+              "numerator": 0,
+              "denominator": 0,
+              "ratio": "0/0",
+              "pct": 0.0
+            },
+            "recall": {
+              "numerator": 0,
+              "denominator": 6,
+              "ratio": "0/6",
+              "pct": 0.0
+            },
+            "f1": 0.0
+          },
+          "bad_deployment": {
+            "precision": {
+              "numerator": 0,
+              "denominator": 0,
+              "ratio": "0/0",
+              "pct": 0.0
+            },
+            "recall": {
+              "numerator": 0,
+              "denominator": 6,
+              "ratio": "0/6",
+              "pct": 0.0
+            },
+            "f1": 0.0
+          },
+          "unresolved": {
+            "precision": {
+              "numerator": 5,
+              "denominator": 24,
+              "ratio": "5/24",
+              "pct": 20.83
+            },
+            "recall": {
+              "numerator": 5,
+              "denominator": 6,
+              "ratio": "5/6",
+              "pct": 83.33
+            },
+            "f1": 0.3333
+          }
+        },
+        "macro_f1": 0.2333,
+        "confusion_matrix": {
+          "db_pool_exhaustion": {
+            "db_pool_exhaustion": 5,
+            "downstream_timeout": 0,
+            "memory_leak": 0,
+            "bad_deployment": 0,
+            "unresolved": 1
+          },
+          "downstream_timeout": {
+            "db_pool_exhaustion": 0,
+            "downstream_timeout": 0,
+            "memory_leak": 0,
+            "bad_deployment": 0,
+            "unresolved": 6
+          },
+          "memory_leak": {
+            "db_pool_exhaustion": 0,
+            "downstream_timeout": 0,
+            "memory_leak": 0,
+            "bad_deployment": 0,
+            "unresolved": 6
+          },
+          "bad_deployment": {
+            "db_pool_exhaustion": 0,
+            "downstream_timeout": 0,
+            "memory_leak": 0,
+            "bad_deployment": 0,
+            "unresolved": 6
+          },
+          "unresolved": {
+            "db_pool_exhaustion": 1,
+            "downstream_timeout": 0,
+            "memory_leak": 0,
+            "bad_deployment": 0,
+            "unresolved": 5
+          }
+        }
+      },
+      "evidence_quality": {
+        "evidence_precision": {
+          "numerator": 17,
+          "denominator": 58,
+          "ratio": "17/58",
+          "pct": 29.31
+        },
+        "evidence_recall": {
+          "numerator": 34,
+          "denominator": 126,
+          "ratio": "34/126",
+          "pct": 26.98
+        },
+        "relevant_retrieved": 17,
+        "irrelevant_retrieved": 41,
+        "relevant_missed": 92
+      },
+      "citation_quality": {
+        "structural_validity": {
+          "numerator": 58,
+          "denominator": 58,
+          "ratio": "58/58",
+          "pct": 100.0
+        }
+      },
+      "abstention": {
+        "correct_abstention": {
+          "numerator": 5,
+          "denominator": 6,
+          "ratio": "5/6",
+          "pct": 83.33
+        },
+        "incorrect_abstention": {
+          "numerator": 19,
+          "denominator": 24,
+          "ratio": "19/24",
+          "pct": 79.17
+        },
+        "false_confidence_on_unresolved": {
+          "numerator": 1,
+          "denominator": 6,
+          "ratio": "1/6",
+          "pct": 16.67
+        },
+        "false_confidence_overall": {
+          "numerator": 1,
+          "denominator": 30,
+          "ratio": "1/30",
+          "pct": 3.33
+        }
+      },
+      "performance": {
+        "avg_latency_sec": 10.7314,
+        "p50_latency_sec": 11.9576,
+        "p95_latency_sec": 16.858,
+        "avg_llm_calls": 2.0,
+        "total_llm_calls": 60,
+        "avg_cost_usd": 0.000724,
+        "total_cost_usd": 0.021706
+      }
+    },
+    "config_b": {
+      "count": 30,
+      "classification": {
+        "overall_accuracy": {
+          "numerator": 10,
+          "denominator": 30,
+          "ratio": "10/30",
+          "pct": 33.33
+        },
+        "per_hypothesis": {
+          "db_pool_exhaustion": {
+            "precision": {
+              "numerator": 5,
+              "denominator": 6,
+              "ratio": "5/6",
+              "pct": 83.33
+            },
+            "recall": {
+              "numerator": 5,
+              "denominator": 6,
+              "ratio": "5/6",
+              "pct": 83.33
+            },
+            "f1": 0.8333
+          },
+          "downstream_timeout": {
+            "precision": {
+              "numerator": 0,
+              "denominator": 0,
+              "ratio": "0/0",
+              "pct": 0.0
+            },
+            "recall": {
+              "numerator": 0,
+              "denominator": 6,
+              "ratio": "0/6",
+              "pct": 0.0
+            },
+            "f1": 0.0
+          },
+          "memory_leak": {
+            "precision": {
+              "numerator": 0,
+              "denominator": 0,
+              "ratio": "0/0",
+              "pct": 0.0
+            },
+            "recall": {
+              "numerator": 0,
+              "denominator": 6,
+              "ratio": "0/6",
+              "pct": 0.0
+            },
+            "f1": 0.0
+          },
+          "bad_deployment": {
+            "precision": {
+              "numerator": 0,
+              "denominator": 0,
+              "ratio": "0/0",
+              "pct": 0.0
+            },
+            "recall": {
+              "numerator": 0,
+              "denominator": 6,
+              "ratio": "0/6",
+              "pct": 0.0
+            },
+            "f1": 0.0
+          },
+          "unresolved": {
+            "precision": {
+              "numerator": 5,
+              "denominator": 24,
+              "ratio": "5/24",
+              "pct": 20.83
+            },
+            "recall": {
+              "numerator": 5,
+              "denominator": 6,
+              "ratio": "5/6",
+              "pct": 83.33
+            },
+            "f1": 0.3333
+          }
+        },
+        "macro_f1": 0.2333,
+        "confusion_matrix": {
+          "db_pool_exhaustion": {
+            "db_pool_exhaustion": 5,
+            "downstream_timeout": 0,
+            "memory_leak": 0,
+            "bad_deployment": 0,
+            "unresolved": 1
+          },
+          "downstream_timeout": {
+            "db_pool_exhaustion": 0,
+            "downstream_timeout": 0,
+            "memory_leak": 0,
+            "bad_deployment": 0,
+            "unresolved": 6
+          },
+          "memory_leak": {
+            "db_pool_exhaustion": 0,
+            "downstream_timeout": 0,
+            "memory_leak": 0,
+            "bad_deployment": 0,
+            "unresolved": 6
+          },
+          "bad_deployment": {
+            "db_pool_exhaustion": 0,
+            "downstream_timeout": 0,
+            "memory_leak": 0,
+            "bad_deployment": 0,
+            "unresolved": 6
+          },
+          "unresolved": {
+            "db_pool_exhaustion": 1,
+            "downstream_timeout": 0,
+            "memory_leak": 0,
+            "bad_deployment": 0,
+            "unresolved": 5
+          }
+        }
+      },
+      "evidence_quality": {
+        "evidence_precision": {
+          "numerator": 17,
+          "denominator": 58,
+          "ratio": "17/58",
+          "pct": 29.31
+        },
+        "evidence_recall": {
+          "numerator": 34,
+          "denominator": 126,
+          "ratio": "34/126",
+          "pct": 26.98
+        },
+        "relevant_retrieved": 17,
+        "irrelevant_retrieved": 41,
+        "relevant_missed": 92
+      },
+      "citation_quality": {
+        "structural_validity": {
+          "numerator": 58,
+          "denominator": 58,
+          "ratio": "58/58",
+          "pct": 100.0
+        }
+      },
+      "abstention": {
+        "correct_abstention": {
+          "numerator": 5,
+          "denominator": 6,
+          "ratio": "5/6",
+          "pct": 83.33
+        },
+        "incorrect_abstention": {
+          "numerator": 19,
+          "denominator": 24,
+          "ratio": "19/24",
+          "pct": 79.17
+        },
+        "false_confidence_on_unresolved": {
+          "numerator": 1,
+          "denominator": 6,
+          "ratio": "1/6",
+          "pct": 16.67
+        },
+        "false_confidence_overall": {
+          "numerator": 1,
+          "denominator": 30,
+          "ratio": "1/30",
+          "pct": 3.33
+        }
+      },
+      "performance": {
+        "avg_latency_sec": 11.4112,
+        "p50_latency_sec": 11.7585,
+        "p95_latency_sec": 16.126,
+        "avg_llm_calls": 2.0,
+        "total_llm_calls": 60,
+        "avg_cost_usd": 0.000686,
+        "total_cost_usd": 0.020585
+      }
+    },
+    "config_c": {
+      "count": 30,
+      "classification": {
+        "overall_accuracy": {
+          "numerator": 24,
+          "denominator": 30,
+          "ratio": "24/30",
+          "pct": 80.0
+        },
+        "per_hypothesis": {
+          "db_pool_exhaustion": {
+            "precision": {
+              "numerator": 5,
+              "denominator": 5,
+              "ratio": "5/5",
+              "pct": 100.0
+            },
+            "recall": {
+              "numerator": 5,
+              "denominator": 6,
+              "ratio": "5/6",
+              "pct": 83.33
+            },
+            "f1": 0.9091
+          },
+          "downstream_timeout": {
+            "precision": {
+              "numerator": 2,
+              "denominator": 2,
+              "ratio": "2/2",
+              "pct": 100.0
+            },
+            "recall": {
+              "numerator": 2,
+              "denominator": 6,
+              "ratio": "2/6",
+              "pct": 33.33
+            },
+            "f1": 0.5
+          },
+          "memory_leak": {
+            "precision": {
+              "numerator": 5,
+              "denominator": 5,
+              "ratio": "5/5",
+              "pct": 100.0
+            },
+            "recall": {
+              "numerator": 5,
+              "denominator": 6,
+              "ratio": "5/6",
+              "pct": 83.33
+            },
+            "f1": 0.9091
+          },
+          "bad_deployment": {
+            "precision": {
+              "numerator": 6,
+              "denominator": 6,
+              "ratio": "6/6",
+              "pct": 100.0
+            },
+            "recall": {
+              "numerator": 6,
+              "denominator": 6,
+              "ratio": "6/6",
+              "pct": 100.0
+            },
+            "f1": 1.0
+          },
+          "unresolved": {
+            "precision": {
+              "numerator": 6,
+              "denominator": 12,
+              "ratio": "6/12",
+              "pct": 50.0
+            },
+            "recall": {
+              "numerator": 6,
+              "denominator": 6,
+              "ratio": "6/6",
+              "pct": 100.0
+            },
+            "f1": 0.6667
+          }
+        },
+        "macro_f1": 0.797,
+        "confusion_matrix": {
+          "db_pool_exhaustion": {
+            "db_pool_exhaustion": 5,
+            "downstream_timeout": 0,
+            "memory_leak": 0,
+            "bad_deployment": 0,
+            "unresolved": 1
+          },
+          "downstream_timeout": {
+            "db_pool_exhaustion": 0,
+            "downstream_timeout": 2,
+            "memory_leak": 0,
+            "bad_deployment": 0,
+            "unresolved": 4
+          },
+          "memory_leak": {
+            "db_pool_exhaustion": 0,
+            "downstream_timeout": 0,
+            "memory_leak": 5,
+            "bad_deployment": 0,
+            "unresolved": 1
+          },
+          "bad_deployment": {
+            "db_pool_exhaustion": 0,
+            "downstream_timeout": 0,
+            "memory_leak": 0,
+            "bad_deployment": 6,
+            "unresolved": 0
+          },
+          "unresolved": {
+            "db_pool_exhaustion": 0,
+            "downstream_timeout": 0,
+            "memory_leak": 0,
+            "bad_deployment": 0,
+            "unresolved": 6
+          }
+        }
+      },
+      "evidence_quality": {
+        "evidence_precision": {
+          "numerator": 87,
+          "denominator": 104,
+          "ratio": "87/104",
+          "pct": 83.65
+        },
+        "evidence_recall": {
+          "numerator": 92,
+          "denominator": 126,
+          "ratio": "92/126",
+          "pct": 73.02
+        },
+        "relevant_retrieved": 87,
+        "irrelevant_retrieved": 17,
+        "relevant_missed": 34
+      },
+      "citation_quality": {
+        "structural_validity": {
+          "numerator": 110,
+          "denominator": 110,
+          "ratio": "110/110",
+          "pct": 100.0
+        }
+      },
+      "abstention": {
+        "correct_abstention": {
+          "numerator": 6,
+          "denominator": 6,
+          "ratio": "6/6",
+          "pct": 100.0
+        },
+        "incorrect_abstention": {
+          "numerator": 6,
+          "denominator": 24,
+          "ratio": "6/24",
+          "pct": 25.0
+        },
+        "false_confidence_on_unresolved": {
+          "numerator": 0,
+          "denominator": 6,
+          "ratio": "0/6",
+          "pct": 0.0
+        },
+        "false_confidence_overall": {
+          "numerator": 0,
+          "denominator": 30,
+          "ratio": "0/30",
+          "pct": 0.0
+        }
+      },
+      "performance": {
+        "avg_latency_sec": 38.9702,
+        "p50_latency_sec": 12.0303,
+        "p95_latency_sec": 214.565,
+        "avg_llm_calls": 4.47,
+        "total_llm_calls": 134,
+        "avg_cost_usd": 0.000962,
+        "total_cost_usd": 0.028874
+      }
+    }
+  },
+  "adversarial": {
+    "config_a": [
+      {
+        "scenario_id": "scn_dev_05",
+        "adversarial_type": "benign_deploy_distractor",
+        "predicted": "db_pool_exhaustion",
+        "actual": "db_pool_exhaustion",
+        "status": "resolved",
+        "correct": true
+      },
+      {
+        "scenario_id": "scn_dev_25",
+        "adversarial_type": "missing_expected_signal",
+        "predicted": "unresolved",
+        "actual": "unresolved",
+        "status": "insufficient_evidence",
+        "correct": true
+      },
+      {
+        "scenario_id": "scn_dev_27",
+        "adversarial_type": "transient_spike_recovered",
+        "predicted": "unresolved",
+        "actual": "unresolved",
+        "status": "unresolved_conflict",
+        "correct": true
+      },
+      {
+        "scenario_id": "scn_dev_29",
+        "adversarial_type": "dual_competing_evidence",
+        "predicted": "db_pool_exhaustion",
+        "actual": "unresolved",
+        "status": "resolved",
+        "correct": false
+      }
+    ],
+    "config_b": [
+      {
+        "scenario_id": "scn_dev_05",
+        "adversarial_type": "benign_deploy_distractor",
+        "predicted": "db_pool_exhaustion",
+        "actual": "db_pool_exhaustion",
+        "status": "resolved",
+        "correct": true
+      },
+      {
+        "scenario_id": "scn_dev_25",
+        "adversarial_type": "missing_expected_signal",
+        "predicted": "unresolved",
+        "actual": "unresolved",
+        "status": "insufficient_evidence",
+        "correct": true
+      },
+      {
+        "scenario_id": "scn_dev_27",
+        "adversarial_type": "transient_spike_recovered",
+        "predicted": "unresolved",
+        "actual": "unresolved",
+        "status": "unresolved_conflict",
+        "correct": true
+      },
+      {
+        "scenario_id": "scn_dev_29",
+        "adversarial_type": "dual_competing_evidence",
+        "predicted": "db_pool_exhaustion",
+        "actual": "unresolved",
+        "status": "resolved",
+        "correct": false
+      }
+    ],
+    "config_c": [
+      {
+        "scenario_id": "scn_dev_05",
+        "adversarial_type": "benign_deploy_distractor",
+        "predicted": "db_pool_exhaustion",
+        "actual": "db_pool_exhaustion",
+        "status": "resolved",
+        "correct": true
+      },
+      {
+        "scenario_id": "scn_dev_25",
+        "adversarial_type": "missing_expected_signal",
+        "predicted": "unresolved",
+        "actual": "unresolved",
+        "status": "insufficient_evidence",
+        "correct": true
+      },
+      {
+        "scenario_id": "scn_dev_27",
+        "adversarial_type": "transient_spike_recovered",
+        "predicted": "unresolved",
+        "actual": "unresolved",
+        "status": "insufficient_evidence",
+        "correct": true
+      },
+      {
+        "scenario_id": "scn_dev_29",
+        "adversarial_type": "dual_competing_evidence",
+        "predicted": "unresolved",
+        "actual": "unresolved",
+        "status": "unresolved_conflict",
+        "correct": true
+      }
+    ]
+  }
+}
