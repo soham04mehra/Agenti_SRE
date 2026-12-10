@@ -1,117 +1,90 @@
 import argparse
 import json
-import sys
-import time
-from datetime import datetime, timezone
 from pathlib import Path
+import sys
+from typing import Any
 
 BASE_DIR = Path(__file__).resolve().parent.parent
 if str(BASE_DIR) not in sys.path:
     sys.path.insert(0, str(BASE_DIR))
 
-import config  # noqa: F401
-from agent.nodes import _observe_evidence_rules, observe_evidence
-from tools.fetch_logs import fetch_logs
+from eval.metrics import evaluate_config_records
+from eval.run_ablation import RESULTS_DIR, TELEMETRY_ROOT, run_single_scenario
+import agent.judgment as judgment_mod
+import agent.nodes as nodes_mod
+from agent.observability import flush_langfuse
 
-DATASET_PATH = BASE_DIR / "eval" / "paraphrase_set.json"
-LOG_PATH = BASE_DIR / "data" / "logs" / "payment_service.log"
-HYPOTHESIS_IDS = ["db_pool_exhaustion", "downstream_timeout", "memory_leak", "bad_deployment"]
-
-
-def write_paraphrase_logs(items: list[dict]) -> None:
-    """Write paraphrase dataset lines to payment_service.log as JSONL."""
-    now = datetime.now(timezone.utc).isoformat()
-    lines = [
-        json.dumps({
-            "timestamp": now,
-            "service": "payment_service",
-            "level": item["level"],
-            "message": item["message"],
-        })
-        for item in items
-    ]
-    LOG_PATH.write_text("\n".join(lines) + "\n", encoding="utf-8")
+EVAL_DIR = BASE_DIR / "eval"
 
 
-def score_citations(items: list[dict], citations: list[dict]) -> tuple[int, int]:
-    """Return (correct_citations_found, false_citations_added) against expected labels."""
-    expected_by_msg = {item["message"]: item["expected_hypothesis"] for item in items}
-    matched_correct: set[str] = set()
-    false_count = 0
+def evaluate_ablation_results(ablation_path: Path, out_path: Path) -> dict[str, Any]:
+    """Compute Phase 7 metrics per config and for adversarial scenarios on dev."""
+    records = json.loads(ablation_path.read_text(encoding="utf-8"))
+    by_config: dict[str, list[dict[str, Any]]] = {}
+    for rec in records:
+        by_config.setdefault(rec["config"], []).append(rec)
 
-    for cit in citations:
-        snippet = cit.get("snippet", "").strip()
-        hypo = cit.get("hypothesis_id")
-        stance = cit.get("classification")
-        expected = expected_by_msg.get(snippet)
-
-        if expected is None or expected == "irrelevant":
-            false_count += 1
-        elif stance == "supports" and hypo == expected:
-            matched_correct.add(snippet)
-        else:
-            false_count += 1
-
-    return len(matched_correct), false_count
-
-
-def run_eval(mode: str = "llm", output_path: Path | None = None) -> dict:
-    """Evaluate paraphrase cases (5 signals + 5 noise per hypothesis) and report totals."""
-    all_items = json.loads(DATASET_PATH.read_text(encoding="utf-8"))
-    noise_items = [i for i in all_items if i["expected_hypothesis"] == "irrelevant"]
-    original_log = LOG_PATH.read_text(encoding="utf-8") if LOG_PATH.exists() else ""
-
-    total_correct = 0
-    total_false = 0
-    total_dropped = 0
-    total_latency = 0.0
-    llm_used_any = False
-
-    try:
-        for hypo_id in HYPOTHESIS_IDS:
-            batch = [i for i in all_items if i["expected_hypothesis"] == hypo_id] + noise_items
-            write_paraphrase_logs(batch)
-
-            start = time.perf_counter()
-            log_result = fetch_logs("payment_service")
-            state = {
-                "raw_description": "Payment service experiencing failures and latency.",
-                "affected_service": "payment_service",
-                "evidence": [],
-                "raw_data_refs": [{"tool": "fetch_logs", "output": log_result}],
+    summary: dict[str, Any] = {"configs": {}, "adversarial": {}}
+    for cfg, recs in sorted(by_config.items()):
+        summary["configs"][cfg] = evaluate_config_records(recs, TELEMETRY_ROOT, BASE_DIR)
+        adv_recs = [r for r in recs if r.get("adversarial_type")]
+        summary["adversarial"][cfg] = [
+            {
+                "scenario_id": r["scenario_id"],
+                "adversarial_type": r["adversarial_type"],
+                "predicted": r["predicted"],
+                "actual": r["actual"],
+                "status": r["status"],
+                "correct": r["predicted"] == r["actual"],
             }
-            result = _observe_evidence_rules(state) if mode == "rules" else observe_evidence(state)
-            total_latency += time.perf_counter() - start
+            for r in adv_recs
+        ]
 
-            correct, false_added = score_citations(batch, result.get("evidence", []))
-            total_correct += correct
-            total_false += false_added
-            total_dropped += int(result.get("dropped_judgments", 0))
-            llm_used_any = llm_used_any or bool(result.get("llm_judgment_used", False))
-    finally:
-        LOG_PATH.write_text(original_log, encoding="utf-8")
-
-    summary = {
-        "mode": mode,
-        "total_signal_lines": len(all_items) - len(noise_items),
-        "noise_lines_per_run": len(noise_items),
-        "correct_citations_found": total_correct,
-        "false_citations_added": total_false,
-        "dropped_judgments": total_dropped,
-        "llm_judgment_used": llm_used_any,
-        "average_latency_sec": round(total_latency / len(HYPOTHESIS_IDS), 4),
-    }
-
-    if output_path:
-        output_path.write_text(json.dumps(summary, indent=2) + "\n", encoding="utf-8")
-
-    print(json.dumps(summary, indent=2))
+    out_path.parent.mkdir(parents=True, exist_ok=True)
+    out_path.write_text(json.dumps(summary, indent=2) + "\n", encoding="utf-8")
     return summary
 
 
-if __name__ == "__main__":
-    parser = argparse.ArgumentParser(description="Evaluate paraphrase evidence retrieval and matching.")
-    parser.add_argument("--mode", choices=["llm", "rules"], default="llm", help="Evaluation mode.")
-    parser.add_argument("--output", type=Path, default=None, help="Optional JSON path to save results.")
+def run_holdout_once(holdout_path: Path, out_path: Path) -> dict[str, Any]:
+    """Run Config C once against the frozen holdout set and save metrics."""
+    scenarios = json.loads(holdout_path.read_text(encoding="utf-8"))
+    judgment_mod._JUDGMENT_CACHE.clear()
+    records: list[dict[str, Any]] = []
+    try:
+        for scn in scenarios:
+            rec = run_single_scenario(scn, "config_c", "llm")
+            records.append(rec)
+            print(f"[holdout/config_c] {rec['scenario_id']}: pred={rec['predicted']} actual={rec['actual']}")
+    finally:
+        nodes_mod.set_observe_mode("llm")
+        flush_langfuse()
+
+    metrics = evaluate_config_records(records, TELEMETRY_ROOT, BASE_DIR)
+    payload = {"config": "config_c", "metrics": metrics, "records": records}
+    out_path.parent.mkdir(parents=True, exist_ok=True)
+    out_path.write_text(json.dumps(payload, indent=2) + "\n", encoding="utf-8")
+    return payload
+
+
+def main() -> None:
+    """CLI entrypoint for computing dev ablation metrics or running holdout once."""
+    parser = argparse.ArgumentParser(description="Compute metrics for dev ablation or frozen holdout.")
+    parser.add_argument("--suite", choices=["dev_metrics", "holdout"], default="dev_metrics")
     args = parser.parse_args()
-    run_eval(mode=args.mode, output_path=args.output)
+
+    if args.suite == "dev_metrics":
+        summary = evaluate_ablation_results(
+            RESULTS_DIR / "ablation_dev.json",
+            RESULTS_DIR / "metrics_dev.json",
+        )
+        print(json.dumps(summary["configs"], indent=2))
+    else:
+        payload = run_holdout_once(
+            EVAL_DIR / "holdout_set.json",
+            RESULTS_DIR / "holdout_final.json",
+        )
+        print(json.dumps(payload["metrics"], indent=2))
+
+
+if __name__ == "__main__":
+    main()
