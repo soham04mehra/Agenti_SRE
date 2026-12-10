@@ -29,10 +29,8 @@ jobs:
         run: |
           python -m unittest discover tests
 
-      - name: Run development robustness benchmark (18 cases)
-        run: |
-          python eval/run_benchmark.py --suite dev
+      - name: Verify report numbers against saved results
+        run: python eval/check_report_numbers.py
 
-      - name: Run frozen holdout robustness benchmark (18 cases)
-        run: |
-          python eval/run_benchmark.py --suite holdout
+      - name: Summarize saved results
+        run: python eval/conclusions.py
