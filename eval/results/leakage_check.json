@@ -1,0 +1,2067 @@
+{
+  "reference_files": [
+    "eval/dev_set.json"
+  ],
+  "target_file": "eval/holdout_set.json",
+  "reference_count": 30,
+  "target_count": 15,
+  "pairs_checked": 450,
+  "flagged_pair_count": 279,
+  "flagged_target_scenario_count": 15,
+  "reason_counts": {
+    "shared_telemetry_hash:deployments.json": 270,
+    "shared_telemetry_hash:logs/payment_service.log": 25,
+    "shared_telemetry_hash:metrics/payment_service.json": 80
+  },
+  "flagged_pairs": [
+    {
+      "scenario_a": "scn_dev_01",
+      "scenario_b": "scn_hold_01",
+      "reasons": [
+        "shared_telemetry_hash:logs/payment_service.log",
+        "shared_telemetry_hash:metrics/payment_service.json",
+        "shared_telemetry_hash:deployments.json"
+      ]
+    },
+    {
+      "scenario_a": "scn_dev_01",
+      "scenario_b": "scn_hold_02",
+      "reasons": [
+        "shared_telemetry_hash:metrics/payment_service.json",
+        "shared_telemetry_hash:deployments.json"
+      ]
+    },
+    {
+      "scenario_a": "scn_dev_01",
+      "scenario_b": "scn_hold_03",
+      "reasons": [
+        "shared_telemetry_hash:metrics/payment_service.json",
+        "shared_telemetry_hash:deployments.json"
+      ]
+    },
+    {
+      "scenario_a": "scn_dev_01",
+      "scenario_b": "scn_hold_04",
+      "reasons": [
+        "shared_telemetry_hash:deployments.json"
+      ]
+    },
+    {
+      "scenario_a": "scn_dev_01",
+      "scenario_b": "scn_hold_05",
+      "reasons": [
+        "shared_telemetry_hash:deployments.json"
+      ]
+    },
+    {
+      "scenario_a": "scn_dev_01",
+      "scenario_b": "scn_hold_06",
+      "reasons": [
+        "shared_telemetry_hash:deployments.json"
+      ]
+    },
+    {
+      "scenario_a": "scn_dev_01",
+      "scenario_b": "scn_hold_07",
+      "reasons": [
+        "shared_telemetry_hash:deployments.json"
+      ]
+    },
+    {
+      "scenario_a": "scn_dev_01",
+      "scenario_b": "scn_hold_08",
+      "reasons": [
+        "shared_telemetry_hash:deployments.json"
+      ]
+    },
+    {
+      "scenario_a": "scn_dev_01",
+      "scenario_b": "scn_hold_09",
+      "reasons": [
+        "shared_telemetry_hash:deployments.json"
+      ]
+    },
+    {
+      "scenario_a": "scn_dev_01",
+      "scenario_b": "scn_hold_13",
+      "reasons": [
+        "shared_telemetry_hash:deployments.json"
+      ]
+    },
+    {
+      "scenario_a": "scn_dev_01",
+      "scenario_b": "scn_hold_14",
+      "reasons": [
+        "shared_telemetry_hash:deployments.json"
+      ]
+    },
+    {
+      "scenario_a": "scn_dev_01",
+      "scenario_b": "scn_hold_15",
+      "reasons": [
+        "shared_telemetry_hash:deployments.json"
+      ]
+    },
+    {
+      "scenario_a": "scn_dev_02",
+      "scenario_b": "scn_hold_01",
+      "reasons": [
+        "shared_telemetry_hash:metrics/payment_service.json",
+        "shared_telemetry_hash:deployments.json"
+      ]
+    },
+    {
+      "scenario_a": "scn_dev_02",
+      "scenario_b": "scn_hold_02",
+      "reasons": [
+        "shared_telemetry_hash:logs/payment_service.log",
+        "shared_telemetry_hash:metrics/payment_service.json",
+        "shared_telemetry_hash:deployments.json"
+      ]
+    },
+    {
+      "scenario_a": "scn_dev_02",
+      "scenario_b": "scn_hold_03",
+      "reasons": [
+        "shared_telemetry_hash:metrics/payment_service.json",
+        "shared_telemetry_hash:deployments.json"
+      ]
+    },
+    {
+      "scenario_a": "scn_dev_02",
+      "scenario_b": "scn_hold_04",
+      "reasons": [
+        "shared_telemetry_hash:deployments.json"
+      ]
+    },
+    {
+      "scenario_a": "scn_dev_02",
+      "scenario_b": "scn_hold_05",
+      "reasons": [
+        "shared_telemetry_hash:deployments.json"
+      ]
+    },
+    {
+      "scenario_a": "scn_dev_02",
+      "scenario_b": "scn_hold_06",
+      "reasons": [
+        "shared_telemetry_hash:deployments.json"
+      ]
+    },
+    {
+      "scenario_a": "scn_dev_02",
+      "scenario_b": "scn_hold_07",
+      "reasons": [
+        "shared_telemetry_hash:deployments.json"
+      ]
+    },
+    {
+      "scenario_a": "scn_dev_02",
+      "scenario_b": "scn_hold_08",
+      "reasons": [
+        "shared_telemetry_hash:deployments.json"
+      ]
+    },
+    {
+      "scenario_a": "scn_dev_02",
+      "scenario_b": "scn_hold_09",
+      "reasons": [
+        "shared_telemetry_hash:deployments.json"
+      ]
+    },
+    {
+      "scenario_a": "scn_dev_02",
+      "scenario_b": "scn_hold_13",
+      "reasons": [
+        "shared_telemetry_hash:deployments.json"
+      ]
+    },
+    {
+      "scenario_a": "scn_dev_02",
+      "scenario_b": "scn_hold_14",
+      "reasons": [
+        "shared_telemetry_hash:deployments.json"
+      ]
+    },
+    {
+      "scenario_a": "scn_dev_02",
+      "scenario_b": "scn_hold_15",
+      "reasons": [
+        "shared_telemetry_hash:deployments.json"
+      ]
+    },
+    {
+      "scenario_a": "scn_dev_03",
+      "scenario_b": "scn_hold_01",
+      "reasons": [
+        "shared_telemetry_hash:logs/payment_service.log",
+        "shared_telemetry_hash:metrics/payment_service.json",
+        "shared_telemetry_hash:deployments.json"
+      ]
+    },
+    {
+      "scenario_a": "scn_dev_03",
+      "scenario_b": "scn_hold_02",
+      "reasons": [
+        "shared_telemetry_hash:metrics/payment_service.json",
+        "shared_telemetry_hash:deployments.json"
+      ]
+    },
+    {
+      "scenario_a": "scn_dev_03",
+      "scenario_b": "scn_hold_03",
+      "reasons": [
+        "shared_telemetry_hash:metrics/payment_service.json",
+        "shared_telemetry_hash:deployments.json"
+      ]
+    },
+    {
+      "scenario_a": "scn_dev_03",
+      "scenario_b": "scn_hold_04",
+      "reasons": [
+        "shared_telemetry_hash:deployments.json"
+      ]
+    },
+    {
+      "scenario_a": "scn_dev_03",
+      "scenario_b": "scn_hold_05",
+      "reasons": [
+        "shared_telemetry_hash:deployments.json"
+      ]
+    },
+    {
+      "scenario_a": "scn_dev_03",
+      "scenario_b": "scn_hold_06",
+      "reasons": [
+        "shared_telemetry_hash:deployments.json"
+      ]
+    },
+    {
+      "scenario_a": "scn_dev_03",
+      "scenario_b": "scn_hold_07",
+      "reasons": [
+        "shared_telemetry_hash:deployments.json"
+      ]
+    },
+    {
+      "scenario_a": "scn_dev_03",
+      "scenario_b": "scn_hold_08",
+      "reasons": [
+        "shared_telemetry_hash:deployments.json"
+      ]
+    },
+    {
+      "scenario_a": "scn_dev_03",
+      "scenario_b": "scn_hold_09",
+      "reasons": [
+        "shared_telemetry_hash:deployments.json"
+      ]
+    },
+    {
+      "scenario_a": "scn_dev_03",
+      "scenario_b": "scn_hold_13",
+      "reasons": [
+        "shared_telemetry_hash:deployments.json"
+      ]
+    },
+    {
+      "scenario_a": "scn_dev_03",
+      "scenario_b": "scn_hold_14",
+      "reasons": [
+        "shared_telemetry_hash:deployments.json"
+      ]
+    },
+    {
+      "scenario_a": "scn_dev_03",
+      "scenario_b": "scn_hold_15",
+      "reasons": [
+        "shared_telemetry_hash:deployments.json"
+      ]
+    },
+    {
+      "scenario_a": "scn_dev_04",
+      "scenario_b": "scn_hold_01",
+      "reasons": [
+        "shared_telemetry_hash:metrics/payment_service.json",
+        "shared_telemetry_hash:deployments.json"
+      ]
+    },
+    {
+      "scenario_a": "scn_dev_04",
+      "scenario_b": "scn_hold_02",
+      "reasons": [
+        "shared_telemetry_hash:metrics/payment_service.json",
+        "shared_telemetry_hash:deployments.json"
+      ]
+    },
+    {
+      "scenario_a": "scn_dev_04",
+      "scenario_b": "scn_hold_03",
+      "reasons": [
+        "shared_telemetry_hash:logs/payment_service.log",
+        "shared_telemetry_hash:metrics/payment_service.json",
+        "shared_telemetry_hash:deployments.json"
+      ]
+    },
+    {
+      "scenario_a": "scn_dev_04",
+      "scenario_b": "scn_hold_04",
+      "reasons": [
+        "shared_telemetry_hash:deployments.json"
+      ]
+    },
+    {
+      "scenario_a": "scn_dev_04",
+      "scenario_b": "scn_hold_05",
+      "reasons": [
+        "shared_telemetry_hash:deployments.json"
+      ]
+    },
+    {
+      "scenario_a": "scn_dev_04",
+      "scenario_b": "scn_hold_06",
+      "reasons": [
+        "shared_telemetry_hash:deployments.json"
+      ]
+    },
+    {
+      "scenario_a": "scn_dev_04",
+      "scenario_b": "scn_hold_07",
+      "reasons": [
+        "shared_telemetry_hash:deployments.json"
+      ]
+    },
+    {
+      "scenario_a": "scn_dev_04",
+      "scenario_b": "scn_hold_08",
+      "reasons": [
+        "shared_telemetry_hash:deployments.json"
+      ]
+    },
+    {
+      "scenario_a": "scn_dev_04",
+      "scenario_b": "scn_hold_09",
+      "reasons": [
+        "shared_telemetry_hash:deployments.json"
+      ]
+    },
+    {
+      "scenario_a": "scn_dev_04",
+      "scenario_b": "scn_hold_13",
+      "reasons": [
+        "shared_telemetry_hash:deployments.json"
+      ]
+    },
+    {
+      "scenario_a": "scn_dev_04",
+      "scenario_b": "scn_hold_14",
+      "reasons": [
+        "shared_telemetry_hash:deployments.json"
+      ]
+    },
+    {
+      "scenario_a": "scn_dev_04",
+      "scenario_b": "scn_hold_15",
+      "reasons": [
+        "shared_telemetry_hash:deployments.json"
+      ]
+    },
+    {
+      "scenario_a": "scn_dev_05",
+      "scenario_b": "scn_hold_01",
+      "reasons": [
+        "shared_telemetry_hash:metrics/payment_service.json"
+      ]
+    },
+    {
+      "scenario_a": "scn_dev_05",
+      "scenario_b": "scn_hold_02",
+      "reasons": [
+        "shared_telemetry_hash:logs/payment_service.log",
+        "shared_telemetry_hash:metrics/payment_service.json"
+      ]
+    },
+    {
+      "scenario_a": "scn_dev_05",
+      "scenario_b": "scn_hold_03",
+      "reasons": [
+        "shared_telemetry_hash:metrics/payment_service.json"
+      ]
+    },
+    {
+      "scenario_a": "scn_dev_06",
+      "scenario_b": "scn_hold_01",
+      "reasons": [
+        "shared_telemetry_hash:metrics/payment_service.json",
+        "shared_telemetry_hash:deployments.json"
+      ]
+    },
+    {
+      "scenario_a": "scn_dev_06",
+      "scenario_b": "scn_hold_02",
+      "reasons": [
+        "shared_telemetry_hash:metrics/payment_service.json",
+        "shared_telemetry_hash:deployments.json"
+      ]
+    },
+    {
+      "scenario_a": "scn_dev_06",
+      "scenario_b": "scn_hold_03",
+      "reasons": [
+        "shared_telemetry_hash:logs/payment_service.log",
+        "shared_telemetry_hash:metrics/payment_service.json",
+        "shared_telemetry_hash:deployments.json"
+      ]
+    },
+    {
+      "scenario_a": "scn_dev_06",
+      "scenario_b": "scn_hold_04",
+      "reasons": [
+        "shared_telemetry_hash:deployments.json"
+      ]
+    },
+    {
+      "scenario_a": "scn_dev_06",
+      "scenario_b": "scn_hold_05",
+      "reasons": [
+        "shared_telemetry_hash:deployments.json"
+      ]
+    },
+    {
+      "scenario_a": "scn_dev_06",
+      "scenario_b": "scn_hold_06",
+      "reasons": [
+        "shared_telemetry_hash:deployments.json"
+      ]
+    },
+    {
+      "scenario_a": "scn_dev_06",
+      "scenario_b": "scn_hold_07",
+      "reasons": [
+        "shared_telemetry_hash:deployments.json"
+      ]
+    },
+    {
+      "scenario_a": "scn_dev_06",
+      "scenario_b": "scn_hold_08",
+      "reasons": [
+        "shared_telemetry_hash:deployments.json"
+      ]
+    },
+    {
+      "scenario_a": "scn_dev_06",
+      "scenario_b": "scn_hold_09",
+      "reasons": [
+        "shared_telemetry_hash:deployments.json"
+      ]
+    },
+    {
+      "scenario_a": "scn_dev_06",
+      "scenario_b": "scn_hold_13",
+      "reasons": [
+        "shared_telemetry_hash:deployments.json"
+      ]
+    },
+    {
+      "scenario_a": "scn_dev_06",
+      "scenario_b": "scn_hold_14",
+      "reasons": [
+        "shared_telemetry_hash:deployments.json"
+      ]
+    },
+    {
+      "scenario_a": "scn_dev_06",
+      "scenario_b": "scn_hold_15",
+      "reasons": [
+        "shared_telemetry_hash:deployments.json"
+      ]
+    },
+    {
+      "scenario_a": "scn_dev_07",
+      "scenario_b": "scn_hold_01",
+      "reasons": [
+        "shared_telemetry_hash:deployments.json"
+      ]
+    },
+    {
+      "scenario_a": "scn_dev_07",
+      "scenario_b": "scn_hold_02",
+      "reasons": [
+        "shared_telemetry_hash:deployments.json"
+      ]
+    },
+    {
+      "scenario_a": "scn_dev_07",
+      "scenario_b": "scn_hold_03",
+      "reasons": [
+        "shared_telemetry_hash:deployments.json"
+      ]
+    },
+    {
+      "scenario_a": "scn_dev_07",
+      "scenario_b": "scn_hold_04",
+      "reasons": [
+        "shared_telemetry_hash:metrics/payment_service.json",
+        "shared_telemetry_hash:deployments.json"
+      ]
+    },
+    {
+      "scenario_a": "scn_dev_07",
+      "scenario_b": "scn_hold_05",
+      "reasons": [
+        "shared_telemetry_hash:logs/payment_service.log",
+        "shared_telemetry_hash:metrics/payment_service.json",
+        "shared_telemetry_hash:deployments.json"
+      ]
+    },
+    {
+      "scenario_a": "scn_dev_07",
+      "scenario_b": "scn_hold_06",
+      "reasons": [
+        "shared_telemetry_hash:metrics/payment_service.json",
+        "shared_telemetry_hash:deployments.json"
+      ]
+    },
+    {
+      "scenario_a": "scn_dev_07",
+      "scenario_b": "scn_hold_07",
+      "reasons": [
+        "shared_telemetry_hash:deployments.json"
+      ]
+    },
+    {
+      "scenario_a": "scn_dev_07",
+      "scenario_b": "scn_hold_08",
+      "reasons": [
+        "shared_telemetry_hash:deployments.json"
+      ]
+    },
+    {
+      "scenario_a": "scn_dev_07",
+      "scenario_b": "scn_hold_09",
+      "reasons": [
+        "shared_telemetry_hash:deployments.json"
+      ]
+    },
+    {
+      "scenario_a": "scn_dev_07",
+      "scenario_b": "scn_hold_13",
+      "reasons": [
+        "shared_telemetry_hash:deployments.json"
+      ]
+    },
+    {
+      "scenario_a": "scn_dev_07",
+      "scenario_b": "scn_hold_14",
+      "reasons": [
+        "shared_telemetry_hash:deployments.json"
+      ]
+    },
+    {
+      "scenario_a": "scn_dev_07",
+      "scenario_b": "scn_hold_15",
+      "reasons": [
+        "shared_telemetry_hash:deployments.json"
+      ]
+    },
+    {
+      "scenario_a": "scn_dev_08",
+      "scenario_b": "scn_hold_01",
+      "reasons": [
+        "shared_telemetry_hash:deployments.json"
+      ]
+    },
+    {
+      "scenario_a": "scn_dev_08",
+      "scenario_b": "scn_hold_02",
+      "reasons": [
+        "shared_telemetry_hash:deployments.json"
+      ]
+    },
+    {
+      "scenario_a": "scn_dev_08",
+      "scenario_b": "scn_hold_03",
+      "reasons": [
+        "shared_telemetry_hash:deployments.json"
+      ]
+    },
+    {
+      "scenario_a": "scn_dev_08",
+      "scenario_b": "scn_hold_04",
+      "reasons": [
+        "shared_telemetry_hash:logs/payment_service.log",
+        "shared_telemetry_hash:metrics/payment_service.json",
+        "shared_telemetry_hash:deployments.json"
+      ]
+    },
+    {
+      "scenario_a": "scn_dev_08",
+      "scenario_b": "scn_hold_05",
+      "reasons": [
+        "shared_telemetry_hash:metrics/payment_service.json",
+        "shared_telemetry_hash:deployments.json"
+      ]
+    },
+    {
+      "scenario_a": "scn_dev_08",
+      "scenario_b": "scn_hold_06",
+      "reasons": [
+        "shared_telemetry_hash:metrics/payment_service.json",
+        "shared_telemetry_hash:deployments.json"
+      ]
+    },
+    {
+      "scenario_a": "scn_dev_08",
+      "scenario_b": "scn_hold_07",
+      "reasons": [
+        "shared_telemetry_hash:deployments.json"
+      ]
+    },
+    {
+      "scenario_a": "scn_dev_08",
+      "scenario_b": "scn_hold_08",
+      "reasons": [
+        "shared_telemetry_hash:deployments.json"
+      ]
+    },
+    {
+      "scenario_a": "scn_dev_08",
+      "scenario_b": "scn_hold_09",
+      "reasons": [
+        "shared_telemetry_hash:deployments.json"
+      ]
+    },
+    {
+      "scenario_a": "scn_dev_08",
+      "scenario_b": "scn_hold_13",
+      "reasons": [
+        "shared_telemetry_hash:deployments.json"
+      ]
+    },
+    {
+      "scenario_a": "scn_dev_08",
+      "scenario_b": "scn_hold_14",
+      "reasons": [
+        "shared_telemetry_hash:deployments.json"
+      ]
+    },
+    {
+      "scenario_a": "scn_dev_08",
+      "scenario_b": "scn_hold_15",
+      "reasons": [
+        "shared_telemetry_hash:deployments.json"
+      ]
+    },
+    {
+      "scenario_a": "scn_dev_09",
+      "scenario_b": "scn_hold_01",
+      "reasons": [
+        "shared_telemetry_hash:deployments.json"
+      ]
+    },
+    {
+      "scenario_a": "scn_dev_09",
+      "scenario_b": "scn_hold_02",
+      "reasons": [
+        "shared_telemetry_hash:deployments.json"
+      ]
+    },
+    {
+      "scenario_a": "scn_dev_09",
+      "scenario_b": "scn_hold_03",
+      "reasons": [
+        "shared_telemetry_hash:deployments.json"
+      ]
+    },
+    {
+      "scenario_a": "scn_dev_09",
+      "scenario_b": "scn_hold_04",
+      "reasons": [
+        "shared_telemetry_hash:metrics/payment_service.json",
+        "shared_telemetry_hash:deployments.json"
+      ]
+    },
+    {
+      "scenario_a": "scn_dev_09",
+      "scenario_b": "scn_hold_05",
+      "reasons": [
+        "shared_telemetry_hash:metrics/payment_service.json",
+        "shared_telemetry_hash:deployments.json"
+      ]
+    },
+    {
+      "scenario_a": "scn_dev_09",
+      "scenario_b": "scn_hold_06",
+      "reasons": [
+        "shared_telemetry_hash:logs/payment_service.log",
+        "shared_telemetry_hash:metrics/payment_service.json",
+        "shared_telemetry_hash:deployments.json"
+      ]
+    },
+    {
+      "scenario_a": "scn_dev_09",
+      "scenario_b": "scn_hold_07",
+      "reasons": [
+        "shared_telemetry_hash:deployments.json"
+      ]
+    },
+    {
+      "scenario_a": "scn_dev_09",
+      "scenario_b": "scn_hold_08",
+      "reasons": [
+        "shared_telemetry_hash:deployments.json"
+      ]
+    },
+    {
+      "scenario_a": "scn_dev_09",
+      "scenario_b": "scn_hold_09",
+      "reasons": [
+        "shared_telemetry_hash:deployments.json"
+      ]
+    },
+    {
+      "scenario_a": "scn_dev_09",
+      "scenario_b": "scn_hold_13",
+      "reasons": [
+        "shared_telemetry_hash:deployments.json"
+      ]
+    },
+    {
+      "scenario_a": "scn_dev_09",
+      "scenario_b": "scn_hold_14",
+      "reasons": [
+        "shared_telemetry_hash:deployments.json"
+      ]
+    },
+    {
+      "scenario_a": "scn_dev_09",
+      "scenario_b": "scn_hold_15",
+      "reasons": [
+        "shared_telemetry_hash:deployments.json"
+      ]
+    },
+    {
+      "scenario_a": "scn_dev_10",
+      "scenario_b": "scn_hold_01",
+      "reasons": [
+        "shared_telemetry_hash:deployments.json"
+      ]
+    },
+    {
+      "scenario_a": "scn_dev_10",
+      "scenario_b": "scn_hold_02",
+      "reasons": [
+        "shared_telemetry_hash:deployments.json"
+      ]
+    },
+    {
+      "scenario_a": "scn_dev_10",
+      "scenario_b": "scn_hold_03",
+      "reasons": [
+        "shared_telemetry_hash:deployments.json"
+      ]
+    },
+    {
+      "scenario_a": "scn_dev_10",
+      "scenario_b": "scn_hold_04",
+      "reasons": [
+        "shared_telemetry_hash:metrics/payment_service.json",
+        "shared_telemetry_hash:deployments.json"
+      ]
+    },
+    {
+      "scenario_a": "scn_dev_10",
+      "scenario_b": "scn_hold_05",
+      "reasons": [
+        "shared_telemetry_hash:logs/payment_service.log",
+        "shared_telemetry_hash:metrics/payment_service.json",
+        "shared_telemetry_hash:deployments.json"
+      ]
+    },
+    {
+      "scenario_a": "scn_dev_10",
+      "scenario_b": "scn_hold_06",
+      "reasons": [
+        "shared_telemetry_hash:metrics/payment_service.json",
+        "shared_telemetry_hash:deployments.json"
+      ]
+    },
+    {
+      "scenario_a": "scn_dev_10",
+      "scenario_b": "scn_hold_07",
+      "reasons": [
+        "shared_telemetry_hash:deployments.json"
+      ]
+    },
+    {
+      "scenario_a": "scn_dev_10",
+      "scenario_b": "scn_hold_08",
+      "reasons": [
+        "shared_telemetry_hash:deployments.json"
+      ]
+    },
+    {
+      "scenario_a": "scn_dev_10",
+      "scenario_b": "scn_hold_09",
+      "reasons": [
+        "shared_telemetry_hash:deployments.json"
+      ]
+    },
+    {
+      "scenario_a": "scn_dev_10",
+      "scenario_b": "scn_hold_13",
+      "reasons": [
+        "shared_telemetry_hash:deployments.json"
+      ]
+    },
+    {
+      "scenario_a": "scn_dev_10",
+      "scenario_b": "scn_hold_14",
+      "reasons": [
+        "shared_telemetry_hash:deployments.json"
+      ]
+    },
+    {
+      "scenario_a": "scn_dev_10",
+      "scenario_b": "scn_hold_15",
+      "reasons": [
+        "shared_telemetry_hash:deployments.json"
+      ]
+    },
+    {
+      "scenario_a": "scn_dev_11",
+      "scenario_b": "scn_hold_01",
+      "reasons": [
+        "shared_telemetry_hash:deployments.json"
+      ]
+    },
+    {
+      "scenario_a": "scn_dev_11",
+      "scenario_b": "scn_hold_02",
+      "reasons": [
+        "shared_telemetry_hash:deployments.json"
+      ]
+    },
+    {
+      "scenario_a": "scn_dev_11",
+      "scenario_b": "scn_hold_03",
+      "reasons": [
+        "shared_telemetry_hash:deployments.json"
+      ]
+    },
+    {
+      "scenario_a": "scn_dev_11",
+      "scenario_b": "scn_hold_04",
+      "reasons": [
+        "shared_telemetry_hash:metrics/payment_service.json",
+        "shared_telemetry_hash:deployments.json"
+      ]
+    },
+    {
+      "scenario_a": "scn_dev_11",
+      "scenario_b": "scn_hold_05",
+      "reasons": [
+        "shared_telemetry_hash:metrics/payment_service.json",
+        "shared_telemetry_hash:deployments.json"
+      ]
+    },
+    {
+      "scenario_a": "scn_dev_11",
+      "scenario_b": "scn_hold_06",
+      "reasons": [
+        "shared_telemetry_hash:logs/payment_service.log",
+        "shared_telemetry_hash:metrics/payment_service.json",
+        "shared_telemetry_hash:deployments.json"
+      ]
+    },
+    {
+      "scenario_a": "scn_dev_11",
+      "scenario_b": "scn_hold_07",
+      "reasons": [
+        "shared_telemetry_hash:deployments.json"
+      ]
+    },
+    {
+      "scenario_a": "scn_dev_11",
+      "scenario_b": "scn_hold_08",
+      "reasons": [
+        "shared_telemetry_hash:deployments.json"
+      ]
+    },
+    {
+      "scenario_a": "scn_dev_11",
+      "scenario_b": "scn_hold_09",
+      "reasons": [
+        "shared_telemetry_hash:deployments.json"
+      ]
+    },
+    {
+      "scenario_a": "scn_dev_11",
+      "scenario_b": "scn_hold_13",
+      "reasons": [
+        "shared_telemetry_hash:deployments.json"
+      ]
+    },
+    {
+      "scenario_a": "scn_dev_11",
+      "scenario_b": "scn_hold_14",
+      "reasons": [
+        "shared_telemetry_hash:deployments.json"
+      ]
+    },
+    {
+      "scenario_a": "scn_dev_11",
+      "scenario_b": "scn_hold_15",
+      "reasons": [
+        "shared_telemetry_hash:deployments.json"
+      ]
+    },
+    {
+      "scenario_a": "scn_dev_12",
+      "scenario_b": "scn_hold_01",
+      "reasons": [
+        "shared_telemetry_hash:deployments.json"
+      ]
+    },
+    {
+      "scenario_a": "scn_dev_12",
+      "scenario_b": "scn_hold_02",
+      "reasons": [
+        "shared_telemetry_hash:deployments.json"
+      ]
+    },
+    {
+      "scenario_a": "scn_dev_12",
+      "scenario_b": "scn_hold_03",
+      "reasons": [
+        "shared_telemetry_hash:deployments.json"
+      ]
+    },
+    {
+      "scenario_a": "scn_dev_12",
+      "scenario_b": "scn_hold_04",
+      "reasons": [
+        "shared_telemetry_hash:logs/payment_service.log",
+        "shared_telemetry_hash:metrics/payment_service.json",
+        "shared_telemetry_hash:deployments.json"
+      ]
+    },
+    {
+      "scenario_a": "scn_dev_12",
+      "scenario_b": "scn_hold_05",
+      "reasons": [
+        "shared_telemetry_hash:metrics/payment_service.json",
+        "shared_telemetry_hash:deployments.json"
+      ]
+    },
+    {
+      "scenario_a": "scn_dev_12",
+      "scenario_b": "scn_hold_06",
+      "reasons": [
+        "shared_telemetry_hash:metrics/payment_service.json",
+        "shared_telemetry_hash:deployments.json"
+      ]
+    },
+    {
+      "scenario_a": "scn_dev_12",
+      "scenario_b": "scn_hold_07",
+      "reasons": [
+        "shared_telemetry_hash:deployments.json"
+      ]
+    },
+    {
+      "scenario_a": "scn_dev_12",
+      "scenario_b": "scn_hold_08",
+      "reasons": [
+        "shared_telemetry_hash:deployments.json"
+      ]
+    },
+    {
+      "scenario_a": "scn_dev_12",
+      "scenario_b": "scn_hold_09",
+      "reasons": [
+        "shared_telemetry_hash:deployments.json"
+      ]
+    },
+    {
+      "scenario_a": "scn_dev_12",
+      "scenario_b": "scn_hold_13",
+      "reasons": [
+        "shared_telemetry_hash:deployments.json"
+      ]
+    },
+    {
+      "scenario_a": "scn_dev_12",
+      "scenario_b": "scn_hold_14",
+      "reasons": [
+        "shared_telemetry_hash:deployments.json"
+      ]
+    },
+    {
+      "scenario_a": "scn_dev_12",
+      "scenario_b": "scn_hold_15",
+      "reasons": [
+        "shared_telemetry_hash:deployments.json"
+      ]
+    },
+    {
+      "scenario_a": "scn_dev_13",
+      "scenario_b": "scn_hold_01",
+      "reasons": [
+        "shared_telemetry_hash:deployments.json"
+      ]
+    },
+    {
+      "scenario_a": "scn_dev_13",
+      "scenario_b": "scn_hold_02",
+      "reasons": [
+        "shared_telemetry_hash:deployments.json"
+      ]
+    },
+    {
+      "scenario_a": "scn_dev_13",
+      "scenario_b": "scn_hold_03",
+      "reasons": [
+        "shared_telemetry_hash:deployments.json"
+      ]
+    },
+    {
+      "scenario_a": "scn_dev_13",
+      "scenario_b": "scn_hold_04",
+      "reasons": [
+        "shared_telemetry_hash:deployments.json"
+      ]
+    },
+    {
+      "scenario_a": "scn_dev_13",
+      "scenario_b": "scn_hold_05",
+      "reasons": [
+        "shared_telemetry_hash:deployments.json"
+      ]
+    },
+    {
+      "scenario_a": "scn_dev_13",
+      "scenario_b": "scn_hold_06",
+      "reasons": [
+        "shared_telemetry_hash:deployments.json"
+      ]
+    },
+    {
+      "scenario_a": "scn_dev_13",
+      "scenario_b": "scn_hold_07",
+      "reasons": [
+        "shared_telemetry_hash:metrics/payment_service.json",
+        "shared_telemetry_hash:deployments.json"
+      ]
+    },
+    {
+      "scenario_a": "scn_dev_13",
+      "scenario_b": "scn_hold_08",
+      "reasons": [
+        "shared_telemetry_hash:logs/payment_service.log",
+        "shared_telemetry_hash:metrics/payment_service.json",
+        "shared_telemetry_hash:deployments.json"
+      ]
+    },
+    {
+      "scenario_a": "scn_dev_13",
+      "scenario_b": "scn_hold_09",
+      "reasons": [
+        "shared_telemetry_hash:metrics/payment_service.json",
+        "shared_telemetry_hash:deployments.json"
+      ]
+    },
+    {
+      "scenario_a": "scn_dev_13",
+      "scenario_b": "scn_hold_13",
+      "reasons": [
+        "shared_telemetry_hash:deployments.json"
+      ]
+    },
+    {
+      "scenario_a": "scn_dev_13",
+      "scenario_b": "scn_hold_14",
+      "reasons": [
+        "shared_telemetry_hash:deployments.json"
+      ]
+    },
+    {
+      "scenario_a": "scn_dev_13",
+      "scenario_b": "scn_hold_15",
+      "reasons": [
+        "shared_telemetry_hash:deployments.json"
+      ]
+    },
+    {
+      "scenario_a": "scn_dev_14",
+      "scenario_b": "scn_hold_01",
+      "reasons": [
+        "shared_telemetry_hash:deployments.json"
+      ]
+    },
+    {
+      "scenario_a": "scn_dev_14",
+      "scenario_b": "scn_hold_02",
+      "reasons": [
+        "shared_telemetry_hash:deployments.json"
+      ]
+    },
+    {
+      "scenario_a": "scn_dev_14",
+      "scenario_b": "scn_hold_03",
+      "reasons": [
+        "shared_telemetry_hash:deployments.json"
+      ]
+    },
+    {
+      "scenario_a": "scn_dev_14",
+      "scenario_b": "scn_hold_04",
+      "reasons": [
+        "shared_telemetry_hash:deployments.json"
+      ]
+    },
+    {
+      "scenario_a": "scn_dev_14",
+      "scenario_b": "scn_hold_05",
+      "reasons": [
+        "shared_telemetry_hash:deployments.json"
+      ]
+    },
+    {
+      "scenario_a": "scn_dev_14",
+      "scenario_b": "scn_hold_06",
+      "reasons": [
+        "shared_telemetry_hash:deployments.json"
+      ]
+    },
+    {
+      "scenario_a": "scn_dev_14",
+      "scenario_b": "scn_hold_07",
+      "reasons": [
+        "shared_telemetry_hash:logs/payment_service.log",
+        "shared_telemetry_hash:metrics/payment_service.json",
+        "shared_telemetry_hash:deployments.json"
+      ]
+    },
+    {
+      "scenario_a": "scn_dev_14",
+      "scenario_b": "scn_hold_08",
+      "reasons": [
+        "shared_telemetry_hash:metrics/payment_service.json",
+        "shared_telemetry_hash:deployments.json"
+      ]
+    },
+    {
+      "scenario_a": "scn_dev_14",
+      "scenario_b": "scn_hold_09",
+      "reasons": [
+        "shared_telemetry_hash:metrics/payment_service.json",
+        "shared_telemetry_hash:deployments.json"
+      ]
+    },
+    {
+      "scenario_a": "scn_dev_14",
+      "scenario_b": "scn_hold_13",
+      "reasons": [
+        "shared_telemetry_hash:deployments.json"
+      ]
+    },
+    {
+      "scenario_a": "scn_dev_14",
+      "scenario_b": "scn_hold_14",
+      "reasons": [
+        "shared_telemetry_hash:deployments.json"
+      ]
+    },
+    {
+      "scenario_a": "scn_dev_14",
+      "scenario_b": "scn_hold_15",
+      "reasons": [
+        "shared_telemetry_hash:deployments.json"
+      ]
+    },
+    {
+      "scenario_a": "scn_dev_15",
+      "scenario_b": "scn_hold_01",
+      "reasons": [
+        "shared_telemetry_hash:deployments.json"
+      ]
+    },
+    {
+      "scenario_a": "scn_dev_15",
+      "scenario_b": "scn_hold_02",
+      "reasons": [
+        "shared_telemetry_hash:deployments.json"
+      ]
+    },
+    {
+      "scenario_a": "scn_dev_15",
+      "scenario_b": "scn_hold_03",
+      "reasons": [
+        "shared_telemetry_hash:deployments.json"
+      ]
+    },
+    {
+      "scenario_a": "scn_dev_15",
+      "scenario_b": "scn_hold_04",
+      "reasons": [
+        "shared_telemetry_hash:deployments.json"
+      ]
+    },
+    {
+      "scenario_a": "scn_dev_15",
+      "scenario_b": "scn_hold_05",
+      "reasons": [
+        "shared_telemetry_hash:deployments.json"
+      ]
+    },
+    {
+      "scenario_a": "scn_dev_15",
+      "scenario_b": "scn_hold_06",
+      "reasons": [
+        "shared_telemetry_hash:deployments.json"
+      ]
+    },
+    {
+      "scenario_a": "scn_dev_15",
+      "scenario_b": "scn_hold_07",
+      "reasons": [
+        "shared_telemetry_hash:metrics/payment_service.json",
+        "shared_telemetry_hash:deployments.json"
+      ]
+    },
+    {
+      "scenario_a": "scn_dev_15",
+      "scenario_b": "scn_hold_08",
+      "reasons": [
+        "shared_telemetry_hash:metrics/payment_service.json",
+        "shared_telemetry_hash:deployments.json"
+      ]
+    },
+    {
+      "scenario_a": "scn_dev_15",
+      "scenario_b": "scn_hold_09",
+      "reasons": [
+        "shared_telemetry_hash:logs/payment_service.log",
+        "shared_telemetry_hash:metrics/payment_service.json",
+        "shared_telemetry_hash:deployments.json"
+      ]
+    },
+    {
+      "scenario_a": "scn_dev_15",
+      "scenario_b": "scn_hold_13",
+      "reasons": [
+        "shared_telemetry_hash:deployments.json"
+      ]
+    },
+    {
+      "scenario_a": "scn_dev_15",
+      "scenario_b": "scn_hold_14",
+      "reasons": [
+        "shared_telemetry_hash:deployments.json"
+      ]
+    },
+    {
+      "scenario_a": "scn_dev_15",
+      "scenario_b": "scn_hold_15",
+      "reasons": [
+        "shared_telemetry_hash:deployments.json"
+      ]
+    },
+    {
+      "scenario_a": "scn_dev_16",
+      "scenario_b": "scn_hold_01",
+      "reasons": [
+        "shared_telemetry_hash:deployments.json"
+      ]
+    },
+    {
+      "scenario_a": "scn_dev_16",
+      "scenario_b": "scn_hold_02",
+      "reasons": [
+        "shared_telemetry_hash:deployments.json"
+      ]
+    },
+    {
+      "scenario_a": "scn_dev_16",
+      "scenario_b": "scn_hold_03",
+      "reasons": [
+        "shared_telemetry_hash:deployments.json"
+      ]
+    },
+    {
+      "scenario_a": "scn_dev_16",
+      "scenario_b": "scn_hold_04",
+      "reasons": [
+        "shared_telemetry_hash:deployments.json"
+      ]
+    },
+    {
+      "scenario_a": "scn_dev_16",
+      "scenario_b": "scn_hold_05",
+      "reasons": [
+        "shared_telemetry_hash:deployments.json"
+      ]
+    },
+    {
+      "scenario_a": "scn_dev_16",
+      "scenario_b": "scn_hold_06",
+      "reasons": [
+        "shared_telemetry_hash:deployments.json"
+      ]
+    },
+    {
+      "scenario_a": "scn_dev_16",
+      "scenario_b": "scn_hold_07",
+      "reasons": [
+        "shared_telemetry_hash:metrics/payment_service.json",
+        "shared_telemetry_hash:deployments.json"
+      ]
+    },
+    {
+      "scenario_a": "scn_dev_16",
+      "scenario_b": "scn_hold_08",
+      "reasons": [
+        "shared_telemetry_hash:logs/payment_service.log",
+        "shared_telemetry_hash:metrics/payment_service.json",
+        "shared_telemetry_hash:deployments.json"
+      ]
+    },
+    {
+      "scenario_a": "scn_dev_16",
+      "scenario_b": "scn_hold_09",
+      "reasons": [
+        "shared_telemetry_hash:metrics/payment_service.json",
+        "shared_telemetry_hash:deployments.json"
+      ]
+    },
+    {
+      "scenario_a": "scn_dev_16",
+      "scenario_b": "scn_hold_13",
+      "reasons": [
+        "shared_telemetry_hash:deployments.json"
+      ]
+    },
+    {
+      "scenario_a": "scn_dev_16",
+      "scenario_b": "scn_hold_14",
+      "reasons": [
+        "shared_telemetry_hash:deployments.json"
+      ]
+    },
+    {
+      "scenario_a": "scn_dev_16",
+      "scenario_b": "scn_hold_15",
+      "reasons": [
+        "shared_telemetry_hash:deployments.json"
+      ]
+    },
+    {
+      "scenario_a": "scn_dev_17",
+      "scenario_b": "scn_hold_07",
+      "reasons": [
+        "shared_telemetry_hash:metrics/payment_service.json"
+      ]
+    },
+    {
+      "scenario_a": "scn_dev_17",
+      "scenario_b": "scn_hold_08",
+      "reasons": [
+        "shared_telemetry_hash:metrics/payment_service.json"
+      ]
+    },
+    {
+      "scenario_a": "scn_dev_17",
+      "scenario_b": "scn_hold_09",
+      "reasons": [
+        "shared_telemetry_hash:logs/payment_service.log",
+        "shared_telemetry_hash:metrics/payment_service.json"
+      ]
+    },
+    {
+      "scenario_a": "scn_dev_18",
+      "scenario_b": "scn_hold_01",
+      "reasons": [
+        "shared_telemetry_hash:deployments.json"
+      ]
+    },
+    {
+      "scenario_a": "scn_dev_18",
+      "scenario_b": "scn_hold_02",
+      "reasons": [
+        "shared_telemetry_hash:deployments.json"
+      ]
+    },
+    {
+      "scenario_a": "scn_dev_18",
+      "scenario_b": "scn_hold_03",
+      "reasons": [
+        "shared_telemetry_hash:deployments.json"
+      ]
+    },
+    {
+      "scenario_a": "scn_dev_18",
+      "scenario_b": "scn_hold_04",
+      "reasons": [
+        "shared_telemetry_hash:deployments.json"
+      ]
+    },
+    {
+      "scenario_a": "scn_dev_18",
+      "scenario_b": "scn_hold_05",
+      "reasons": [
+        "shared_telemetry_hash:deployments.json"
+      ]
+    },
+    {
+      "scenario_a": "scn_dev_18",
+      "scenario_b": "scn_hold_06",
+      "reasons": [
+        "shared_telemetry_hash:deployments.json"
+      ]
+    },
+    {
+      "scenario_a": "scn_dev_18",
+      "scenario_b": "scn_hold_07",
+      "reasons": [
+        "shared_telemetry_hash:logs/payment_service.log",
+        "shared_telemetry_hash:metrics/payment_service.json",
+        "shared_telemetry_hash:deployments.json"
+      ]
+    },
+    {
+      "scenario_a": "scn_dev_18",
+      "scenario_b": "scn_hold_08",
+      "reasons": [
+        "shared_telemetry_hash:metrics/payment_service.json",
+        "shared_telemetry_hash:deployments.json"
+      ]
+    },
+    {
+      "scenario_a": "scn_dev_18",
+      "scenario_b": "scn_hold_09",
+      "reasons": [
+        "shared_telemetry_hash:metrics/payment_service.json",
+        "shared_telemetry_hash:deployments.json"
+      ]
+    },
+    {
+      "scenario_a": "scn_dev_18",
+      "scenario_b": "scn_hold_13",
+      "reasons": [
+        "shared_telemetry_hash:deployments.json"
+      ]
+    },
+    {
+      "scenario_a": "scn_dev_18",
+      "scenario_b": "scn_hold_14",
+      "reasons": [
+        "shared_telemetry_hash:deployments.json"
+      ]
+    },
+    {
+      "scenario_a": "scn_dev_18",
+      "scenario_b": "scn_hold_15",
+      "reasons": [
+        "shared_telemetry_hash:deployments.json"
+      ]
+    },
+    {
+      "scenario_a": "scn_dev_19",
+      "scenario_b": "scn_hold_10",
+      "reasons": [
+        "shared_telemetry_hash:metrics/payment_service.json",
+        "shared_telemetry_hash:deployments.json"
+      ]
+    },
+    {
+      "scenario_a": "scn_dev_19",
+      "scenario_b": "scn_hold_11",
+      "reasons": [
+        "shared_telemetry_hash:logs/payment_service.log",
+        "shared_telemetry_hash:metrics/payment_service.json",
+        "shared_telemetry_hash:deployments.json"
+      ]
+    },
+    {
+      "scenario_a": "scn_dev_19",
+      "scenario_b": "scn_hold_12",
+      "reasons": [
+        "shared_telemetry_hash:metrics/payment_service.json",
+        "shared_telemetry_hash:deployments.json"
+      ]
+    },
+    {
+      "scenario_a": "scn_dev_20",
+      "scenario_b": "scn_hold_10",
+      "reasons": [
+        "shared_telemetry_hash:metrics/payment_service.json",
+        "shared_telemetry_hash:deployments.json"
+      ]
+    },
+    {
+      "scenario_a": "scn_dev_20",
+      "scenario_b": "scn_hold_11",
+      "reasons": [
+        "shared_telemetry_hash:metrics/payment_service.json",
+        "shared_telemetry_hash:deployments.json"
+      ]
+    },
+    {
+      "scenario_a": "scn_dev_20",
+      "scenario_b": "scn_hold_12",
+      "reasons": [
+        "shared_telemetry_hash:logs/payment_service.log",
+        "shared_telemetry_hash:metrics/payment_service.json",
+        "shared_telemetry_hash:deployments.json"
+      ]
+    },
+    {
+      "scenario_a": "scn_dev_21",
+      "scenario_b": "scn_hold_10",
+      "reasons": [
+        "shared_telemetry_hash:logs/payment_service.log",
+        "shared_telemetry_hash:metrics/payment_service.json",
+        "shared_telemetry_hash:deployments.json"
+      ]
+    },
+    {
+      "scenario_a": "scn_dev_21",
+      "scenario_b": "scn_hold_11",
+      "reasons": [
+        "shared_telemetry_hash:metrics/payment_service.json",
+        "shared_telemetry_hash:deployments.json"
+      ]
+    },
+    {
+      "scenario_a": "scn_dev_21",
+      "scenario_b": "scn_hold_12",
+      "reasons": [
+        "shared_telemetry_hash:metrics/payment_service.json",
+        "shared_telemetry_hash:deployments.json"
+      ]
+    },
+    {
+      "scenario_a": "scn_dev_22",
+      "scenario_b": "scn_hold_10",
+      "reasons": [
+        "shared_telemetry_hash:metrics/payment_service.json",
+        "shared_telemetry_hash:deployments.json"
+      ]
+    },
+    {
+      "scenario_a": "scn_dev_22",
+      "scenario_b": "scn_hold_11",
+      "reasons": [
+        "shared_telemetry_hash:logs/payment_service.log",
+        "shared_telemetry_hash:metrics/payment_service.json",
+        "shared_telemetry_hash:deployments.json"
+      ]
+    },
+    {
+      "scenario_a": "scn_dev_22",
+      "scenario_b": "scn_hold_12",
+      "reasons": [
+        "shared_telemetry_hash:metrics/payment_service.json",
+        "shared_telemetry_hash:deployments.json"
+      ]
+    },
+    {
+      "scenario_a": "scn_dev_23",
+      "scenario_b": "scn_hold_10",
+      "reasons": [
+        "shared_telemetry_hash:logs/payment_service.log",
+        "shared_telemetry_hash:metrics/payment_service.json",
+        "shared_telemetry_hash:deployments.json"
+      ]
+    },
+    {
+      "scenario_a": "scn_dev_23",
+      "scenario_b": "scn_hold_11",
+      "reasons": [
+        "shared_telemetry_hash:metrics/payment_service.json",
+        "shared_telemetry_hash:deployments.json"
+      ]
+    },
+    {
+      "scenario_a": "scn_dev_23",
+      "scenario_b": "scn_hold_12",
+      "reasons": [
+        "shared_telemetry_hash:metrics/payment_service.json",
+        "shared_telemetry_hash:deployments.json"
+      ]
+    },
+    {
+      "scenario_a": "scn_dev_24",
+      "scenario_b": "scn_hold_10",
+      "reasons": [
+        "shared_telemetry_hash:metrics/payment_service.json",
+        "shared_telemetry_hash:deployments.json"
+      ]
+    },
+    {
+      "scenario_a": "scn_dev_24",
+      "scenario_b": "scn_hold_11",
+      "reasons": [
+        "shared_telemetry_hash:metrics/payment_service.json",
+        "shared_telemetry_hash:deployments.json"
+      ]
+    },
+    {
+      "scenario_a": "scn_dev_24",
+      "scenario_b": "scn_hold_12",
+      "reasons": [
+        "shared_telemetry_hash:logs/payment_service.log",
+        "shared_telemetry_hash:metrics/payment_service.json",
+        "shared_telemetry_hash:deployments.json"
+      ]
+    },
+    {
+      "scenario_a": "scn_dev_25",
+      "scenario_b": "scn_hold_01",
+      "reasons": [
+        "shared_telemetry_hash:deployments.json"
+      ]
+    },
+    {
+      "scenario_a": "scn_dev_25",
+      "scenario_b": "scn_hold_02",
+      "reasons": [
+        "shared_telemetry_hash:deployments.json"
+      ]
+    },
+    {
+      "scenario_a": "scn_dev_25",
+      "scenario_b": "scn_hold_03",
+      "reasons": [
+        "shared_telemetry_hash:deployments.json"
+      ]
+    },
+    {
+      "scenario_a": "scn_dev_25",
+      "scenario_b": "scn_hold_04",
+      "reasons": [
+        "shared_telemetry_hash:deployments.json"
+      ]
+    },
+    {
+      "scenario_a": "scn_dev_25",
+      "scenario_b": "scn_hold_05",
+      "reasons": [
+        "shared_telemetry_hash:deployments.json"
+      ]
+    },
+    {
+      "scenario_a": "scn_dev_25",
+      "scenario_b": "scn_hold_06",
+      "reasons": [
+        "shared_telemetry_hash:deployments.json"
+      ]
+    },
+    {
+      "scenario_a": "scn_dev_25",
+      "scenario_b": "scn_hold_07",
+      "reasons": [
+        "shared_telemetry_hash:deployments.json"
+      ]
+    },
+    {
+      "scenario_a": "scn_dev_25",
+      "scenario_b": "scn_hold_08",
+      "reasons": [
+        "shared_telemetry_hash:deployments.json"
+      ]
+    },
+    {
+      "scenario_a": "scn_dev_25",
+      "scenario_b": "scn_hold_09",
+      "reasons": [
+        "shared_telemetry_hash:deployments.json"
+      ]
+    },
+    {
+      "scenario_a": "scn_dev_25",
+      "scenario_b": "scn_hold_13",
+      "reasons": [
+        "shared_telemetry_hash:deployments.json"
+      ]
+    },
+    {
+      "scenario_a": "scn_dev_25",
+      "scenario_b": "scn_hold_14",
+      "reasons": [
+        "shared_telemetry_hash:deployments.json"
+      ]
+    },
+    {
+      "scenario_a": "scn_dev_25",
+      "scenario_b": "scn_hold_15",
+      "reasons": [
+        "shared_telemetry_hash:deployments.json"
+      ]
+    },
+    {
+      "scenario_a": "scn_dev_26",
+      "scenario_b": "scn_hold_01",
+      "reasons": [
+        "shared_telemetry_hash:deployments.json"
+      ]
+    },
+    {
+      "scenario_a": "scn_dev_26",
+      "scenario_b": "scn_hold_02",
+      "reasons": [
+        "shared_telemetry_hash:deployments.json"
+      ]
+    },
+    {
+      "scenario_a": "scn_dev_26",
+      "scenario_b": "scn_hold_03",
+      "reasons": [
+        "shared_telemetry_hash:deployments.json"
+      ]
+    },
+    {
+      "scenario_a": "scn_dev_26",
+      "scenario_b": "scn_hold_04",
+      "reasons": [
+        "shared_telemetry_hash:deployments.json"
+      ]
+    },
+    {
+      "scenario_a": "scn_dev_26",
+      "scenario_b": "scn_hold_05",
+      "reasons": [
+        "shared_telemetry_hash:deployments.json"
+      ]
+    },
+    {
+      "scenario_a": "scn_dev_26",
+      "scenario_b": "scn_hold_06",
+      "reasons": [
+        "shared_telemetry_hash:deployments.json"
+      ]
+    },
+    {
+      "scenario_a": "scn_dev_26",
+      "scenario_b": "scn_hold_07",
+      "reasons": [
+        "shared_telemetry_hash:deployments.json"
+      ]
+    },
+    {
+      "scenario_a": "scn_dev_26",
+      "scenario_b": "scn_hold_08",
+      "reasons": [
+        "shared_telemetry_hash:deployments.json"
+      ]
+    },
+    {
+      "scenario_a": "scn_dev_26",
+      "scenario_b": "scn_hold_09",
+      "reasons": [
+        "shared_telemetry_hash:deployments.json"
+      ]
+    },
+    {
+      "scenario_a": "scn_dev_26",
+      "scenario_b": "scn_hold_13",
+      "reasons": [
+        "shared_telemetry_hash:metrics/payment_service.json",
+        "shared_telemetry_hash:deployments.json"
+      ]
+    },
+    {
+      "scenario_a": "scn_dev_26",
+      "scenario_b": "scn_hold_14",
+      "reasons": [
+        "shared_telemetry_hash:metrics/payment_service.json",
+        "shared_telemetry_hash:deployments.json"
+      ]
+    },
+    {
+      "scenario_a": "scn_dev_26",
+      "scenario_b": "scn_hold_15",
+      "reasons": [
+        "shared_telemetry_hash:deployments.json"
+      ]
+    },
+    {
+      "scenario_a": "scn_dev_27",
+      "scenario_b": "scn_hold_01",
+      "reasons": [
+        "shared_telemetry_hash:deployments.json"
+      ]
+    },
+    {
+      "scenario_a": "scn_dev_27",
+      "scenario_b": "scn_hold_02",
+      "reasons": [
+        "shared_telemetry_hash:deployments.json"
+      ]
+    },
+    {
+      "scenario_a": "scn_dev_27",
+      "scenario_b": "scn_hold_03",
+      "reasons": [
+        "shared_telemetry_hash:deployments.json"
+      ]
+    },
+    {
+      "scenario_a": "scn_dev_27",
+      "scenario_b": "scn_hold_04",
+      "reasons": [
+        "shared_telemetry_hash:deployments.json"
+      ]
+    },
+    {
+      "scenario_a": "scn_dev_27",
+      "scenario_b": "scn_hold_05",
+      "reasons": [
+        "shared_telemetry_hash:deployments.json"
+      ]
+    },
+    {
+      "scenario_a": "scn_dev_27",
+      "scenario_b": "scn_hold_06",
+      "reasons": [
+        "shared_telemetry_hash:deployments.json"
+      ]
+    },
+    {
+      "scenario_a": "scn_dev_27",
+      "scenario_b": "scn_hold_07",
+      "reasons": [
+        "shared_telemetry_hash:deployments.json"
+      ]
+    },
+    {
+      "scenario_a": "scn_dev_27",
+      "scenario_b": "scn_hold_08",
+      "reasons": [
+        "shared_telemetry_hash:deployments.json"
+      ]
+    },
+    {
+      "scenario_a": "scn_dev_27",
+      "scenario_b": "scn_hold_09",
+      "reasons": [
+        "shared_telemetry_hash:deployments.json"
+      ]
+    },
+    {
+      "scenario_a": "scn_dev_27",
+      "scenario_b": "scn_hold_13",
+      "reasons": [
+        "shared_telemetry_hash:metrics/payment_service.json",
+        "shared_telemetry_hash:deployments.json"
+      ]
+    },
+    {
+      "scenario_a": "scn_dev_27",
+      "scenario_b": "scn_hold_14",
+      "reasons": [
+        "shared_telemetry_hash:metrics/payment_service.json",
+        "shared_telemetry_hash:deployments.json"
+      ]
+    },
+    {
+      "scenario_a": "scn_dev_27",
+      "scenario_b": "scn_hold_15",
+      "reasons": [
+        "shared_telemetry_hash:deployments.json"
+      ]
+    },
+    {
+      "scenario_a": "scn_dev_28",
+      "scenario_b": "scn_hold_01",
+      "reasons": [
+        "shared_telemetry_hash:deployments.json"
+      ]
+    },
+    {
+      "scenario_a": "scn_dev_28",
+      "scenario_b": "scn_hold_02",
+      "reasons": [
+        "shared_telemetry_hash:deployments.json"
+      ]
+    },
+    {
+      "scenario_a": "scn_dev_28",
+      "scenario_b": "scn_hold_03",
+      "reasons": [
+        "shared_telemetry_hash:deployments.json"
+      ]
+    },
+    {
+      "scenario_a": "scn_dev_28",
+      "scenario_b": "scn_hold_04",
+      "reasons": [
+        "shared_telemetry_hash:deployments.json"
+      ]
+    },
+    {
+      "scenario_a": "scn_dev_28",
+      "scenario_b": "scn_hold_05",
+      "reasons": [
+        "shared_telemetry_hash:deployments.json"
+      ]
+    },
+    {
+      "scenario_a": "scn_dev_28",
+      "scenario_b": "scn_hold_06",
+      "reasons": [
+        "shared_telemetry_hash:deployments.json"
+      ]
+    },
+    {
+      "scenario_a": "scn_dev_28",
+      "scenario_b": "scn_hold_07",
+      "reasons": [
+        "shared_telemetry_hash:deployments.json"
+      ]
+    },
+    {
+      "scenario_a": "scn_dev_28",
+      "scenario_b": "scn_hold_08",
+      "reasons": [
+        "shared_telemetry_hash:deployments.json"
+      ]
+    },
+    {
+      "scenario_a": "scn_dev_28",
+      "scenario_b": "scn_hold_09",
+      "reasons": [
+        "shared_telemetry_hash:deployments.json"
+      ]
+    },
+    {
+      "scenario_a": "scn_dev_28",
+      "scenario_b": "scn_hold_13",
+      "reasons": [
+        "shared_telemetry_hash:metrics/payment_service.json",
+        "shared_telemetry_hash:deployments.json"
+      ]
+    },
+    {
+      "scenario_a": "scn_dev_28",
+      "scenario_b": "scn_hold_14",
+      "reasons": [
+        "shared_telemetry_hash:metrics/payment_service.json",
+        "shared_telemetry_hash:deployments.json"
+      ]
+    },
+    {
+      "scenario_a": "scn_dev_28",
+      "scenario_b": "scn_hold_15",
+      "reasons": [
+        "shared_telemetry_hash:deployments.json"
+      ]
+    },
+    {
+      "scenario_a": "scn_dev_29",
+      "scenario_b": "scn_hold_01",
+      "reasons": [
+        "shared_telemetry_hash:deployments.json"
+      ]
+    },
+    {
+      "scenario_a": "scn_dev_29",
+      "scenario_b": "scn_hold_02",
+      "reasons": [
+        "shared_telemetry_hash:deployments.json"
+      ]
+    },
+    {
+      "scenario_a": "scn_dev_29",
+      "scenario_b": "scn_hold_03",
+      "reasons": [
+        "shared_telemetry_hash:deployments.json"
+      ]
+    },
+    {
+      "scenario_a": "scn_dev_29",
+      "scenario_b": "scn_hold_04",
+      "reasons": [
+        "shared_telemetry_hash:deployments.json"
+      ]
+    },
+    {
+      "scenario_a": "scn_dev_29",
+      "scenario_b": "scn_hold_05",
+      "reasons": [
+        "shared_telemetry_hash:deployments.json"
+      ]
+    },
+    {
+      "scenario_a": "scn_dev_29",
+      "scenario_b": "scn_hold_06",
+      "reasons": [
+        "shared_telemetry_hash:deployments.json"
+      ]
+    },
+    {
+      "scenario_a": "scn_dev_29",
+      "scenario_b": "scn_hold_07",
+      "reasons": [
+        "shared_telemetry_hash:deployments.json"
+      ]
+    },
+    {
+      "scenario_a": "scn_dev_29",
+      "scenario_b": "scn_hold_08",
+      "reasons": [
+        "shared_telemetry_hash:deployments.json"
+      ]
+    },
+    {
+      "scenario_a": "scn_dev_29",
+      "scenario_b": "scn_hold_09",
+      "reasons": [
+        "shared_telemetry_hash:deployments.json"
+      ]
+    },
+    {
+      "scenario_a": "scn_dev_29",
+      "scenario_b": "scn_hold_13",
+      "reasons": [
+        "shared_telemetry_hash:deployments.json"
+      ]
+    },
+    {
+      "scenario_a": "scn_dev_29",
+      "scenario_b": "scn_hold_14",
+      "reasons": [
+        "shared_telemetry_hash:deployments.json"
+      ]
+    },
+    {
+      "scenario_a": "scn_dev_29",
+      "scenario_b": "scn_hold_15",
+      "reasons": [
+        "shared_telemetry_hash:deployments.json"
+      ]
+    },
+    {
+      "scenario_a": "scn_dev_30",
+      "scenario_b": "scn_hold_13",
+      "reasons": [
+        "shared_telemetry_hash:metrics/payment_service.json"
+      ]
+    },
+    {
+      "scenario_a": "scn_dev_30",
+      "scenario_b": "scn_hold_14",
+      "reasons": [
+        "shared_telemetry_hash:metrics/payment_service.json"
+      ]
+    },
+    {
+      "scenario_a": "scn_dev_30",
+      "scenario_b": "scn_hold_15",
+      "reasons": [
+        "shared_telemetry_hash:logs/payment_service.log"
+      ]
+    }
+  ]
+}
