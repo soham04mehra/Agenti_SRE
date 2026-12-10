@@ -1,0 +1,866 @@
+{
+  "dev_config_c": {
+    "scenario_count": 30,
+    "total_expected_evidence_items": 126,
+    "total_cited_items": 104,
+    "total_correctly_matched": 87,
+    "mean_precision": 0.6984,
+    "mean_recall": 0.6267,
+    "mean_f1": 0.6367,
+    "micro_precision": 0.8365,
+    "micro_recall": 0.6905,
+    "micro_f1": 0.7565,
+    "per_scenario": [
+      {
+        "scenario_id": "scn_dev_01",
+        "expected_ids": [
+          "L1",
+          "L2",
+          "M1",
+          "M2",
+          "M3"
+        ],
+        "cited_ids": [
+          "L1",
+          "L2",
+          "M1",
+          "M2",
+          "M3"
+        ],
+        "matched_count": 5,
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0
+      },
+      {
+        "scenario_id": "scn_dev_02",
+        "expected_ids": [
+          "L1",
+          "L2",
+          "M1",
+          "M2",
+          "M3"
+        ],
+        "cited_ids": [
+          "L1",
+          "L2",
+          "M1",
+          "M2",
+          "M3"
+        ],
+        "matched_count": 5,
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0
+      },
+      {
+        "scenario_id": "scn_dev_03",
+        "expected_ids": [
+          "L1",
+          "L2",
+          "M1",
+          "M2",
+          "M3"
+        ],
+        "cited_ids": [
+          "D1"
+        ],
+        "matched_count": 0,
+        "precision": 0.0,
+        "recall": 0.0,
+        "f1": 0.0
+      },
+      {
+        "scenario_id": "scn_dev_04",
+        "expected_ids": [
+          "L1",
+          "L2",
+          "M1",
+          "M2",
+          "M3"
+        ],
+        "cited_ids": [
+          "L1",
+          "L2",
+          "M1",
+          "M2",
+          "M3"
+        ],
+        "matched_count": 5,
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0
+      },
+      {
+        "scenario_id": "scn_dev_05",
+        "expected_ids": [
+          "L1",
+          "L2",
+          "M1",
+          "M2",
+          "M3"
+        ],
+        "cited_ids": [
+          "L1",
+          "L2",
+          "M1",
+          "M2",
+          "M3"
+        ],
+        "matched_count": 5,
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0
+      },
+      {
+        "scenario_id": "scn_dev_06",
+        "expected_ids": [
+          "L1",
+          "L2",
+          "M1",
+          "M2",
+          "M3"
+        ],
+        "cited_ids": [
+          "L1",
+          "L2",
+          "M1",
+          "M2",
+          "M3"
+        ],
+        "matched_count": 5,
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0
+      },
+      {
+        "scenario_id": "scn_dev_07",
+        "expected_ids": [
+          "L1",
+          "L2",
+          "M1",
+          "M2",
+          "M3"
+        ],
+        "cited_ids": [
+          "L1",
+          "L2",
+          "M1",
+          "M2",
+          "M3"
+        ],
+        "matched_count": 5,
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0
+      },
+      {
+        "scenario_id": "scn_dev_08",
+        "expected_ids": [
+          "L1",
+          "L2",
+          "M1",
+          "M2",
+          "M3"
+        ],
+        "cited_ids": [
+          "M1",
+          "unmatched_2"
+        ],
+        "matched_count": 1,
+        "precision": 0.5,
+        "recall": 0.2,
+        "f1": 0.2857
+      },
+      {
+        "scenario_id": "scn_dev_09",
+        "expected_ids": [
+          "L1",
+          "L2",
+          "M1",
+          "M2",
+          "M3"
+        ],
+        "cited_ids": [
+          "M1",
+          "unmatched_2"
+        ],
+        "matched_count": 1,
+        "precision": 0.5,
+        "recall": 0.2,
+        "f1": 0.2857
+      },
+      {
+        "scenario_id": "scn_dev_10",
+        "expected_ids": [
+          "L1",
+          "L2",
+          "M1",
+          "M2",
+          "M3"
+        ],
+        "cited_ids": [
+          "L1",
+          "L2",
+          "M1",
+          "M2",
+          "M3"
+        ],
+        "matched_count": 5,
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0
+      },
+      {
+        "scenario_id": "scn_dev_11",
+        "expected_ids": [
+          "L1",
+          "L2",
+          "M1",
+          "M2",
+          "M3"
+        ],
+        "cited_ids": [
+          "M1",
+          "unmatched_2"
+        ],
+        "matched_count": 1,
+        "precision": 0.5,
+        "recall": 0.2,
+        "f1": 0.2857
+      },
+      {
+        "scenario_id": "scn_dev_12",
+        "expected_ids": [
+          "L1",
+          "L2",
+          "M1",
+          "M2",
+          "M3"
+        ],
+        "cited_ids": [
+          "M1",
+          "unmatched_2"
+        ],
+        "matched_count": 1,
+        "precision": 0.5,
+        "recall": 0.2,
+        "f1": 0.2857
+      },
+      {
+        "scenario_id": "scn_dev_13",
+        "expected_ids": [
+          "L1",
+          "L2",
+          "M1",
+          "M2",
+          "M3"
+        ],
+        "cited_ids": [
+          "M2",
+          "unmatched_2"
+        ],
+        "matched_count": 1,
+        "precision": 0.5,
+        "recall": 0.2,
+        "f1": 0.2857
+      },
+      {
+        "scenario_id": "scn_dev_14",
+        "expected_ids": [
+          "L1",
+          "L2",
+          "M1",
+          "M2",
+          "M3"
+        ],
+        "cited_ids": [
+          "M2",
+          "unmatched_2",
+          "L1",
+          "L2",
+          "M3",
+          "D1"
+        ],
+        "matched_count": 4,
+        "precision": 0.6667,
+        "recall": 0.8,
+        "f1": 0.7273
+      },
+      {
+        "scenario_id": "scn_dev_15",
+        "expected_ids": [
+          "L1",
+          "L2",
+          "M1",
+          "M2",
+          "M3"
+        ],
+        "cited_ids": [
+          "L1",
+          "L2",
+          "M3"
+        ],
+        "matched_count": 3,
+        "precision": 1.0,
+        "recall": 0.6,
+        "f1": 0.75
+      },
+      {
+        "scenario_id": "scn_dev_16",
+        "expected_ids": [
+          "L1",
+          "L2",
+          "M1",
+          "M2",
+          "M3"
+        ],
+        "cited_ids": [
+          "L1",
+          "L2",
+          "M1",
+          "M2",
+          "M3"
+        ],
+        "matched_count": 5,
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0
+      },
+      {
+        "scenario_id": "scn_dev_17",
+        "expected_ids": [
+          "L1",
+          "L2",
+          "M1",
+          "M2",
+          "M3"
+        ],
+        "cited_ids": [
+          "L1",
+          "L2",
+          "M3"
+        ],
+        "matched_count": 3,
+        "precision": 1.0,
+        "recall": 0.6,
+        "f1": 0.75
+      },
+      {
+        "scenario_id": "scn_dev_18",
+        "expected_ids": [
+          "L1",
+          "L2",
+          "M1",
+          "M2",
+          "M3"
+        ],
+        "cited_ids": [
+          "L1",
+          "L2",
+          "M1",
+          "M2",
+          "M3"
+        ],
+        "matched_count": 5,
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0
+      },
+      {
+        "scenario_id": "scn_dev_19",
+        "expected_ids": [
+          "L1",
+          "L2",
+          "M1",
+          "M2",
+          "D1"
+        ],
+        "cited_ids": [
+          "L1",
+          "L2",
+          "M1",
+          "M2"
+        ],
+        "matched_count": 4,
+        "precision": 1.0,
+        "recall": 0.8,
+        "f1": 0.8889
+      },
+      {
+        "scenario_id": "scn_dev_20",
+        "expected_ids": [
+          "L1",
+          "L2",
+          "M1",
+          "M2",
+          "D1"
+        ],
+        "cited_ids": [
+          "L1",
+          "L2",
+          "M1",
+          "M2"
+        ],
+        "matched_count": 4,
+        "precision": 1.0,
+        "recall": 0.8,
+        "f1": 0.8889
+      },
+      {
+        "scenario_id": "scn_dev_21",
+        "expected_ids": [
+          "L1",
+          "L2",
+          "M1",
+          "M2",
+          "D1"
+        ],
+        "cited_ids": [
+          "L1",
+          "L2",
+          "M1",
+          "M2"
+        ],
+        "matched_count": 4,
+        "precision": 1.0,
+        "recall": 0.8,
+        "f1": 0.8889
+      },
+      {
+        "scenario_id": "scn_dev_22",
+        "expected_ids": [
+          "L1",
+          "L2",
+          "M1",
+          "M2",
+          "D1"
+        ],
+        "cited_ids": [
+          "L1",
+          "L2",
+          "M1",
+          "M2"
+        ],
+        "matched_count": 4,
+        "precision": 1.0,
+        "recall": 0.8,
+        "f1": 0.8889
+      },
+      {
+        "scenario_id": "scn_dev_23",
+        "expected_ids": [
+          "L1",
+          "L2",
+          "M1",
+          "M2",
+          "D1"
+        ],
+        "cited_ids": [
+          "L1",
+          "L2",
+          "M1",
+          "M2"
+        ],
+        "matched_count": 4,
+        "precision": 1.0,
+        "recall": 0.8,
+        "f1": 0.8889
+      },
+      {
+        "scenario_id": "scn_dev_24",
+        "expected_ids": [
+          "L1",
+          "L2",
+          "M1",
+          "M2",
+          "D1"
+        ],
+        "cited_ids": [
+          "L1",
+          "L2",
+          "M1",
+          "M2"
+        ],
+        "matched_count": 4,
+        "precision": 1.0,
+        "recall": 0.8,
+        "f1": 0.8889
+      },
+      {
+        "scenario_id": "scn_dev_25",
+        "expected_ids": [
+          "L1"
+        ],
+        "cited_ids": [
+          "D1"
+        ],
+        "matched_count": 0,
+        "precision": 0.0,
+        "recall": 0.0,
+        "f1": 0.0
+      },
+      {
+        "scenario_id": "scn_dev_26",
+        "expected_ids": [
+          "L1"
+        ],
+        "cited_ids": [
+          "D1"
+        ],
+        "matched_count": 0,
+        "precision": 0.0,
+        "recall": 0.0,
+        "f1": 0.0
+      },
+      {
+        "scenario_id": "scn_dev_27",
+        "expected_ids": [
+          "L1"
+        ],
+        "cited_ids": [
+          "L1",
+          "D1"
+        ],
+        "matched_count": 1,
+        "precision": 0.5,
+        "recall": 1.0,
+        "f1": 0.6667
+      },
+      {
+        "scenario_id": "scn_dev_28",
+        "expected_ids": [],
+        "cited_ids": [
+          "D1"
+        ],
+        "matched_count": 0,
+        "precision": 0.0,
+        "recall": 0.0,
+        "f1": 0.0
+      },
+      {
+        "scenario_id": "scn_dev_29",
+        "expected_ids": [
+          "L1",
+          "L2"
+        ],
+        "cited_ids": [
+          "L1",
+          "L2",
+          "M1",
+          "M2",
+          "M3",
+          "M4",
+          "D1"
+        ],
+        "matched_count": 2,
+        "precision": 0.2857,
+        "recall": 1.0,
+        "f1": 0.4444
+      },
+      {
+        "scenario_id": "scn_dev_30",
+        "expected_ids": [
+          "L1"
+        ],
+        "cited_ids": [],
+        "matched_count": 0,
+        "precision": 0.0,
+        "recall": 0.0,
+        "f1": 0.0
+      }
+    ]
+  },
+  "holdout_config_c": {
+    "scenario_count": 15,
+    "total_expected_evidence_items": 62,
+    "total_cited_items": 52,
+    "total_correctly_matched": 48,
+    "mean_precision": 0.7333,
+    "mean_recall": 0.64,
+    "mean_f1": 0.6759,
+    "micro_precision": 0.9231,
+    "micro_recall": 0.7742,
+    "micro_f1": 0.8421,
+    "per_scenario": [
+      {
+        "scenario_id": "scn_hold_01",
+        "expected_ids": [
+          "L1",
+          "L2",
+          "M1",
+          "M2",
+          "M3"
+        ],
+        "cited_ids": [
+          "D1"
+        ],
+        "matched_count": 0,
+        "precision": 0.0,
+        "recall": 0.0,
+        "f1": 0.0
+      },
+      {
+        "scenario_id": "scn_hold_02",
+        "expected_ids": [
+          "L1",
+          "L2",
+          "M1",
+          "M2",
+          "M3"
+        ],
+        "cited_ids": [
+          "L1",
+          "L2",
+          "M1",
+          "M2",
+          "M3"
+        ],
+        "matched_count": 5,
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0
+      },
+      {
+        "scenario_id": "scn_hold_03",
+        "expected_ids": [
+          "L1",
+          "L2",
+          "M1",
+          "M2",
+          "M3"
+        ],
+        "cited_ids": [
+          "L1",
+          "L2",
+          "M1",
+          "M2",
+          "M3"
+        ],
+        "matched_count": 5,
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0
+      },
+      {
+        "scenario_id": "scn_hold_04",
+        "expected_ids": [
+          "L1",
+          "L2",
+          "M1",
+          "M2",
+          "M3"
+        ],
+        "cited_ids": [
+          "L1",
+          "L2",
+          "M1",
+          "M2",
+          "M3"
+        ],
+        "matched_count": 5,
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0
+      },
+      {
+        "scenario_id": "scn_hold_05",
+        "expected_ids": [
+          "L1",
+          "L2",
+          "M1",
+          "M2",
+          "M3"
+        ],
+        "cited_ids": [
+          "L1",
+          "L2",
+          "M1",
+          "M2",
+          "M3"
+        ],
+        "matched_count": 5,
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0
+      },
+      {
+        "scenario_id": "scn_hold_06",
+        "expected_ids": [
+          "L1",
+          "L2",
+          "M1",
+          "M2",
+          "M3"
+        ],
+        "cited_ids": [
+          "L1",
+          "L2",
+          "M1",
+          "M2",
+          "M3"
+        ],
+        "matched_count": 5,
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0
+      },
+      {
+        "scenario_id": "scn_hold_07",
+        "expected_ids": [
+          "L1",
+          "L2",
+          "M1",
+          "M2",
+          "M3"
+        ],
+        "cited_ids": [
+          "L1",
+          "L2",
+          "M1",
+          "M2",
+          "M3"
+        ],
+        "matched_count": 5,
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0
+      },
+      {
+        "scenario_id": "scn_hold_08",
+        "expected_ids": [
+          "L1",
+          "L2",
+          "M1",
+          "M2",
+          "M3"
+        ],
+        "cited_ids": [
+          "L1",
+          "L2",
+          "M3"
+        ],
+        "matched_count": 3,
+        "precision": 1.0,
+        "recall": 0.6,
+        "f1": 0.75
+      },
+      {
+        "scenario_id": "scn_hold_09",
+        "expected_ids": [
+          "L1",
+          "L2",
+          "M1",
+          "M2",
+          "M3"
+        ],
+        "cited_ids": [
+          "L1",
+          "L2",
+          "M3"
+        ],
+        "matched_count": 3,
+        "precision": 1.0,
+        "recall": 0.6,
+        "f1": 0.75
+      },
+      {
+        "scenario_id": "scn_hold_10",
+        "expected_ids": [
+          "L1",
+          "L2",
+          "M1",
+          "M2",
+          "D1"
+        ],
+        "cited_ids": [
+          "L1",
+          "L2",
+          "M1",
+          "M2",
+          "D1"
+        ],
+        "matched_count": 5,
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0
+      },
+      {
+        "scenario_id": "scn_hold_11",
+        "expected_ids": [
+          "L1",
+          "L2",
+          "M1",
+          "M2",
+          "D1"
+        ],
+        "cited_ids": [
+          "L1",
+          "L2",
+          "M1"
+        ],
+        "matched_count": 3,
+        "precision": 1.0,
+        "recall": 0.6,
+        "f1": 0.75
+      },
+      {
+        "scenario_id": "scn_hold_12",
+        "expected_ids": [
+          "L1",
+          "L2",
+          "M1",
+          "M2",
+          "D1"
+        ],
+        "cited_ids": [
+          "L1",
+          "L2",
+          "M1",
+          "M2"
+        ],
+        "matched_count": 4,
+        "precision": 1.0,
+        "recall": 0.8,
+        "f1": 0.8889
+      },
+      {
+        "scenario_id": "scn_hold_13",
+        "expected_ids": [],
+        "cited_ids": [
+          "D1"
+        ],
+        "matched_count": 0,
+        "precision": 0.0,
+        "recall": 0.0,
+        "f1": 0.0
+      },
+      {
+        "scenario_id": "scn_hold_14",
+        "expected_ids": [
+          "L1"
+        ],
+        "cited_ids": [
+          "D1"
+        ],
+        "matched_count": 0,
+        "precision": 0.0,
+        "recall": 0.0,
+        "f1": 0.0
+      },
+      {
+        "scenario_id": "scn_hold_15",
+        "expected_ids": [
+          "L1"
+        ],
+        "cited_ids": [
+          "D1"
+        ],
+        "matched_count": 0,
+        "precision": 0.0,
+        "recall": 0.0,
+        "f1": 0.0
+      }
+    ]
+  }
+}
