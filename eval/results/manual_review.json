@@ -1,0 +1,30 @@
+{
+  "sample_size": 15,
+  "seed": 42,
+  "source": "eval/results/ablation_dev.json (config_c, judgment_method == 'llm')",
+  "agreements": 10,
+  "disagreements": 5,
+  "semantic_validity": {
+    "numerator": 10,
+    "denominator": 15,
+    "ratio": "10/15",
+    "pct": 66.67
+  },
+  "items": [
+    {"judgment_id": "scn_dev_24#L2->bad_deployment", "llm_stance": "supports", "manual_stance": "supports", "agree": true},
+    {"judgment_id": "scn_dev_04#M2->db_pool_exhaustion", "llm_stance": "supports", "manual_stance": "supports", "agree": true},
+    {"judgment_id": "scn_dev_01#M2->db_pool_exhaustion", "llm_stance": "supports", "manual_stance": "supports", "agree": true},
+    {"judgment_id": "scn_dev_29#M2->downstream_timeout", "llm_stance": "supports", "manual_stance": "supports", "agree": true},
+    {"judgment_id": "scn_dev_10#M3->downstream_timeout", "llm_stance": "supports", "manual_stance": "supports", "agree": true},
+    {"judgment_id": "scn_dev_10#L1->downstream_timeout", "llm_stance": "supports", "manual_stance": "supports", "agree": true},
+    {"judgment_id": "scn_dev_07#M1->downstream_timeout", "llm_stance": "supports", "manual_stance": "irrelevant", "agree": false},
+    {"judgment_id": "scn_dev_05#L2->db_pool_exhaustion", "llm_stance": "supports", "manual_stance": "supports", "agree": true},
+    {"judgment_id": "scn_dev_04#M1->db_pool_exhaustion", "llm_stance": "supports", "manual_stance": "irrelevant", "agree": false},
+    {"judgment_id": "scn_dev_27#L1->downstream_timeout", "llm_stance": "supports", "manual_stance": "irrelevant", "agree": false},
+    {"judgment_id": "scn_dev_21#M2->memory_leak", "llm_stance": "supports", "manual_stance": "irrelevant", "agree": false},
+    {"judgment_id": "scn_dev_04#L1->db_pool_exhaustion", "llm_stance": "supports", "manual_stance": "supports", "agree": true},
+    {"judgment_id": "scn_dev_23#L2->bad_deployment", "llm_stance": "supports", "manual_stance": "supports", "agree": true},
+    {"judgment_id": "scn_dev_18#M2->memory_leak", "llm_stance": "supports", "manual_stance": "irrelevant", "agree": false},
+    {"judgment_id": "scn_dev_01#M3->db_pool_exhaustion", "llm_stance": "supports", "manual_stance": "supports", "agree": true}
+  ]
+}
