@@ -43,4 +43,5 @@ class IncidentState(TypedDict):
     llm_initial_suspicions: List[str]           # LLM's initial hypotheses from alert text alone, before tools run
     llm_generated: bool                         # True if final report narrative was written by LLM
     llm_judgment_used: bool                     # True if LLM evidence judgment succeeded
+    judgment_method: str                        # "llm", "rules_fallback", "rules", or "no_evidence"
     dropped_judgments: int                      # Count of invalid/duplicate LLM judgments dropped

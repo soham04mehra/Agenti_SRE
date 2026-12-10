@@ -1,5 +1,5 @@
 import json
-from datetime import datetime, timedelta
+from datetime import datetime, timedelta, timezone
 from typing import Dict, Any
 from pathlib import Path
 import sys
@@ -15,8 +15,8 @@ def get_deployments(service_name: str) -> Dict[str, Any]:
     Diagnostic Tool: Retrieves recent deployment and configuration history.
     Used to check if an incident correlates with a recent change.
     """
-    now = datetime.utcnow()
-    recent_time = (now - timedelta(minutes=15)).isoformat() + "Z"
+    now = datetime.now(timezone.utc)
+    recent_time = (now - timedelta(minutes=15)).isoformat().replace("+00:00", "Z")
 
     deploy_file = DATA_DIR / "deployments.json"
     if deploy_file.exists():
@@ -35,7 +35,7 @@ def get_deployments(service_name: str) -> Dict[str, Any]:
                                 "timestamp": recent_time,
                                 "version": data.get("version", "v2.4.1"),
                                 "deployed_by": "ci-cd-bot",
-                                "changes": "Updated payment gateway endpoint configuration and DB pool timeout settings",
+                                "changes": data.get("changes", "Updated payment gateway endpoint configuration and DB pool timeout settings"),
                                 "config_diff": data.get("config_diff", {
                                     "PAYMENT_GATEWAY_URL": "http://invalid-host:9999",
                                     "DB_POOL_MAX_CONNECTIONS": 10
@@ -50,13 +50,13 @@ def get_deployments(service_name: str) -> Dict[str, Any]:
                         "citation": f"deployments/{service_name}/history",
                         "deployments": [
                             {
-                                "deployment_id": "dep_v1.2.3",
+                                "deployment_id": f"dep_{data.get('version', 'v1.2.3')}",
                                 "service": service_name,
                                 "timestamp": recent_time,
-                                "version": "v1.2.3",
+                                "version": data.get("version", "v1.2.3"),
                                 "deployed_by": "ci-cd-bot",
-                                "changes": "Routine dependencies maintenance and security patches",
-                                "config_diff": {}
+                                "changes": data.get("changes", "Routine dependencies maintenance and security patches"),
+                                "config_diff": data.get("config_diff", {})
                             }
                         ]
                     }

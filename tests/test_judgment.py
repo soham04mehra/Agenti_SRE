@@ -8,16 +8,18 @@ from agent.judgment import (
     Judgment,
     Judgments,
     _JUDGMENT_CACHE,
+    _build_cache_key,
     build_citations,
     build_evidence_index,
     group_into_templates,
+    has_competing_hypotheses,
     judge_evidence,
     metric_items,
     normalize_message,
     rank_templates,
 )
-from agent.nodes import observe_evidence
-from tools.fetch_logs import fetch_logs, read_all_log_entries
+from agent.nodes import evaluate_confidence_node, observe_evidence
+from tools.fetch_logs import fetch_logs, read_all_log_entries, read_logs_in_window
 
 
 class TestJudgmentPipeline(unittest.TestCase):
@@ -157,6 +159,56 @@ class TestJudgmentPipeline(unittest.TestCase):
             self.assertEqual(all_entries[1]["line_number"], 3)
             self.assertEqual(len(fetched["logs"]), 1)
             self.assertEqual(len(fetched["all_entries"]), 2)
+        finally:
+            log_file.unlink(missing_ok=True)
+            tmp_dir.rmdir()
+
+    def test_cache_key_includes_prompt_version_and_model(self):
+        """Cache key changes when prompt_version, model_name, or hypothesis descriptions change."""
+        idx = {"L1": {"text": "err"}}
+        k1 = _build_cache_key(idx, HYPOTHESES, prompt_version="v1", model_name="m1")
+        k2 = _build_cache_key(idx, HYPOTHESES, prompt_version="v2", model_name="m1")
+        k3 = _build_cache_key(idx, HYPOTHESES, prompt_version="v1", model_name="m2")
+        self.assertNotEqual(k1, k2)
+        self.assertNotEqual(k1, k3)
+
+    def test_competing_hypotheses_triggers_unresolved_conflict(self):
+        """Near-tie strong support counts across two hypotheses trigger unresolved_conflict."""
+        ev = [
+            {"hypothesis_id": "db_pool_exhaustion", "classification": "supports"},
+            {"hypothesis_id": "db_pool_exhaustion", "classification": "supports"},
+            {"hypothesis_id": "db_pool_exhaustion", "classification": "supports"},
+            {"hypothesis_id": "downstream_timeout", "classification": "supports"},
+            {"hypothesis_id": "downstream_timeout", "classification": "supports"},
+            {"hypothesis_id": "downstream_timeout", "classification": "supports"},
+        ]
+        self.assertTrue(has_competing_hypotheses(ev))
+        res = evaluate_confidence_node({
+            "hypotheses": [{"id": "db_pool_exhaustion"}, {"id": "downstream_timeout"}],
+            "evidence": ev,
+            "iteration_count": 3,
+            "max_iterations": 3,
+            "raw_data_refs": [],
+        })
+        self.assertEqual(res["status"], "unresolved_conflict")
+
+    def test_read_logs_in_window_filters_timestamps(self):
+        """read_logs_in_window keeps original line numbers inside the requested window."""
+        tmp_dir = Path(__file__).resolve().parent / "_tmp_win_logs"
+        tmp_dir.mkdir(exist_ok=True)
+        log_file = tmp_dir / "svc.log"
+        log_file.write_text(
+            json.dumps({"timestamp": "2026-12-10T10:00:00Z", "level": "INFO", "message": "early"}) + "\n"
+            + json.dumps({"timestamp": "2026-12-10T12:00:00Z", "level": "ERROR", "message": "target"}) + "\n"
+            + json.dumps({"timestamp": "2026-12-10T14:00:00Z", "level": "ERROR", "message": "late"}) + "\n",
+            encoding="utf-8",
+        )
+        try:
+            with patch("tools.fetch_logs.LOGS_DIR", tmp_dir):
+                rows = read_logs_in_window("svc", start_time="2026-12-10T11:00:00Z", end_time="2026-12-10T13:00:00Z")
+            self.assertEqual(len(rows), 1)
+            self.assertEqual(rows[0]["line_number"], 2)
+            self.assertEqual(rows[0]["message"], "target")
         finally:
             log_file.unlink(missing_ok=True)
             tmp_dir.rmdir()

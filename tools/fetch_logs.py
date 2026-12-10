@@ -40,6 +40,26 @@ def read_all_log_entries(service_name: str) -> list[dict]:
     return entries
 
 
+def read_logs_in_window(
+    service_name: str,
+    start_time: str | None = None,
+    end_time: str | None = None,
+) -> list[dict]:
+    """Read all log entries within an optional ISO timestamp window, keeping line numbers."""
+    entries = read_all_log_entries(service_name)
+    if not start_time and not end_time:
+        return entries
+    filtered: list[dict] = []
+    for entry in entries:
+        ts = str(entry.get("timestamp", ""))
+        if start_time and ts and ts < start_time:
+            continue
+        if end_time and ts and ts > end_time:
+            continue
+        filtered.append(entry)
+    return filtered
+
+
 def _matches_level(entry: dict, level_filter: str) -> bool:
     """Check whether a log entry matches the requested severity filter."""
     if not level_filter:

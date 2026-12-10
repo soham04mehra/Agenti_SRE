@@ -7,11 +7,13 @@ from agent.confidence import evaluate_all_hypotheses
 from agent.llm import llm
 from agent.citation import CitationRecord
 from agent.hypotheses import HYPOTHESES
+from agent.observability import observe_step, update_current_observation
 from agent.judgment import (
     build_citations,
     build_evidence_index,
     deployment_items,
     group_into_templates,
+    has_competing_hypotheses,
     judge_evidence,
     load_metric_baseline,
     metric_items,
@@ -20,6 +22,13 @@ from agent.judgment import (
 from tools.registry import execute_tool_by_name
 
 logger = logging.getLogger(__name__)
+_OBSERVE_MODE = "llm"
+
+
+def set_observe_mode(mode: str) -> None:
+    """Configure evidence observation mode ('llm', 'rules_last10', or 'rules_full_retrieval')."""
+    global _OBSERVE_MODE
+    _OBSERVE_MODE = mode
 
 # === UNDERSTAND_PROMPT ===
 UNDERSTAND_PROMPT = ChatPromptTemplate.from_messages([
@@ -89,8 +98,8 @@ def understand_incident(state: IncidentState) -> Dict[str, Any]:
 
     # Invoke the LLM to extract structured incident triage fields
     try:
-        chain = UNDERSTAND_PROMPT | llm
-        response = chain.invoke({"raw_description": desc})
+        messages = UNDERSTAND_PROMPT.format_messages(raw_description=desc)
+        response = llm.invoke(messages)
 
         # Strip markdown code fences if the model wraps the JSON response
         content = response.content.strip()
@@ -114,6 +123,11 @@ def understand_incident(state: IncidentState) -> Dict[str, Any]:
     except Exception as e:
         # Fall back to deterministic keyword matching if LLM call or JSON parsing fails
         print(f"[understand_incident] LLM unavailable: {e}, falling back to rules")
+        update_current_observation(
+            level="WARNING",
+            status_message=f"LLM triage fallback: {e}",
+            metadata={"llm_fallback": True},
+        )
         affected_service = state.get("affected_service")
         if not affected_service:
             if "payment" in desc.lower():
@@ -213,7 +227,7 @@ def execute_tools(state: IncidentState) -> Dict[str, Any]:
         "degraded": degraded
     }
 
-def _observe_evidence_rules(state: IncidentState) -> Dict[str, Any]:
+def _observe_evidence_rules(state: IncidentState, use_all_entries: bool = False) -> Dict[str, Any]:
     """Rule-based fallback for extracting citations from diagnostic tool outputs."""
     evidence = list(state.get("evidence", []))
     existing_summaries = {e.get("summary") for e in evidence}
@@ -228,7 +242,7 @@ def _observe_evidence_rules(state: IncidentState) -> Dict[str, Any]:
 
         # 1. Evaluate Log Evidence
         if tool_name == "fetch_logs":
-            logs = output.get("logs", [])
+            logs = (output.get("all_entries") or []) if use_all_entries else output.get("logs", [])
             for log_entry in logs:
                 msg = str(log_entry.get("message", "")).lower()
 
@@ -489,18 +503,33 @@ def _collect_tool_inputs(raw_data_refs: list[dict]) -> tuple[list[dict], dict, l
 def observe_evidence(state: IncidentState) -> Dict[str, Any]:
     """Node 4: Build an evidence index from tool outputs and judge with one LLM call."""
     raw_data_refs = state.get("raw_data_refs", [])
+    existing = list(state.get("evidence", []))
+    prior_drops = int(state.get("dropped_judgments", 0))
+
+    if _OBSERVE_MODE == "rules_last10":
+        res = _observe_evidence_rules(state, use_all_entries=False)
+        res["llm_judgment_used"] = False
+        res["judgment_method"] = "rules"
+        res["dropped_judgments"] = prior_drops
+        return res
+
     log_entries, metrics_data, deployments = _collect_tool_inputs(raw_data_refs)
     service_name = state.get("affected_service") or "payment_service"
-
     ranked = rank_templates(group_into_templates(log_entries))
     metrics_list = metric_items(metrics_data, load_metric_baseline())
     dep_list = deployment_items(deployments)
     index = build_evidence_index(ranked, metrics_list, dep_list, service_name=service_name)
 
-    existing = list(state.get("evidence", []))
-    prior_drops = int(state.get("dropped_judgments", 0))
+    if _OBSERVE_MODE == "rules_full_retrieval":
+        res = _observe_evidence_rules(state, use_all_entries=True)
+        res["llm_judgment_used"] = False
+        res["judgment_method"] = "rules"
+        res["dropped_judgments"] = prior_drops
+        return res
+
     if not index:
-        return {"evidence": existing, "llm_judgment_used": False, "dropped_judgments": prior_drops}
+        update_current_observation(metadata={"evidence_index_size": 0, "llm_judgment_used": False})
+        return {"evidence": existing, "llm_judgment_used": False, "judgment_method": "no_evidence", "dropped_judgments": prior_drops}
 
     try:
         judgments = judge_evidence(index, HYPOTHESES)
@@ -511,11 +540,26 @@ def observe_evidence(state: IncidentState) -> Dict[str, Any]:
             if key not in seen:
                 existing.append(cit)
                 seen.add(key)
-        return {"evidence": existing, "llm_judgment_used": True, "dropped_judgments": prior_drops + dropped}
+        update_current_observation(
+            metadata={
+                "evidence_index_size": len(index),
+                "new_citations": len(new_citations),
+                "dropped_judgments": dropped,
+                "llm_judgment_used": True,
+                "judgment_method": "llm",
+            }
+        )
+        return {"evidence": existing, "llm_judgment_used": True, "judgment_method": "llm", "dropped_judgments": prior_drops + dropped}
     except Exception as exc:
         logger.warning("LLM judgment failed, falling back to rules: %s", exc)
-        fallback = _observe_evidence_rules(state)
+        update_current_observation(
+            level="WARNING",
+            status_message=f"LLM judgment fallback: {exc}",
+            metadata={"evidence_index_size": len(index), "llm_judgment_used": False, "judgment_method": "rules_fallback"},
+        )
+        fallback = _observe_evidence_rules(state, use_all_entries=True)
         fallback["llm_judgment_used"] = False
+        fallback["judgment_method"] = "rules_fallback"
         fallback["dropped_judgments"] = prior_drops
         return fallback
 
@@ -527,48 +571,75 @@ def evaluate_confidence_node(state: IncidentState) -> Dict[str, Any]:
     max_iterations = state.get("max_iterations", 3)
     degraded = state.get("degraded", False)
 
-    # 1. Check for systemic tool/infrastructure failure
-    raw_data_refs = state.get("raw_data_refs", [])
-    total_tools = len(raw_data_refs)
-    failed_tools = sum(1 for r in raw_data_refs if isinstance(r.get("output"), dict) and r.get("output", {}).get("status") == "error")
-    if total_tools > 0 and failed_tools == total_tools:
-        return {
-            "confidence_score": 0.0,
-            "status": "failed",
-            "degraded": True
-        }
+    with observe_step(
+        name="evaluate-confidence",
+        as_type="evaluator",
+        input={
+            "hypotheses_count": len(hypotheses),
+            "evidence_count": len(evidence),
+            "iteration_count": iteration_count,
+            "max_iterations": max_iterations,
+        },
+    ) as eval_obs:
+        # 1. Check for systemic tool/infrastructure failure
+        raw_data_refs = state.get("raw_data_refs", [])
+        total_tools = len(raw_data_refs)
+        failed_tools = sum(1 for r in raw_data_refs if isinstance(r.get("output"), dict) and r.get("output", {}).get("status") == "error")
+        if total_tools > 0 and failed_tools == total_tools:
+            result = {
+                "confidence_score": 0.0,
+                "status": "failed",
+                "degraded": True
+            }
+            if eval_obs is not None:
+                eval_obs.update(output=result, level="ERROR", status_message="All diagnostic tools failed")
+            return result
 
-    best_score, top_hypo = evaluate_all_hypotheses(hypotheses, evidence)
+        best_score, top_hypo = evaluate_all_hypotheses(hypotheses, evidence)
 
-    # 2. Check for contradictions
-    contradictions = [e for e in evidence if e.get("classification") == "contradicts"]
-    has_unresolved_conflict = False
+        # 2. Check for contradictions
+        contradictions = [e for e in evidence if e.get("classification") == "contradicts"]
+        has_unresolved_conflict = False
 
-    if contradictions:
-        top_hypo_id = top_hypo.get("id") if top_hypo else None
-        desc_lower = state.get("raw_description", "").lower()
-        for e in contradictions:
-            h_id = str(e.get("hypothesis_id") or e.get("hypothesis") or "")
-            if h_id == top_hypo_id or (h_id == "downstream_timeout" and "gateway" in desc_lower) or (h_id == "bad_deployment" and "deployment" in desc_lower):
-                has_unresolved_conflict = True
-                break
+        if contradictions:
+            top_hypo_id = top_hypo.get("id") if top_hypo else None
+            desc_lower = state.get("raw_description", "").lower()
+            for e in contradictions:
+                h_id = str(e.get("hypothesis_id") or e.get("hypothesis") or "")
+                if h_id == top_hypo_id or (h_id == "downstream_timeout" and "gateway" in desc_lower) or (h_id == "bad_deployment" and "deployment" in desc_lower):
+                    has_unresolved_conflict = True
+                    break
 
-    # 3. Deterministic status transitions
-    if best_score >= 0.75 and not has_unresolved_conflict:
-        status = "resolved"
-    elif iteration_count >= max_iterations:
-        if has_unresolved_conflict:
-            status = "unresolved_conflict"
+        if not has_unresolved_conflict and has_competing_hypotheses(evidence):
+            has_unresolved_conflict = True
+
+        # 3. Deterministic status transitions
+        if best_score >= 0.75 and not has_unresolved_conflict:
+            status = "resolved"
+        elif iteration_count >= max_iterations:
+            if has_unresolved_conflict:
+                status = "unresolved_conflict"
+            else:
+                status = "insufficient_evidence"
         else:
-            status = "insufficient_evidence"
-    else:
-        status = "investigating"
+            status = "investigating"
 
-    return {
-        "confidence_score": best_score,
-        "status": status,
-        "degraded": degraded
-    }
+        if eval_obs is not None:
+            eval_obs.update(
+                output={
+                    "confidence_score": best_score,
+                    "status": status,
+                    "top_hypothesis": top_hypo.get("id") if top_hypo else None,
+                    "has_unresolved_conflict": has_unresolved_conflict,
+                    "degraded": degraded,
+                }
+            )
+
+        return {
+            "confidence_score": best_score,
+            "status": status,
+            "degraded": degraded
+        }
 
 def generate_report(state: IncidentState) -> Dict[str, Any]:
     """Node 6: Produce evidence-backed RCA report with LLM-generated narrative and template fallback."""
@@ -622,6 +693,7 @@ def generate_report(state: IncidentState) -> Dict[str, Any]:
         rc_id = f"unresolved_conflict:{top_hypo.get('id') if top_hypo else 'unknown'}"
     elif status == "failed":
         # Return immediately on failed investigations without calling the LLM
+        update_current_observation(metadata={"skipped_llm": True, "reason": "systemic_tool_failure"})
         return {
             "final_report": {
                 "title": "Incident Investigation Report - System Failure",
@@ -673,16 +745,16 @@ def generate_report(state: IncidentState) -> Dict[str, Any]:
 
     # Invoke the LLM to write a grounded narrative on top of the deterministic skeleton
     try:
-        chain = REPORT_PROMPT | llm
-        response = chain.invoke({
-            "incident_description": state.get("raw_description", ""),
-            "status": (status or "unknown").upper(),
-            "confidence_score": f"{best_score:.2f}",
-            "root_cause_id": rc_id,
-            "llm_suspicions": json.dumps(state.get("llm_initial_suspicions", [])),
-            "supporting_evidence": fmt_evidence(supporting),
-            "contradicting_evidence": fmt_evidence(contradicting)
-        })
+        messages = REPORT_PROMPT.format_messages(
+            incident_description=state.get("raw_description", ""),
+            status=(status or "unknown").upper(),
+            confidence_score=f"{best_score:.2f}",
+            root_cause_id=rc_id,
+            llm_suspicions=json.dumps(state.get("llm_initial_suspicions", [])),
+            supporting_evidence=fmt_evidence(supporting),
+            contradicting_evidence=fmt_evidence(contradicting)
+        )
+        response = llm.invoke(messages)
 
         # Strip markdown code fences if the model wraps the JSON response
         content = response.content.strip()
@@ -705,6 +777,11 @@ def generate_report(state: IncidentState) -> Dict[str, Any]:
     except Exception as e:
         # Fall back to template values if LLM call or JSON parsing fails
         print(f"[generate_report] LLM unavailable: {e}, using template fallback")
+        update_current_observation(
+            level="WARNING",
+            status_message=f"Report LLM fallback: {e}",
+            metadata={"llm_generated": False},
+        )
         base_report["root_cause_summary"] = (
             f"Confirmed Root Cause: {rc_id}" if status == "resolved"
             else f"Investigation status: {status}"
