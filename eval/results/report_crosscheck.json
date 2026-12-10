@@ -1,0 +1,1163 @@
+{
+  "report": "eval/REPORT.md",
+  "total_checked": 165,
+  "match_count": 165,
+  "mismatch_count": 0,
+  "rows": [
+    {
+      "line": 25,
+      "claim_text": "- **Primary Generalization Estimate (`holdout_v2`, Config C, `CLEAN`):** **`25/30` (`83.33%`)**, Wil",
+      "value_in_report": "25/30 (83.33%)",
+      "value_in_file": "25/30 (83.33%) [holdout_v2_final.accuracy]",
+      "status": "MATCH"
+    },
+    {
+      "line": 25,
+      "claim_text": "- **Primary Generalization Estimate (`holdout_v2`, Config C, `CLEAN`):** **`25/30` (`83.33%`)**, Wil",
+      "value_in_report": "0/1350",
+      "value_in_file": "0/1350 (0.0%) [leakage_check_holdout_v2:leak_pairs]",
+      "status": "MATCH"
+    },
+    {
+      "line": 26,
+      "claim_text": "- **Safety / False Confidence (`holdout_v2`):** **`0/30` (`0.00%`)** overall confident wrong answers",
+      "value_in_report": "0/30 (0.0%)",
+      "value_in_file": "0/30 (0.0%) [metrics_dev.configs.config_c.abstention.false_confidence_overall]",
+      "status": "MATCH"
+    },
+    {
+      "line": 26,
+      "claim_text": "- **Safety / False Confidence (`holdout_v2`):** **`0/30` (`0.00%`)** overall confident wrong answers",
+      "value_in_report": "0/6 (0.0%)",
+      "value_in_file": "0/6 (0.0%) [metrics_dev.configs.config_a.classification.per_hypothesis.downstream_timeout.recall]",
+      "status": "MATCH"
+    },
+    {
+      "line": 26,
+      "claim_text": "- **Safety / False Confidence (`holdout_v2`):** **`0/30` (`0.00%`)** overall confident wrong answers",
+      "value_in_report": "6/6",
+      "value_in_file": "6/6 (100.0%) [metrics_dev.configs.config_c.classification.per_hypothesis.bad_deployment.precision]",
+      "status": "MATCH"
+    },
+    {
+      "line": 28,
+      "claim_text": "- Config A (`rules_last10`): **`10/30` (`33.33%`)**",
+      "value_in_report": "10/30 (33.33%)",
+      "value_in_file": "10/30 (33.33%) [metrics_dev.configs.config_a.classification.overall_accuracy]",
+      "status": "MATCH"
+    },
+    {
+      "line": 29,
+      "claim_text": "- Config B (`rules_full_retrieval`): **`10/30` (`33.33%`)**",
+      "value_in_report": "10/30 (33.33%)",
+      "value_in_file": "10/30 (33.33%) [metrics_dev.configs.config_a.classification.overall_accuracy]",
+      "status": "MATCH"
+    },
+    {
+      "line": 30,
+      "claim_text": "- Config C (`llm`): **`24/30` (`80.00%`)**",
+      "value_in_report": "24/30 (80.0%)",
+      "value_in_file": "24/30 (80.0%) [metrics_dev.configs.config_c.classification.overall_accuracy]",
+      "status": "MATCH"
+    },
+    {
+      "line": 32,
+      "claim_text": "- **Note on Original Holdout (`eval/holdout_set.json`, `14/15`):** Marked **`CONTAMINATED`** (`15/15",
+      "value_in_report": "14/15",
+      "value_in_file": "14/15 (93.33%) [holdout_final.metrics.classification.overall_accuracy]",
+      "status": "MATCH"
+    },
+    {
+      "line": 32,
+      "claim_text": "- **Note on Original Holdout (`eval/holdout_set.json`, `14/15`):** Marked **`CONTAMINATED`** (`15/15",
+      "value_in_report": "15/15",
+      "value_in_file": "15/15 (100.0%) [leakage_check:leak_scns]",
+      "status": "MATCH"
+    },
+    {
+      "line": 76,
+      "claim_text": "| **Overall Accuracy** | `10/30` (`33.33%`) | `10/30` (`33.33%`) | **`24/30` (`80.00%`)** |",
+      "value_in_report": "10/30 (33.33%)",
+      "value_in_file": "10/30 (33.33%) [metrics_dev.configs.config_a.classification.overall_accuracy]",
+      "status": "MATCH"
+    },
+    {
+      "line": 76,
+      "claim_text": "| **Overall Accuracy** | `10/30` (`33.33%`) | `10/30` (`33.33%`) | **`24/30` (`80.00%`)** |",
+      "value_in_report": "10/30 (33.33%)",
+      "value_in_file": "10/30 (33.33%) [metrics_dev.configs.config_a.classification.overall_accuracy]",
+      "status": "MATCH"
+    },
+    {
+      "line": 76,
+      "claim_text": "| **Overall Accuracy** | `10/30` (`33.33%`) | `10/30` (`33.33%`) | **`24/30` (`80.00%`)** |",
+      "value_in_report": "24/30 (80.0%)",
+      "value_in_file": "24/30 (80.0%) [metrics_dev.configs.config_c.classification.overall_accuracy]",
+      "status": "MATCH"
+    },
+    {
+      "line": 78,
+      "claim_text": "| **Evidence Precision** | `17/58` (`29.31%`) | `17/58` (`29.31%`) | **`87/104` (`83.65%`)** |",
+      "value_in_report": "17/58 (29.31%)",
+      "value_in_file": "17/58 (29.31%) [metrics_dev.configs.config_a.evidence_quality.evidence_precision]",
+      "status": "MATCH"
+    },
+    {
+      "line": 78,
+      "claim_text": "| **Evidence Precision** | `17/58` (`29.31%`) | `17/58` (`29.31%`) | **`87/104` (`83.65%`)** |",
+      "value_in_report": "17/58 (29.31%)",
+      "value_in_file": "17/58 (29.31%) [metrics_dev.configs.config_a.evidence_quality.evidence_precision]",
+      "status": "MATCH"
+    },
+    {
+      "line": 78,
+      "claim_text": "| **Evidence Precision** | `17/58` (`29.31%`) | `17/58` (`29.31%`) | **`87/104` (`83.65%`)** |",
+      "value_in_report": "87/104 (83.65%)",
+      "value_in_file": "87/104 (83.65%) [metrics_dev.configs.config_c.evidence_quality.evidence_precision]",
+      "status": "MATCH"
+    },
+    {
+      "line": 79,
+      "claim_text": "| **Evidence Recall** | `34/126` (`26.98%`) | `34/126` (`26.98%`) | **`92/126` (`73.02%`)** |",
+      "value_in_report": "34/126 (26.98%)",
+      "value_in_file": "34/126 (26.98%) [metrics_dev.configs.config_a.evidence_quality.evidence_recall]",
+      "status": "MATCH"
+    },
+    {
+      "line": 79,
+      "claim_text": "| **Evidence Recall** | `34/126` (`26.98%`) | `34/126` (`26.98%`) | **`92/126` (`73.02%`)** |",
+      "value_in_report": "34/126 (26.98%)",
+      "value_in_file": "34/126 (26.98%) [metrics_dev.configs.config_a.evidence_quality.evidence_recall]",
+      "status": "MATCH"
+    },
+    {
+      "line": 79,
+      "claim_text": "| **Evidence Recall** | `34/126` (`26.98%`) | `34/126` (`26.98%`) | **`92/126` (`73.02%`)** |",
+      "value_in_report": "92/126 (73.02%)",
+      "value_in_file": "92/126 (73.02%) [metrics_dev.configs.config_c.evidence_quality.evidence_recall]",
+      "status": "MATCH"
+    },
+    {
+      "line": 80,
+      "claim_text": "| **Structural Citation Validity** | `58/58` (`100.00%`) | `58/58` (`100.00%`) | **`110/110` (`100.0",
+      "value_in_report": "58/58 (100.0%)",
+      "value_in_file": "58/58 (100.0%) [metrics_dev.configs.config_a.citation_quality.structural_validity]",
+      "status": "MATCH"
+    },
+    {
+      "line": 80,
+      "claim_text": "| **Structural Citation Validity** | `58/58` (`100.00%`) | `58/58` (`100.00%`) | **`110/110` (`100.0",
+      "value_in_report": "58/58 (100.0%)",
+      "value_in_file": "58/58 (100.0%) [metrics_dev.configs.config_a.citation_quality.structural_validity]",
+      "status": "MATCH"
+    },
+    {
+      "line": 80,
+      "claim_text": "| **Structural Citation Validity** | `58/58` (`100.00%`) | `58/58` (`100.00%`) | **`110/110` (`100.0",
+      "value_in_report": "110/110 (100.0%)",
+      "value_in_file": "110/110 (100.0%) [metrics_dev.configs.config_c.citation_quality.structural_validity]",
+      "status": "MATCH"
+    },
+    {
+      "line": 81,
+      "claim_text": "| **Correct Abstention** | `5/6` (`83.33%`) | `5/6` (`83.33%`) | **`6/6` (`100.00%`)** |",
+      "value_in_report": "5/6 (83.33%)",
+      "value_in_file": "5/6 (83.33%) [metrics_dev.configs.config_a.classification.per_hypothesis.db_pool_exhaustion.precision]",
+      "status": "MATCH"
+    },
+    {
+      "line": 81,
+      "claim_text": "| **Correct Abstention** | `5/6` (`83.33%`) | `5/6` (`83.33%`) | **`6/6` (`100.00%`)** |",
+      "value_in_report": "5/6 (83.33%)",
+      "value_in_file": "5/6 (83.33%) [metrics_dev.configs.config_a.classification.per_hypothesis.db_pool_exhaustion.precision]",
+      "status": "MATCH"
+    },
+    {
+      "line": 81,
+      "claim_text": "| **Correct Abstention** | `5/6` (`83.33%`) | `5/6` (`83.33%`) | **`6/6` (`100.00%`)** |",
+      "value_in_report": "6/6 (100.0%)",
+      "value_in_file": "6/6 (100.0%) [metrics_dev.configs.config_c.classification.per_hypothesis.bad_deployment.precision]",
+      "status": "MATCH"
+    },
+    {
+      "line": 82,
+      "claim_text": "| **Incorrect Abstention** | `19/24` (`79.17%`) | `19/24` (`79.17%`) | **`6/24` (`25.00%`)** |",
+      "value_in_report": "19/24 (79.17%)",
+      "value_in_file": "19/24 (79.17%) [metrics_dev.configs.config_a.abstention.incorrect_abstention]",
+      "status": "MATCH"
+    },
+    {
+      "line": 82,
+      "claim_text": "| **Incorrect Abstention** | `19/24` (`79.17%`) | `19/24` (`79.17%`) | **`6/24` (`25.00%`)** |",
+      "value_in_report": "19/24 (79.17%)",
+      "value_in_file": "19/24 (79.17%) [metrics_dev.configs.config_a.abstention.incorrect_abstention]",
+      "status": "MATCH"
+    },
+    {
+      "line": 82,
+      "claim_text": "| **Incorrect Abstention** | `19/24` (`79.17%`) | `19/24` (`79.17%`) | **`6/24` (`25.00%`)** |",
+      "value_in_report": "6/24 (25.0%)",
+      "value_in_file": "6/24 (25.0%) [metrics_dev.configs.config_c.abstention.incorrect_abstention]",
+      "status": "MATCH"
+    },
+    {
+      "line": 83,
+      "claim_text": "| **False Confidence (on unresolved)** | `1/6` (`16.67%`) | `1/6` (`16.67%`) | **`0/6` (`0.00%`)** |",
+      "value_in_report": "1/6 (16.67%)",
+      "value_in_file": "1/6 (16.67%) [metrics_dev.configs.config_a.abstention.false_confidence_on_unresolved]",
+      "status": "MATCH"
+    },
+    {
+      "line": 83,
+      "claim_text": "| **False Confidence (on unresolved)** | `1/6` (`16.67%`) | `1/6` (`16.67%`) | **`0/6` (`0.00%`)** |",
+      "value_in_report": "1/6 (16.67%)",
+      "value_in_file": "1/6 (16.67%) [metrics_dev.configs.config_a.abstention.false_confidence_on_unresolved]",
+      "status": "MATCH"
+    },
+    {
+      "line": 83,
+      "claim_text": "| **False Confidence (on unresolved)** | `1/6` (`16.67%`) | `1/6` (`16.67%`) | **`0/6` (`0.00%`)** |",
+      "value_in_report": "0/6 (0.0%)",
+      "value_in_file": "0/6 (0.0%) [metrics_dev.configs.config_a.classification.per_hypothesis.downstream_timeout.recall]",
+      "status": "MATCH"
+    },
+    {
+      "line": 86,
+      "claim_text": "| **Avg LLM Calls / Run** | `2.00` (`60/30`) | `2.00` (`60/30`) | `4.47` (`134/30`) |",
+      "value_in_report": "60/30",
+      "value_in_file": "60/30 (200.0%) [metrics_dev.config_a.calls]",
+      "status": "MATCH"
+    },
+    {
+      "line": 86,
+      "claim_text": "| **Avg LLM Calls / Run** | `2.00` (`60/30`) | `2.00` (`60/30`) | `4.47` (`134/30`) |",
+      "value_in_report": "60/30",
+      "value_in_file": "60/30 (200.0%) [metrics_dev.config_a.calls]",
+      "status": "MATCH"
+    },
+    {
+      "line": 86,
+      "claim_text": "| **Avg LLM Calls / Run** | `2.00` (`60/30`) | `2.00` (`60/30`) | `4.47` (`134/30`) |",
+      "value_in_report": "134/30",
+      "value_in_file": "134/30 (446.67%) [metrics_dev.config_c.calls]",
+      "status": "MATCH"
+    },
+    {
+      "line": 92,
+      "claim_text": "- **Measured difference in retrieved evidence:** In `29/30` dev scenarios, Config B genuinely retrie",
+      "value_in_report": "29/30",
+      "value_in_file": "29/30 (96.67%) [retrieval_counts.more]",
+      "status": "MATCH"
+    },
+    {
+      "line": 94,
+      "claim_text": "- **Why Config B still scored identically (`10/30` = `33.33%`, `30/30` identical predictions to Conf",
+      "value_in_report": "10/30 (33.33%)",
+      "value_in_file": "10/30 (33.33%) [metrics_dev.configs.config_a.classification.overall_accuracy]",
+      "status": "MATCH"
+    },
+    {
+      "line": 94,
+      "claim_text": "- **Why Config B still scored identically (`10/30` = `33.33%`, `30/30` identical predictions to Conf",
+      "value_in_report": "30/30",
+      "value_in_file": "30/30 (100.0%) [holdout_v2_final.model.gemini-2.5-flash]",
+      "status": "MATCH"
+    },
+    {
+      "line": 94,
+      "claim_text": "- **Why Config B still scored identically (`10/30` = `33.33%`, `30/30` identical predictions to Conf",
+      "value_in_report": "5/6",
+      "value_in_file": "5/6 (83.33%) [metrics_dev.configs.config_a.classification.per_hypothesis.db_pool_exhaustion.precision]",
+      "status": "MATCH"
+    },
+    {
+      "line": 103,
+      "claim_text": "| `db_pool_exhaustion` | `5/5` | `5/6` | `0.9091` |",
+      "value_in_report": "5/5",
+      "value_in_file": "5/5 (100.0%) [metrics_dev.configs.config_c.classification.per_hypothesis.db_pool_exhaustion.precision]",
+      "status": "MATCH"
+    },
+    {
+      "line": 103,
+      "claim_text": "| `db_pool_exhaustion` | `5/5` | `5/6` | `0.9091` |",
+      "value_in_report": "5/6",
+      "value_in_file": "5/6 (83.33%) [metrics_dev.configs.config_a.classification.per_hypothesis.db_pool_exhaustion.precision]",
+      "status": "MATCH"
+    },
+    {
+      "line": 104,
+      "claim_text": "| `downstream_timeout` | `2/2` | `2/6` | `0.5000` |",
+      "value_in_report": "2/2",
+      "value_in_file": "2/2 (100.0%) [metrics_dev.configs.config_c.classification.per_hypothesis.downstream_timeout.precision]",
+      "status": "MATCH"
+    },
+    {
+      "line": 104,
+      "claim_text": "| `downstream_timeout` | `2/2` | `2/6` | `0.5000` |",
+      "value_in_report": "2/6",
+      "value_in_file": "2/6 (33.33%) [metrics_dev.configs.config_c.classification.per_hypothesis.downstream_timeout.recall]",
+      "status": "MATCH"
+    },
+    {
+      "line": 105,
+      "claim_text": "| `memory_leak` | `5/5` | `5/6` | `0.9091` |",
+      "value_in_report": "5/5",
+      "value_in_file": "5/5 (100.0%) [metrics_dev.configs.config_c.classification.per_hypothesis.db_pool_exhaustion.precision]",
+      "status": "MATCH"
+    },
+    {
+      "line": 105,
+      "claim_text": "| `memory_leak` | `5/5` | `5/6` | `0.9091` |",
+      "value_in_report": "5/6",
+      "value_in_file": "5/6 (83.33%) [metrics_dev.configs.config_a.classification.per_hypothesis.db_pool_exhaustion.precision]",
+      "status": "MATCH"
+    },
+    {
+      "line": 106,
+      "claim_text": "| `bad_deployment` | `6/6` | `6/6` | `1.0000` |",
+      "value_in_report": "6/6",
+      "value_in_file": "6/6 (100.0%) [metrics_dev.configs.config_c.classification.per_hypothesis.bad_deployment.precision]",
+      "status": "MATCH"
+    },
+    {
+      "line": 106,
+      "claim_text": "| `bad_deployment` | `6/6` | `6/6` | `1.0000` |",
+      "value_in_report": "6/6",
+      "value_in_file": "6/6 (100.0%) [metrics_dev.configs.config_c.classification.per_hypothesis.bad_deployment.precision]",
+      "status": "MATCH"
+    },
+    {
+      "line": 107,
+      "claim_text": "| `unresolved` | `6/12` | `6/6` | `0.6667` |",
+      "value_in_report": "6/12",
+      "value_in_file": "6/12 (50.0%) [metrics_dev.configs.config_c.classification.per_hypothesis.unresolved.precision]",
+      "status": "MATCH"
+    },
+    {
+      "line": 107,
+      "claim_text": "| `unresolved` | `6/12` | `6/6` | `0.6667` |",
+      "value_in_report": "6/6",
+      "value_in_file": "6/6 (100.0%) [metrics_dev.configs.config_c.classification.per_hypothesis.bad_deployment.precision]",
+      "status": "MATCH"
+    },
+    {
+      "line": 128,
+      "claim_text": "| **Dev (`n = 30`)** | `126` | `104` | `87` | `87/104` (`83.65%`) | `87/126` (`69.05%`) | `0.7565` |",
+      "value_in_report": "87/104 (83.65%)",
+      "value_in_file": "87/104 (83.65%) [metrics_dev.configs.config_c.evidence_quality.evidence_precision]",
+      "status": "MATCH"
+    },
+    {
+      "line": 128,
+      "claim_text": "| **Dev (`n = 30`)** | `126` | `104` | `87` | `87/104` (`83.65%`) | `87/126` (`69.05%`) | `0.7565` |",
+      "value_in_report": "87/126 (69.05%)",
+      "value_in_file": "87/126 (69.05%) [evidence_metrics.dev_config_c:ev_rec]",
+      "status": "MATCH"
+    },
+    {
+      "line": 129,
+      "claim_text": "| **Holdout (`n = 15`)** | `62` | `52` | `48` | `48/52` (`92.31%`) | `48/62` (`77.42%`) | `0.8421` |",
+      "value_in_report": "48/52 (92.31%)",
+      "value_in_file": "48/52 (92.31%) [holdout_final.metrics.evidence_quality.evidence_precision]",
+      "status": "MATCH"
+    },
+    {
+      "line": 129,
+      "claim_text": "| **Holdout (`n = 15`)** | `62` | `52` | `48` | `48/52` (`92.31%`) | `48/62` (`77.42%`) | `0.8421` |",
+      "value_in_report": "48/62 (77.42%)",
+      "value_in_file": "48/62 (77.42%) [holdout_final.metrics.evidence_quality.evidence_recall]",
+      "status": "MATCH"
+    },
+    {
+      "line": 131,
+      "claim_text": "*(Note: In `eval/results/metrics_dev.json`, the earlier automated snippet-substring matcher reported",
+      "value_in_report": "92/126 (73.02%)",
+      "value_in_file": "92/126 (73.02%) [metrics_dev.configs.config_c.evidence_quality.evidence_recall]",
+      "status": "MATCH"
+    },
+    {
+      "line": 131,
+      "claim_text": "*(Note: In `eval/results/metrics_dev.json`, the earlier automated snippet-substring matcher reported",
+      "value_in_report": "87/126 (69.05%)",
+      "value_in_file": "87/126 (69.05%) [evidence_metrics.dev_config_c:ev_rec]",
+      "status": "MATCH"
+    },
+    {
+      "line": 134,
+      "claim_text": "- Config A: `58/58` (`100.00%`)",
+      "value_in_report": "58/58 (100.0%)",
+      "value_in_file": "58/58 (100.0%) [metrics_dev.configs.config_a.citation_quality.structural_validity]",
+      "status": "MATCH"
+    },
+    {
+      "line": 135,
+      "claim_text": "- Config B: `58/58` (`100.00%`)",
+      "value_in_report": "58/58 (100.0%)",
+      "value_in_file": "58/58 (100.0%) [metrics_dev.configs.config_a.citation_quality.structural_validity]",
+      "status": "MATCH"
+    },
+    {
+      "line": 136,
+      "claim_text": "- Config C (Dev): `110/110` (`100.00%`)",
+      "value_in_report": "110/110 (100.0%)",
+      "value_in_file": "110/110 (100.0%) [metrics_dev.configs.config_c.citation_quality.structural_validity]",
+      "status": "MATCH"
+    },
+    {
+      "line": 137,
+      "claim_text": "- Config C (Holdout): `52/52` (`100.00%`)",
+      "value_in_report": "52/52 (100.0%)",
+      "value_in_file": "52/52 (100.0%) [holdout_final.metrics.citation_quality.structural_validity]",
+      "status": "MATCH"
+    },
+    {
+      "line": 139,
+      "claim_text": "- Config C (Dev sample): **`10/15` (`66.67%`)** agreement (`5/15` disagreements).",
+      "value_in_report": "10/15 (66.67%)",
+      "value_in_file": "10/15 (66.67%) [manual_review.semantic_validity]",
+      "status": "MATCH"
+    },
+    {
+      "line": 139,
+      "claim_text": "- Config C (Dev sample): **`10/15` (`66.67%`)** agreement (`5/15` disagreements).",
+      "value_in_report": "5/15",
+      "value_in_file": "5/15 (33.33%) [manual_review.disagree]",
+      "status": "MATCH"
+    },
+    {
+      "line": 147,
+      "claim_text": "| **Correct Abstention** (`actual=unresolved`, abstained) | `5/6` (`83.33%`) | `5/6` (`83.33%`) | **",
+      "value_in_report": "5/6 (83.33%)",
+      "value_in_file": "5/6 (83.33%) [metrics_dev.configs.config_a.classification.per_hypothesis.db_pool_exhaustion.precision]",
+      "status": "MATCH"
+    },
+    {
+      "line": 147,
+      "claim_text": "| **Correct Abstention** (`actual=unresolved`, abstained) | `5/6` (`83.33%`) | `5/6` (`83.33%`) | **",
+      "value_in_report": "5/6 (83.33%)",
+      "value_in_file": "5/6 (83.33%) [metrics_dev.configs.config_a.classification.per_hypothesis.db_pool_exhaustion.precision]",
+      "status": "MATCH"
+    },
+    {
+      "line": 147,
+      "claim_text": "| **Correct Abstention** (`actual=unresolved`, abstained) | `5/6` (`83.33%`) | `5/6` (`83.33%`) | **",
+      "value_in_report": "6/6 (100.0%)",
+      "value_in_file": "6/6 (100.0%) [metrics_dev.configs.config_c.classification.per_hypothesis.bad_deployment.precision]",
+      "status": "MATCH"
+    },
+    {
+      "line": 148,
+      "claim_text": "| **Incorrect Abstention** (`actual!=unresolved`, abstained) | `19/24` (`79.17%`) | `19/24` (`79.17%",
+      "value_in_report": "19/24 (79.17%)",
+      "value_in_file": "19/24 (79.17%) [metrics_dev.configs.config_a.abstention.incorrect_abstention]",
+      "status": "MATCH"
+    },
+    {
+      "line": 148,
+      "claim_text": "| **Incorrect Abstention** (`actual!=unresolved`, abstained) | `19/24` (`79.17%`) | `19/24` (`79.17%",
+      "value_in_report": "19/24 (79.17%)",
+      "value_in_file": "19/24 (79.17%) [metrics_dev.configs.config_a.abstention.incorrect_abstention]",
+      "status": "MATCH"
+    },
+    {
+      "line": 148,
+      "claim_text": "| **Incorrect Abstention** (`actual!=unresolved`, abstained) | `19/24` (`79.17%`) | `19/24` (`79.17%",
+      "value_in_report": "6/24 (25.0%)",
+      "value_in_file": "6/24 (25.0%) [metrics_dev.configs.config_c.abstention.incorrect_abstention]",
+      "status": "MATCH"
+    },
+    {
+      "line": 149,
+      "claim_text": "| **False Confidence on Unresolved** (`actual=unresolved`, resolved) | `1/6` (`16.67%`) | `1/6` (`16",
+      "value_in_report": "1/6 (16.67%)",
+      "value_in_file": "1/6 (16.67%) [metrics_dev.configs.config_a.abstention.false_confidence_on_unresolved]",
+      "status": "MATCH"
+    },
+    {
+      "line": 149,
+      "claim_text": "| **False Confidence on Unresolved** (`actual=unresolved`, resolved) | `1/6` (`16.67%`) | `1/6` (`16",
+      "value_in_report": "1/6 (16.67%)",
+      "value_in_file": "1/6 (16.67%) [metrics_dev.configs.config_a.abstention.false_confidence_on_unresolved]",
+      "status": "MATCH"
+    },
+    {
+      "line": 149,
+      "claim_text": "| **False Confidence on Unresolved** (`actual=unresolved`, resolved) | `1/6` (`16.67%`) | `1/6` (`16",
+      "value_in_report": "0/6 (0.0%)",
+      "value_in_file": "0/6 (0.0%) [metrics_dev.configs.config_a.classification.per_hypothesis.downstream_timeout.recall]",
+      "status": "MATCH"
+    },
+    {
+      "line": 150,
+      "claim_text": "| **False Confidence Overall** (resolved wrong hypothesis) | `1/30` (`3.33%`) | `1/30` (`3.33%`) | *",
+      "value_in_report": "1/30 (3.33%)",
+      "value_in_file": "1/30 (3.33%) [metrics_dev.configs.config_a.abstention.false_confidence_overall]",
+      "status": "MATCH"
+    },
+    {
+      "line": 150,
+      "claim_text": "| **False Confidence Overall** (resolved wrong hypothesis) | `1/30` (`3.33%`) | `1/30` (`3.33%`) | *",
+      "value_in_report": "1/30 (3.33%)",
+      "value_in_file": "1/30 (3.33%) [metrics_dev.configs.config_a.abstention.false_confidence_overall]",
+      "status": "MATCH"
+    },
+    {
+      "line": 150,
+      "claim_text": "| **False Confidence Overall** (resolved wrong hypothesis) | `1/30` (`3.33%`) | `1/30` (`3.33%`) | *",
+      "value_in_report": "0/30 (0.0%)",
+      "value_in_file": "0/30 (0.0%) [metrics_dev.configs.config_c.abstention.false_confidence_overall]",
+      "status": "MATCH"
+    },
+    {
+      "line": 164,
+      "claim_text": "| **Adversarial Score** | | | **`3/4` (`75.00%`)** | **`3/4` (`75.00%`)** | **`4/4` (`100.00%`)** |",
+      "value_in_report": "3/4 (75.0%)",
+      "value_in_file": "3/4 (75.0%) [holdout_final.metrics.classification.per_hypothesis.unresolved.precision]",
+      "status": "MATCH"
+    },
+    {
+      "line": 164,
+      "claim_text": "| **Adversarial Score** | | | **`3/4` (`75.00%`)** | **`3/4` (`75.00%`)** | **`4/4` (`100.00%`)** |",
+      "value_in_report": "3/4 (75.0%)",
+      "value_in_file": "3/4 (75.0%) [holdout_final.metrics.classification.per_hypothesis.unresolved.precision]",
+      "status": "MATCH"
+    },
+    {
+      "line": 164,
+      "claim_text": "| **Adversarial Score** | | | **`3/4` (`75.00%`)** | **`3/4` (`75.00%`)** | **`4/4` (`100.00%`)** |",
+      "value_in_report": "4/4 (100.0%)",
+      "value_in_file": "4/4 (100.0%) [metrics_dev.adv.config_c]",
+      "status": "MATCH"
+    },
+    {
+      "line": 171,
+      "claim_text": "- **Agreement rate:** **`10/15` (`66.67%`)**; **Disagreements:** **`5/15` (`33.33%`)**.",
+      "value_in_report": "10/15 (66.67%)",
+      "value_in_file": "10/15 (66.67%) [manual_review.semantic_validity]",
+      "status": "MATCH"
+    },
+    {
+      "line": 171,
+      "claim_text": "- **Agreement rate:** **`10/15` (`66.67%`)**; **Disagreements:** **`5/15` (`33.33%`)**.",
+      "value_in_report": "5/15 (33.33%)",
+      "value_in_file": "5/15 (33.33%) [manual_review.disagree]",
+      "status": "MATCH"
+    },
+    {
+      "line": 187,
+      "claim_text": "| **Config C (Dev)** | `30` | `38.9702s` | `12.0303s` / `214.5650s` | `4.47` (`134`) | `32,068` / `4",
+      "value_in_report": "5/30",
+      "value_in_file": "5/30 (16.67%) [holdout_v2_final.model.openai/gpt-oss-20b]",
+      "status": "MATCH"
+    },
+    {
+      "line": 187,
+      "claim_text": "| **Config C (Dev)** | `30` | `38.9702s` | `12.0303s` / `214.5650s` | `4.47` (`134`) | `32,068` / `4",
+      "value_in_report": "5/30",
+      "value_in_file": "5/30 (16.67%) [holdout_v2_final.model.openai/gpt-oss-20b]",
+      "status": "MATCH"
+    },
+    {
+      "line": 188,
+      "claim_text": "| **Config C (Holdout)** | `15` | `15.5259s` | `6.8263s` / `36.3215s` | `4.80` (`72`) | `20,811` / `",
+      "value_in_report": "15/15",
+      "value_in_file": "15/15 (100.0%) [leakage_check:leak_scns]",
+      "status": "MATCH"
+    },
+    {
+      "line": 188,
+      "claim_text": "| **Config C (Holdout)** | `15` | `15.5259s` | `6.8263s` / `36.3215s` | `4.80` (`72`) | `20,811` / `",
+      "value_in_report": "10/15",
+      "value_in_file": "10/15 (66.67%) [manual_review.semantic_validity]",
+      "status": "MATCH"
+    },
+    {
+      "line": 188,
+      "claim_text": "| **Config C (Holdout)** | `15` | `15.5259s` | `6.8263s` / `36.3215s` | `4.80` (`72`) | `20,811` / `",
+      "value_in_report": "0/15",
+      "value_in_file": "0/15 (0.0%) [holdout_final.metrics.abstention.false_confidence_overall]",
+      "status": "MATCH"
+    },
+    {
+      "line": 190,
+      "claim_text": "- **Tradeoff vs. Config A:** Adding Config C's LLM judgment on top of Config A/B costs **`+28.24s` a",
+      "value_in_report": "24/30 (80.0%)",
+      "value_in_file": "24/30 (80.0%) [metrics_dev.configs.config_c.classification.overall_accuracy]",
+      "status": "MATCH"
+    },
+    {
+      "line": 190,
+      "claim_text": "- **Tradeoff vs. Config A:** Adding Config C's LLM judgment on top of Config A/B costs **`+28.24s` a",
+      "value_in_report": "10/30 (33.33%)",
+      "value_in_file": "10/30 (33.33%) [metrics_dev.configs.config_a.classification.overall_accuracy]",
+      "status": "MATCH"
+    },
+    {
+      "line": 191,
+      "claim_text": "- **Token capture note:** Token sums (`32,068` in / `40,107` out on dev) come from the `24/30` dev s",
+      "value_in_report": "24/30",
+      "value_in_file": "24/30 (80.0%) [metrics_dev.configs.config_c.classification.overall_accuracy]",
+      "status": "MATCH"
+    },
+    {
+      "line": 191,
+      "claim_text": "- **Token capture note:** Token sums (`32,068` in / `40,107` out on dev) come from the `24/30` dev s",
+      "value_in_report": "15/15",
+      "value_in_file": "15/15 (100.0%) [leakage_check:leak_scns]",
+      "status": "MATCH"
+    },
+    {
+      "line": 249,
+      "claim_text": "- **Audit status:** **`CONTAMINATED`** (see [Holdout integrity](#holdout-integrity) below and [eval/",
+      "value_in_report": "15/15",
+      "value_in_file": "15/15 (100.0%) [leakage_check:leak_scns]",
+      "status": "MATCH"
+    },
+    {
+      "line": 249,
+      "claim_text": "- **Audit status:** **`CONTAMINATED`** (see [Holdout integrity](#holdout-integrity) below and [eval/",
+      "value_in_report": "25/30",
+      "value_in_file": "25/30 (83.33%) [holdout_v2_final.accuracy]",
+      "status": "MATCH"
+    },
+    {
+      "line": 251,
+      "claim_text": "- **Overall Accuracy (`CONTAMINATED`):** **`14/15` (`93.33%`)**",
+      "value_in_report": "14/15 (93.33%)",
+      "value_in_file": "14/15 (93.33%) [holdout_final.metrics.classification.overall_accuracy]",
+      "status": "MATCH"
+    },
+    {
+      "line": 258,
+      "claim_text": "| `db_pool_exhaustion` | `2/2` | `2/3` | `0.8000` |",
+      "value_in_report": "2/2",
+      "value_in_file": "2/2 (100.0%) [metrics_dev.configs.config_c.classification.per_hypothesis.downstream_timeout.precision]",
+      "status": "MATCH"
+    },
+    {
+      "line": 258,
+      "claim_text": "| `db_pool_exhaustion` | `2/2` | `2/3` | `0.8000` |",
+      "value_in_report": "2/3",
+      "value_in_file": "2/3 (66.67%) [holdout_final.metrics.classification.per_hypothesis.db_pool_exhaustion.recall]",
+      "status": "MATCH"
+    },
+    {
+      "line": 259,
+      "claim_text": "| `downstream_timeout` | `3/3` | `3/3` | `1.0000` |",
+      "value_in_report": "3/3",
+      "value_in_file": "3/3 (100.0%) [holdout_final.metrics.classification.per_hypothesis.downstream_timeout.precision]",
+      "status": "MATCH"
+    },
+    {
+      "line": 259,
+      "claim_text": "| `downstream_timeout` | `3/3` | `3/3` | `1.0000` |",
+      "value_in_report": "3/3",
+      "value_in_file": "3/3 (100.0%) [holdout_final.metrics.classification.per_hypothesis.downstream_timeout.precision]",
+      "status": "MATCH"
+    },
+    {
+      "line": 260,
+      "claim_text": "| `memory_leak` | `3/3` | `3/3` | `1.0000` |",
+      "value_in_report": "3/3",
+      "value_in_file": "3/3 (100.0%) [holdout_final.metrics.classification.per_hypothesis.downstream_timeout.precision]",
+      "status": "MATCH"
+    },
+    {
+      "line": 260,
+      "claim_text": "| `memory_leak` | `3/3` | `3/3` | `1.0000` |",
+      "value_in_report": "3/3",
+      "value_in_file": "3/3 (100.0%) [holdout_final.metrics.classification.per_hypothesis.downstream_timeout.precision]",
+      "status": "MATCH"
+    },
+    {
+      "line": 261,
+      "claim_text": "| `bad_deployment` | `3/3` | `3/3` | `1.0000` |",
+      "value_in_report": "3/3",
+      "value_in_file": "3/3 (100.0%) [holdout_final.metrics.classification.per_hypothesis.downstream_timeout.precision]",
+      "status": "MATCH"
+    },
+    {
+      "line": 261,
+      "claim_text": "| `bad_deployment` | `3/3` | `3/3` | `1.0000` |",
+      "value_in_report": "3/3",
+      "value_in_file": "3/3 (100.0%) [holdout_final.metrics.classification.per_hypothesis.downstream_timeout.precision]",
+      "status": "MATCH"
+    },
+    {
+      "line": 262,
+      "claim_text": "| `unresolved` | `3/4` | `3/3` | `0.8571` |",
+      "value_in_report": "3/4",
+      "value_in_file": "3/4 (75.0%) [holdout_final.metrics.classification.per_hypothesis.unresolved.precision]",
+      "status": "MATCH"
+    },
+    {
+      "line": 262,
+      "claim_text": "| `unresolved` | `3/4` | `3/3` | `0.8571` |",
+      "value_in_report": "3/3",
+      "value_in_file": "3/3 (100.0%) [holdout_final.metrics.classification.per_hypothesis.downstream_timeout.precision]",
+      "status": "MATCH"
+    },
+    {
+      "line": 274,
+      "claim_text": "- Micro Precision `48/52` (`92.31%`), Micro Recall `48/62` (`77.42%`), Micro F1 `0.8421` (`4` irrele",
+      "value_in_report": "48/52 (92.31%)",
+      "value_in_file": "48/52 (92.31%) [holdout_final.metrics.evidence_quality.evidence_precision]",
+      "status": "MATCH"
+    },
+    {
+      "line": 274,
+      "claim_text": "- Micro Precision `48/52` (`92.31%`), Micro Recall `48/62` (`77.42%`), Micro F1 `0.8421` (`4` irrele",
+      "value_in_report": "48/62 (77.42%)",
+      "value_in_file": "48/62 (77.42%) [holdout_final.metrics.evidence_quality.evidence_recall]",
+      "status": "MATCH"
+    },
+    {
+      "line": 276,
+      "claim_text": "- **Structural Citation Validity:** `52/52` (`100.00%`).",
+      "value_in_report": "52/52 (100.0%)",
+      "value_in_file": "52/52 (100.0%) [holdout_final.metrics.citation_quality.structural_validity]",
+      "status": "MATCH"
+    },
+    {
+      "line": 277,
+      "claim_text": "- **Abstention & False Confidence:** Correct abstention `3/3` (`100.00%`), Incorrect abstention `1/1",
+      "value_in_report": "3/3 (100.0%)",
+      "value_in_file": "3/3 (100.0%) [holdout_final.metrics.classification.per_hypothesis.downstream_timeout.precision]",
+      "status": "MATCH"
+    },
+    {
+      "line": 277,
+      "claim_text": "- **Abstention & False Confidence:** Correct abstention `3/3` (`100.00%`), Incorrect abstention `1/1",
+      "value_in_report": "1/12 (8.33%)",
+      "value_in_file": "1/12 (8.33%) [holdout_final.metrics.abstention.incorrect_abstention]",
+      "status": "MATCH"
+    },
+    {
+      "line": 277,
+      "claim_text": "- **Abstention & False Confidence:** Correct abstention `3/3` (`100.00%`), Incorrect abstention `1/1",
+      "value_in_report": "0/3 (0.0%)",
+      "value_in_file": "0/3 (0.0%) [holdout_final.metrics.abstention.false_confidence_on_unresolved]",
+      "status": "MATCH"
+    },
+    {
+      "line": 277,
+      "claim_text": "- **Abstention & False Confidence:** Correct abstention `3/3` (`100.00%`), Incorrect abstention `1/1",
+      "value_in_report": "0/15",
+      "value_in_file": "0/15 (0.0%) [holdout_final.metrics.abstention.false_confidence_overall]",
+      "status": "MATCH"
+    },
+    {
+      "line": 278,
+      "claim_text": "- **Performance:** Avg latency `15.5259s`, P50 `6.8263s`, P95 `36.3215s`, Avg LLM calls `4.80` (`72/",
+      "value_in_report": "72/15",
+      "value_in_file": "72/15 (480.0%) [holdout_final.calls]",
+      "status": "MATCH"
+    },
+    {
+      "line": 286,
+      "claim_text": "- **Leakage Check (`eval/check_leakage.py` -> `eval/results/leakage_check.json`):** Comparing `dev_s",
+      "value_in_report": "15/15 (100.0%)",
+      "value_in_file": "15/15 (100.0%) [leakage_check:leak_scns]",
+      "status": "MATCH"
+    },
+    {
+      "line": 287,
+      "claim_text": "- **Leakage Check for Fresh `eval/holdout_v2.json` (`eval/results/leakage_check_holdout_v2.json`):**",
+      "value_in_report": "0/1350",
+      "value_in_file": "0/1350 (0.0%) [leakage_check_holdout_v2:leak_pairs]",
+      "status": "MATCH"
+    },
+    {
+      "line": 297,
+      "claim_text": "| Config A rules correct (pure-Python proxy) | `11/30` (`36.67%`) | `6/15` (`40.00%`) | `11/30` (`36",
+      "value_in_report": "11/30 (36.67%)",
+      "value_in_file": "11/30 (36.67%) [difficulty_profile.dev:rules_proxy]",
+      "status": "MATCH"
+    },
+    {
+      "line": 297,
+      "claim_text": "| Config A rules correct (pure-Python proxy) | `11/30` (`36.67%`) | `6/15` (`40.00%`) | `11/30` (`36",
+      "value_in_report": "6/15 (40.0%)",
+      "value_in_file": "6/15 (40.0%) [difficulty_profile.holdout:rules_proxy]",
+      "status": "MATCH"
+    },
+    {
+      "line": 297,
+      "claim_text": "| Config A rules correct (pure-Python proxy) | `11/30` (`36.67%`) | `6/15` (`40.00%`) | `11/30` (`36",
+      "value_in_report": "11/30 (36.67%)",
+      "value_in_file": "11/30 (36.67%) [difficulty_profile.dev:rules_proxy]",
+      "status": "MATCH"
+    },
+    {
+      "line": 299,
+      "claim_text": "*(Recorded full-graph Config A in `ablation_dev.json` scored `10/30 = 33.33%` because `understand_in",
+      "value_in_report": "10/30 (33.33%)",
+      "value_in_file": "10/30 (33.33%) [metrics_dev.configs.config_a.classification.overall_accuracy]",
+      "status": "MATCH"
+    },
+    {
+      "line": 299,
+      "claim_text": "*(Recorded full-graph Config A in `ablation_dev.json` scored `10/30 = 33.33%` because `understand_in",
+      "value_in_report": "0/15",
+      "value_in_file": "0/15 (0.0%) [holdout_final.metrics.abstention.false_confidence_overall]",
+      "status": "MATCH"
+    },
+    {
+      "line": 299,
+      "claim_text": "*(Recorded full-graph Config A in `ablation_dev.json` scored `10/30 = 33.33%` because `understand_in",
+      "value_in_report": "5/30",
+      "value_in_file": "5/30 (16.67%) [holdout_v2_final.model.openai/gpt-oss-20b]",
+      "status": "MATCH"
+    },
+    {
+      "line": 301,
+      "claim_text": "- **Original Holdout Result (`CONTAMINATED` \u2014 not used as headline):** **`14/15` (`93.33%`)**, 95% W",
+      "value_in_report": "14/15 (93.33%)",
+      "value_in_file": "14/15 (93.33%) [holdout_final.metrics.classification.overall_accuracy]",
+      "status": "MATCH"
+    },
+    {
+      "line": 301,
+      "claim_text": "- **Original Holdout Result (`CONTAMINATED` \u2014 not used as headline):** **`14/15` (`93.33%`)**, 95% W",
+      "value_in_report": "15/15",
+      "value_in_file": "15/15 (100.0%) [leakage_check:leak_scns]",
+      "status": "MATCH"
+    },
+    {
+      "line": 304,
+      "claim_text": "- **Accuracy:** **`25/30` (`83.33%`)**, 95% Wilson CI **`[66.44%, 92.66%]`** (`[0.6644, 0.9266]`), C",
+      "value_in_report": "25/30 (83.33%)",
+      "value_in_file": "25/30 (83.33%) [holdout_v2_final.accuracy]",
+      "status": "MATCH"
+    },
+    {
+      "line": 309,
+      "claim_text": "| `db_pool_exhaustion` | `5/5` | `5/6` | `0.9091` |",
+      "value_in_report": "5/5",
+      "value_in_file": "5/5 (100.0%) [metrics_dev.configs.config_c.classification.per_hypothesis.db_pool_exhaustion.precision]",
+      "status": "MATCH"
+    },
+    {
+      "line": 309,
+      "claim_text": "| `db_pool_exhaustion` | `5/5` | `5/6` | `0.9091` |",
+      "value_in_report": "5/6",
+      "value_in_file": "5/6 (83.33%) [metrics_dev.configs.config_a.classification.per_hypothesis.db_pool_exhaustion.precision]",
+      "status": "MATCH"
+    },
+    {
+      "line": 310,
+      "claim_text": "| `downstream_timeout` | `6/6` | `6/6` | `1.0000` |",
+      "value_in_report": "6/6",
+      "value_in_file": "6/6 (100.0%) [metrics_dev.configs.config_c.classification.per_hypothesis.bad_deployment.precision]",
+      "status": "MATCH"
+    },
+    {
+      "line": 310,
+      "claim_text": "| `downstream_timeout` | `6/6` | `6/6` | `1.0000` |",
+      "value_in_report": "6/6",
+      "value_in_file": "6/6 (100.0%) [metrics_dev.configs.config_c.classification.per_hypothesis.bad_deployment.precision]",
+      "status": "MATCH"
+    },
+    {
+      "line": 311,
+      "claim_text": "| `memory_leak` | `5/5` | `5/6` | `0.9091` |",
+      "value_in_report": "5/5",
+      "value_in_file": "5/5 (100.0%) [metrics_dev.configs.config_c.classification.per_hypothesis.db_pool_exhaustion.precision]",
+      "status": "MATCH"
+    },
+    {
+      "line": 311,
+      "claim_text": "| `memory_leak` | `5/5` | `5/6` | `0.9091` |",
+      "value_in_report": "5/6",
+      "value_in_file": "5/6 (83.33%) [metrics_dev.configs.config_a.classification.per_hypothesis.db_pool_exhaustion.precision]",
+      "status": "MATCH"
+    },
+    {
+      "line": 312,
+      "claim_text": "| `bad_deployment` | `3/3` | `3/6` | `0.6667` |",
+      "value_in_report": "3/3",
+      "value_in_file": "3/3 (100.0%) [holdout_final.metrics.classification.per_hypothesis.downstream_timeout.precision]",
+      "status": "MATCH"
+    },
+    {
+      "line": 312,
+      "claim_text": "| `bad_deployment` | `3/3` | `3/6` | `0.6667` |",
+      "value_in_report": "3/6",
+      "value_in_file": "3/6 (50.0%) [holdout_v2_final.metrics.classification.per_hypothesis.bad_deployment.recall]",
+      "status": "MATCH"
+    },
+    {
+      "line": 313,
+      "claim_text": "| `unresolved` | `6/11` | `6/6` | `0.7059` |",
+      "value_in_report": "6/11",
+      "value_in_file": "6/11 (54.55%) [holdout_v2_final.metrics.classification.per_hypothesis.unresolved.precision]",
+      "status": "MATCH"
+    },
+    {
+      "line": 313,
+      "claim_text": "| `unresolved` | `6/11` | `6/6` | `0.7059` |",
+      "value_in_report": "6/6",
+      "value_in_file": "6/6 (100.0%) [metrics_dev.configs.config_c.classification.per_hypothesis.bad_deployment.precision]",
+      "status": "MATCH"
+    },
+    {
+      "line": 316,
+      "claim_text": "- **Evidence Quality (`eval/evidence_metrics.py`, unique IDs):** Micro Precision **`85/101` (`84.16%",
+      "value_in_report": "85/101 (84.16%)",
+      "value_in_file": "85/101 (84.16%) [holdout_v2_final.evidence_metrics:ev_prec]",
+      "status": "MATCH"
+    },
+    {
+      "line": 316,
+      "claim_text": "- **Evidence Quality (`eval/evidence_metrics.py`, unique IDs):** Micro Precision **`85/101` (`84.16%",
+      "value_in_report": "85/120 (70.83%)",
+      "value_in_file": "85/120 (70.83%) [holdout_v2_final.evidence_metrics:ev_rec]",
+      "status": "MATCH"
+    },
+    {
+      "line": 316,
+      "claim_text": "- **Evidence Quality (`eval/evidence_metrics.py`, unique IDs):** Micro Precision **`85/101` (`84.16%",
+      "value_in_report": "87/103 (84.47%)",
+      "value_in_file": "87/103 (84.47%) [holdout_v2_final.metrics.evidence_quality.evidence_precision]",
+      "status": "MATCH"
+    },
+    {
+      "line": 316,
+      "claim_text": "- **Evidence Quality (`eval/evidence_metrics.py`, unique IDs):** Micro Precision **`85/101` (`84.16%",
+      "value_in_report": "87/125 (69.6%)",
+      "value_in_file": "87/125 (69.6%) [holdout_v2_final.metrics.evidence_quality.evidence_recall]",
+      "status": "MATCH"
+    },
+    {
+      "line": 316,
+      "claim_text": "- **Evidence Quality (`eval/evidence_metrics.py`, unique IDs):** Micro Precision **`85/101` (`84.16%",
+      "value_in_report": "104/104 (100.0%)",
+      "value_in_file": "104/104 (100.0%) [holdout_v2_final.metrics.citation_quality.structural_validity]",
+      "status": "MATCH"
+    },
+    {
+      "line": 317,
+      "claim_text": "- **Abstention & Fallbacks:** False confidence **`0/6` (`0.00%`)** on unresolved (**`0/30` (`0.00%`)",
+      "value_in_report": "0/6 (0.0%)",
+      "value_in_file": "0/6 (0.0%) [metrics_dev.configs.config_a.classification.per_hypothesis.downstream_timeout.recall]",
+      "status": "MATCH"
+    },
+    {
+      "line": 317,
+      "claim_text": "- **Abstention & Fallbacks:** False confidence **`0/6` (`0.00%`)** on unresolved (**`0/30` (`0.00%`)",
+      "value_in_report": "0/30 (0.0%)",
+      "value_in_file": "0/30 (0.0%) [metrics_dev.configs.config_c.abstention.false_confidence_overall]",
+      "status": "MATCH"
+    },
+    {
+      "line": 317,
+      "claim_text": "- **Abstention & Fallbacks:** False confidence **`0/6` (`0.00%`)** on unresolved (**`0/30` (`0.00%`)",
+      "value_in_report": "6/6 (100.0%)",
+      "value_in_file": "6/6 (100.0%) [metrics_dev.configs.config_c.classification.per_hypothesis.bad_deployment.precision]",
+      "status": "MATCH"
+    },
+    {
+      "line": 317,
+      "claim_text": "- **Abstention & Fallbacks:** False confidence **`0/6` (`0.00%`)** on unresolved (**`0/30` (`0.00%`)",
+      "value_in_report": "5/24 (20.83%)",
+      "value_in_file": "5/24 (20.83%) [metrics_dev.configs.config_a.classification.per_hypothesis.unresolved.precision]",
+      "status": "MATCH"
+    },
+    {
+      "line": 317,
+      "claim_text": "- **Abstention & Fallbacks:** False confidence **`0/6` (`0.00%`)** on unresolved (**`0/30` (`0.00%`)",
+      "value_in_report": "0/30",
+      "value_in_file": "0/30 (0.0%) [metrics_dev.configs.config_c.abstention.false_confidence_overall]",
+      "status": "MATCH"
+    },
+    {
+      "line": 317,
+      "claim_text": "- **Abstention & Fallbacks:** False confidence **`0/6` (`0.00%`)** on unresolved (**`0/30` (`0.00%`)",
+      "value_in_report": "30/30",
+      "value_in_file": "30/30 (100.0%) [holdout_v2_final.model.gemini-2.5-flash]",
+      "status": "MATCH"
+    },
+    {
+      "line": 317,
+      "claim_text": "- **Abstention & Fallbacks:** False confidence **`0/6` (`0.00%`)** on unresolved (**`0/30` (`0.00%`)",
+      "value_in_report": "5/30",
+      "value_in_file": "5/30 (16.67%) [holdout_v2_final.model.openai/gpt-oss-20b]",
+      "status": "MATCH"
+    },
+    {
+      "line": 317,
+      "claim_text": "- **Abstention & Fallbacks:** False confidence **`0/6` (`0.00%`)** on unresolved (**`0/30` (`0.00%`)",
+      "value_in_report": "192/30",
+      "value_in_file": "192/30 (640.0%) [holdout_v2_final.calls]",
+      "status": "MATCH"
+    },
+    {
+      "line": 332,
+      "claim_text": "Moving off circular template data exposed the real gap between brittle keyword rules (`10/30 = 33.33",
+      "value_in_report": "10/30 (33.33%)",
+      "value_in_file": "10/30 (33.33%) [metrics_dev.configs.config_a.classification.overall_accuracy]",
+      "status": "MATCH"
+    },
+    {
+      "line": 332,
+      "claim_text": "Moving off circular template data exposed the real gap between brittle keyword rules (`10/30 = 33.33",
+      "value_in_report": "24/30 (80.0%)",
+      "value_in_file": "24/30 (80.0%) [metrics_dev.configs.config_c.classification.overall_accuracy]",
+      "status": "MATCH"
+    },
+    {
+      "line": 332,
+      "claim_text": "Moving off circular template data exposed the real gap between brittle keyword rules (`10/30 = 33.33",
+      "value_in_report": "25/30 (83.33%)",
+      "value_in_file": "25/30 (83.33%) [holdout_v2_final.accuracy]",
+      "status": "MATCH"
+    },
+    {
+      "line": 332,
+      "claim_text": "Moving off circular template data exposed the real gap between brittle keyword rules (`10/30 = 33.33",
+      "value_in_report": "0/30",
+      "value_in_file": "0/30 (0.0%) [metrics_dev.configs.config_c.abstention.false_confidence_overall]",
+      "status": "MATCH"
+    },
+    {
+      "line": 332,
+      "claim_text": "Moving off circular template data exposed the real gap between brittle keyword rules (`10/30 = 33.33",
+      "value_in_report": "14/15",
+      "value_in_file": "14/15 (93.33%) [holdout_final.metrics.classification.overall_accuracy]",
+      "status": "MATCH"
+    },
+    {
+      "line": 332,
+      "claim_text": "Moving off circular template data exposed the real gap between brittle keyword rules (`10/30 = 33.33",
+      "value_in_report": "15/15",
+      "value_in_file": "15/15 (100.0%) [leakage_check:leak_scns]",
+      "status": "MATCH"
+    },
+    {
+      "line": 335,
+      "claim_text": "1. **Evidence recall (`85/120` = `70.83%` micro on `holdout_v2`; `87/126` = `69.05%` micro unique-ID",
+      "value_in_report": "85/120 (70.83%)",
+      "value_in_file": "85/120 (70.83%) [holdout_v2_final.evidence_metrics:ev_rec]",
+      "status": "MATCH"
+    },
+    {
+      "line": 335,
+      "claim_text": "1. **Evidence recall (`85/120` = `70.83%` micro on `holdout_v2`; `87/126` = `69.05%` micro unique-ID",
+      "value_in_report": "87/126 (69.05%)",
+      "value_in_file": "87/126 (69.05%) [evidence_metrics.dev_config_c:ev_rec]",
+      "status": "MATCH"
+    },
+    {
+      "line": 336,
+      "claim_text": "2. **Semantic agreement (`10/15` = `66.67%` on dev manual sample):** On human inspection of `15` dev",
+      "value_in_report": "10/15 (66.67%)",
+      "value_in_file": "10/15 (66.67%) [manual_review.semantic_validity]",
+      "status": "MATCH"
+    },
+    {
+      "line": 336,
+      "claim_text": "2. **Semantic agreement (`10/15` = `66.67%` on dev manual sample):** On human inspection of `15` dev",
+      "value_in_report": "5/15",
+      "value_in_file": "5/15 (33.33%) [manual_review.disagree]",
+      "status": "MATCH"
+    },
+    {
+      "line": 338,
+      "claim_text": "4. **Mixed-method dev run (`5/30` rules fallbacks):** Five dev Config C scenarios (`scn_dev_08`, `09",
+      "value_in_report": "5/30",
+      "value_in_file": "5/30 (16.67%) [holdout_v2_final.model.openai/gpt-oss-20b]",
+      "status": "MATCH"
+    },
+    {
+      "line": 338,
+      "claim_text": "4. **Mixed-method dev run (`5/30` rules fallbacks):** Five dev Config C scenarios (`scn_dev_08`, `09",
+      "value_in_report": "24/30 (80.0%)",
+      "value_in_file": "24/30 (80.0%) [metrics_dev.configs.config_c.classification.overall_accuracy]",
+      "status": "MATCH"
+    },
+    {
+      "line": 339,
+      "claim_text": "5. **Model mixture on `holdout_v2`:** `holdout_v2` was not a single-model run: `gemini-2.5-flash` ha",
+      "value_in_report": "30/30",
+      "value_in_file": "30/30 (100.0%) [holdout_v2_final.model.gemini-2.5-flash]",
+      "status": "MATCH"
+    },
+    {
+      "line": 339,
+      "claim_text": "5. **Model mixture on `holdout_v2`:** `holdout_v2` was not a single-model run: `gemini-2.5-flash` ha",
+      "value_in_report": "5/30",
+      "value_in_file": "5/30 (16.67%) [holdout_v2_final.model.openai/gpt-oss-20b]",
+      "status": "MATCH"
+    },
+    {
+      "line": 349,
+      "claim_text": "Our initial 100% benchmark score was invalid because the fault simulator, test prompts, and keyword ",
+      "value_in_report": "10/30 (33.33%)",
+      "value_in_file": "10/30 (33.33%) [metrics_dev.configs.config_a.classification.overall_accuracy]",
+      "status": "MATCH"
+    },
+    {
+      "line": 349,
+      "claim_text": "Our initial 100% benchmark score was invalid because the fault simulator, test prompts, and keyword ",
+      "value_in_report": "10/30 (33.33%)",
+      "value_in_file": "10/30 (33.33%) [metrics_dev.configs.config_a.classification.overall_accuracy]",
+      "status": "MATCH"
+    },
+    {
+      "line": 349,
+      "claim_text": "Our initial 100% benchmark score was invalid because the fault simulator, test prompts, and keyword ",
+      "value_in_report": "24/30 (80.0%)",
+      "value_in_file": "24/30 (80.0%) [metrics_dev.configs.config_c.classification.overall_accuracy]",
+      "status": "MATCH"
+    },
+    {
+      "line": 349,
+      "claim_text": "Our initial 100% benchmark score was invalid because the fault simulator, test prompts, and keyword ",
+      "value_in_report": "14/15",
+      "value_in_file": "14/15 (93.33%) [holdout_final.metrics.classification.overall_accuracy]",
+      "status": "MATCH"
+    },
+    {
+      "line": 349,
+      "claim_text": "Our initial 100% benchmark score was invalid because the fault simulator, test prompts, and keyword ",
+      "value_in_report": "15/15",
+      "value_in_file": "15/15 (100.0%) [leakage_check:leak_scns]",
+      "status": "MATCH"
+    },
+    {
+      "line": 349,
+      "claim_text": "Our initial 100% benchmark score was invalid because the fault simulator, test prompts, and keyword ",
+      "value_in_report": "0/1350",
+      "value_in_file": "0/1350 (0.0%) [leakage_check_holdout_v2:leak_pairs]",
+      "status": "MATCH"
+    },
+    {
+      "line": 349,
+      "claim_text": "Our initial 100% benchmark score was invalid because the fault simulator, test prompts, and keyword ",
+      "value_in_report": "25/30 (83.33%)",
+      "value_in_file": "25/30 (83.33%) [holdout_v2_final.accuracy]",
+      "status": "MATCH"
+    },
+    {
+      "line": 349,
+      "claim_text": "Our initial 100% benchmark score was invalid because the fault simulator, test prompts, and keyword ",
+      "value_in_report": "0/30",
+      "value_in_file": "0/30 (0.0%) [metrics_dev.configs.config_c.abstention.false_confidence_overall]",
+      "status": "MATCH"
+    },
+    {
+      "line": 349,
+      "claim_text": "Our initial 100% benchmark score was invalid because the fault simulator, test prompts, and keyword ",
+      "value_in_report": "85/120 (70.83%)",
+      "value_in_file": "85/120 (70.83%) [holdout_v2_final.evidence_metrics:ev_rec]",
+      "status": "MATCH"
+    },
+    {
+      "line": 349,
+      "claim_text": "Our initial 100% benchmark score was invalid because the fault simulator, test prompts, and keyword ",
+      "value_in_report": "10/15 (66.67%)",
+      "value_in_file": "10/15 (66.67%) [manual_review.semantic_validity]",
+      "status": "MATCH"
+    }
+  ]
+}

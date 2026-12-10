@@ -1,0 +1,49 @@
+=== AGENTIC SRE EVALUATION SUMMARY (FROM SAVED FILES) ===
+
+1. Dev ablation (n=30):
+  - config_a accuracy: 10/30 (33.3%) | macro-F1: 0.2333
+  - config_b accuracy: 10/30 (33.3%) | macro-F1: 0.2333
+  - config_c accuracy: 24/30 (80.0%) | macro-F1: 0.797
+  - Config B retrieved more logs than Config A: 29/30 (96.7%)
+
+2. Holdout integrity:
+  - Original holdout: 14/15 (93.3%) -> CONTAMINATED (shared telemetry hashes in 279/450 (62.0%) pairs; 15/15 (100.0%) scenarios)
+  - Fresh holdout_v2: 25/30 (83.3%) -> CLEAN (leakage check: 0/1350 (0.0%) flagged pairs)
+
+3. holdout_v2 headline:
+  - Accuracy: 25/30 (83.3%)
+  - Wilson 95% CI: 66.44%-92.66%
+  - Macro-F1 (5 classes): 0.8381
+  - False confidence overall: 0/30 (0.0%)
+  - False confidence on unresolved: 0/6 (0.0%)
+  - Correct abstention: 6/6 (100.0%)
+  - Incorrect abstention: 5/24 (20.8%)
+
+4. Evidence quality:
+  - holdout_v2 Config C (unique IDs, evidence_metrics.py): micro precision=85/101 (84.2%), micro recall=85/120 (70.8%), micro F1=0.7692, macro mean F1=0.6102
+  - holdout_v2 Config C (snippet matcher, metrics.py): precision=87/103 (84.5%), recall=87/125 (69.6%)
+  - Dev Config C (unique IDs, evidence_metrics.py): micro precision=87/104 (83.7%), micro recall=87/126 (69.0%), micro F1=0.7565, macro mean F1=0.6367
+  - Dev Config C (snippet matcher, metrics.py): precision=87/104 (83.7%), recall=92/126 (73.0%)
+
+5. Citation quality (kept strictly separate):
+  - Structural citation validity (holdout_v2 Config C): 104/104 (100.0%)
+  - Structural citation validity (Dev Config C): 110/110 (100.0%)
+  - Dev manual-review semantic agreement (human sample): 10/15 (66.7%)
+
+6. Run conditions (fallbacks, models, latency, cost):
+  - Dev Config C rules_fallback: 5/30 (16.7%) | Gemini fallback traces: 5/30 (16.7%)
+  - Dev Config C per-model scenario map: missing in file (only Gemini fallback flag logged in cost_latency.json)
+  - holdout_v2 terminal rules_fallback: 0/30 (0.0%) | provider fallback: 30/30 (100.0%)
+  - holdout_v2 model 'gemini-2.5-flash': 30/30 (100.0%)
+  - holdout_v2 model 'openai/gpt-oss-20b': 5/30 (16.7%)
+  - Dev Config A perf: avg=10.7314s, p50=11.9576s, p95=16.858s, avg_cost=$0.000724
+  - Dev Config B perf: avg=11.4112s, p50=11.7585s, p95=16.126s, avg_cost=$0.000686
+  - Dev Config C perf: avg=38.9702s, p50=12.0303s, p95=214.565s, avg_cost=$0.000962
+  - holdout_v2 Config C perf: avg=20.8761s, p50=17.6868s, p95=55.0138s, avg_cost=$0.000661
+
+7. Dataset and code hashes:
+  - Dev + original holdout manifest dataset_sha256: 548bb2d1eaa37a9c8ac7d05f80f15cf5e60d3342ce160578e1fec819e4b28209
+  - Manifest holdout_v2_sha256: e3d234d480d2b964ab173d8facf27be2312bac4f456bec6fee2622ad6bf80e0f
+  - Result file dataset_sha256: e3d234d480d2b964ab173d8facf27be2312bac4f456bec6fee2622ad6bf80e0f
+  - Code/data freeze SHA-256: 675428a6a96c63e155c2a4174278dffc9b007a581b3f1f20ff32169876007b1d
+  - Pre-run all-files SHA-256: 9a4f400cb8e4db25c394a5c776c0e3e4bcd888174d3ec31106451de7a2482bc8
