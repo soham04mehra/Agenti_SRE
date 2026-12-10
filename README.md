@@ -1,8 +1,8 @@
 # Agentic SRE Incident Investigation & Recommendation Platform
 
-An agentic decision-support platform designed to investigate production service degradations and incident alerts. Built on a **stateful LangGraph workflow**, multi-source diagnostic tool execution, **Supabase vector persistence**, and a **deterministic evidence-grounding engine**, the system identifies root causes, verifies citations with snippet-hash drift detection, detects conflicting telemetry, and recommends actionable remediation — with explicit uncertainty states when evidence is ambiguous.
+An agentic decision-support platform designed to investigate service degradations and incident alerts. Built on a **stateful 6-node LangGraph workflow**, diagnostic tool execution, **Langfuse observability + local trace accounting**, and **structured LLM evidence judgment paired with deterministic confidence gating**, the system currently identifies root causes across four modeled failure modes, checks citation grounding with snippet-hash drift detection, flags conflicting evidence, and abstains when telemetry is insufficient.
 
-> **Decision support, not auto-remediation.** The platform investigates telemetry, correlates signals across observability silos, and recommends remediation backed by verifiable citations. It never executes mutating production actions autonomously.
+> **Decision support, not auto-remediation.** The platform reads telemetry, correlates signals across logs, metrics, deployments, and source files, and recommends remediation backed by verified citations. It never executes mutating actions autonomously.
 
 🌐 **Live Demo Console**: [https://agenti-sre.vercel.app](https://agenti-sre.vercel.app)
 
@@ -17,7 +17,7 @@ An agentic decision-support platform designed to investigate production service 
 - [3-Level Citation Validation & Drift Detection](#3-level-citation-validation--drift-detection)
 - [Diagnostic Tool Orchestration](#diagnostic-tool-orchestration)
 - [Execution Tracing & Cost Accounting](#execution-tracing--cost-accounting)
-- [Evaluation Rigor: Baseline vs. Hardened Benchmark](#evaluation-rigor-baseline-vs-hardened-benchmark)
+- [Evaluation History and Current Results](#evaluation-history-and-current-results)
 - [System Limitations](#system-limitations)
 - [Technical Interview FAQ & System Defenses](#technical-interview-faq--system-defenses)
 - [Database Schema & Local Fallback](#database-schema--local-fallback)
@@ -29,16 +29,16 @@ An agentic decision-support platform designed to investigate production service 
 
 | Principle | Architectural Implementation | Practical Trade-off |
 |---|---|---|
-| **Deterministic Grounding** | State transitions and sufficiency scores use explicit formulas and concrete tool output assertions rather than stochastic LLM prompts. | Reduces reliance on LLM output and eliminates prompt scoring drift, but requires formalizing telemetry schemas. |
-| **Snippet-Hash Drift Detection** | Every piece of evidence captures line bounds, source paths, and a 16-character SHA-256 snippet hash (`snippet_hash`). | Detects code drift and stale citations across commits, but requires file-level read access. |
-| **Explicit Uncertainty States** | Distinguishes between `resolved`, `insufficient_evidence`, `unresolved_conflict`, and `failed`. | Avoids forced, misleading root-cause guesses under ambiguity, but requires downstream consumers to handle non-terminal abstentions. |
-| **Measured Engine Latency** | Graph traversal and telemetry evaluation run in ~1.4 ms locally. | The deterministic investigation core avoids latency inflation during diagnostic tool loops. LLM operations are positioned at the I/O boundary. |
+| **LLM Judgment + Deterministic Gating** | Node 4 builds an indexed evidence bundle (`agent/judgment.py`) for structured LLM stance judgment (falling back to rule matching on error), while Node 5 (`agent/confidence.py`) computes sufficiency scores and transitions deterministically. | Replaces brittle keyword matching (`10/30` dev accuracy) with semantic judgment (`25/30` on `holdout_v2`) while keeping threshold routing predictable; adds LLM latency and cost. |
+| **Snippet-Hash Drift Detection** | Every cited evidence item captures line bounds (for file sources), source paths, and a 16-character SHA-256 snippet hash (`snippet_hash`). | Detects code drift across commits, but requires host filesystem read access. |
+| **Explicit Uncertainty States** | Distinguishes `resolved`, `insufficient_evidence`, `unresolved_conflict`, and `failed` rather than forcing a guess. | Avoided confident wrong answers on `holdout_v2` (`0/30` false confidence), at the expense of conservative abstention (`5/24` missed fault cases abstained as `unresolved`). |
+| **Measured End-to-End Cost & Latency** | Captures token usage, per-node Langfuse spans (`agent/observability.py`), and fallback models (`Groq -> Gemini -> OpenAI`). | End-to-end `holdout_v2` investigations averaged `20.88s` (`P50 17.69s`, `P95 55.01s`) and `$0.000661`/run (`$0.019834` total across 30 runs). |
 
 ---
 
 ## System Architecture & 6-Stage Graph Workflow
 
-Core logic lives in [`agent/graph.py`](agent/graph.py) and [`agent/nodes.py`](agent/nodes.py) as a stateful 6-node LangGraph pipeline:
+Core logic lives in [`agent/graph.py`](agent/graph.py), [`agent/nodes.py`](agent/nodes.py), and [`agent/judgment.py`](agent/judgment.py) as a stateful 6-node LangGraph pipeline:
 
 ```
 [ Alert Received ]
@@ -53,10 +53,10 @@ Core logic lives in [`agent/graph.py`](agent/graph.py) and [`agent/nodes.py`](ag
 03: execute_tools           │ Invokes tools via registry (Logs, Metrics, Deployments, Code)
         │                   │
         ▼                   │
-04: observe_evidence        │ Extracts telemetry assertions & calculates SHA-256 snippet hashes
+04: observe_evidence        │ Indexes telemetry (L/M/D), runs LLM judgment, computes hashes
         │                   │
         ▼                   │
-05: evaluate_confidence     │ Computes S = S / (S + C + 1); determines state
+05: evaluate_confidence     │ Computes S = S / (S + C + 1); checks conflicts & routes state
         │                   │
         ├─ status == "investigating" ──► (Loop back, max 3 iterations)
         │
@@ -68,60 +68,58 @@ Core logic lives in [`agent/graph.py`](agent/graph.py) and [`agent/nodes.py`](ag
 
 ### Node Descriptions
 
-1. **`understand_incident`**: Normalizes alert payloads into structured metadata (`affected_service`, `symptom`, `severity`).
-2. **`plan_investigation`**: Bounded loop controller (max 3 loops). Initializes 4 fault hypotheses and schedules diagnostic tools:
-   - *Loop 1 (Telemetry)*: `fetch_logs`, `query_metrics`
-   - *Loop 2 (Code & Releases)*: `get_deployments`, `search_codebase`
-   - *Loop 3 (Historical Memory)*: `retrieve_similar_incidents` (Supabase vector similarity)
-3. **`execute_tools`**: Invokes diagnostic tools and stores structured payloads in `raw_data_refs`.
-4. **`observe_evidence`**: Parses actual tool outputs, tags evidence with source modalities (`logs`, `metrics`, `deployments`, `codebase`), and records snippet hashes for drift detection.
-5. **`evaluate_confidence`**: Evaluates the evidence sufficiency heuristic, detects contradictions, and routes the graph.
-6. **`generate_report`**: Synthesizes the final SRE report, grouping evidence by modality and presenting actionable remediation steps.
+1. **`understand_incident`**: Parses raw alert text via LLM (with keyword fallback) into `affected_service`, `symptom`, and `severity`.
+2. **`plan_investigation`**: Bounded loop controller (`max_iterations = 3`). Initializes 4 hypotheses (`db_pool_exhaustion`, `bad_deployment`, `memory_leak`, `downstream_timeout`) and schedules tools:
+   - *Loop 1*: `fetch_logs`, `query_metrics`
+   - *Loop 2*: `get_deployments`, `search_codebase`
+   - *Loop 3*: `retrieve_similar_incidents`
+3. **`execute_tools`**: Executes diagnostic tools through [`tools/registry.py`](tools/registry.py) and records outputs in `raw_data_refs`.
+4. **`observe_evidence`**: Normalizes and groups log entries into top `15` ranked templates (`L1`–`L15`), extracts up to `5` metric anomalies (`M1`–`M5`) against baseline mean/std, adds `D1` for recent deployments (capped at `20` total items), runs one structured LLM judgment call wrapped in `<evidence>` tags (`agent/judgment.py`) with rule fallback (`_observe_evidence_rules`), and emits grounded citations.
+5. **`evaluate_confidence`**: Computes deterministic sufficiency scores (`agent/confidence.py`), checks contradictions and near-tie competing hypotheses (`has_competing_hypotheses`), and routes to replan or report.
+6. **`generate_report`**: Synthesizes the final RCA report via LLM (with template fallback) citing collected evidence.
 
 ---
 
 ## Explicit SRE State Machine & Uncertainty Routing
 
-Rather than forcing a binary outcome (`success` / `failure`), the agent implements 4 explicit terminal states and an observability degradation flag:
+The agent models explicit non-terminal and terminal uncertainty states in [`agent/state.py`](agent/state.py):
 
 ```python
-# agent/state.py
 Status = Literal[
-    "investigating",        # Active diagnostic loop
-    "resolved",             # S >= 0.75 with zero unresolved contradictions
-    "insufficient_evidence",# Loop limit reached without sufficient signal
-    "unresolved_conflict",  # Contradictory signals remain unresolvable at loop limit
-    "failed"                # Systemic tool or infrastructure errors
+    "investigating",         # Active diagnostic loop
+    "resolved",              # S >= 0.75 with zero unresolved contradictions or near-ties
+    "insufficient_evidence", # Loop limit reached without sufficient signal
+    "unresolved_conflict",   # Contradictions or near-tie hypotheses remain at loop limit
+    "failed"                 # Systemic tool execution failures
 ]
 ```
 
 ### Deterministic Routing Rules (`route_after_confidence`)
 
-- $S \ge 0.75$ and zero contradictions $\rightarrow$ `generate_report` (`status = "resolved"`)
-- Active contradictions on top hypothesis prevent resolution $\rightarrow$ continue investigation (`status = "investigating"`) to gather additional evidence
-- Active contradictions remaining at `iteration_count >= 3` $\rightarrow$ `generate_report` (`status = "unresolved_conflict"`)
+- $S \ge 0.75$ with zero conflicts $\rightarrow$ `generate_report` (`status = "resolved"`)
+- Active contradictions or competing hypotheses keep `status = "investigating"` while `iteration_count < 3`
+- Remaining contradictions or near-tie competing evidence at `iteration_count >= 3` $\rightarrow$ `generate_report` (`status = "unresolved_conflict"`)
 - Systemic tool execution failure $\rightarrow$ `generate_report` (`status = "failed"`, `degraded = True`)
-- $S < 0.75$ and `iteration_count < 3` $\rightarrow$ Loop back to `plan_investigation` (`status = "investigating"`)
-- $S < 0.75$ and `iteration_count >= 3` (without contradictions) $\rightarrow$ `generate_report` (`status = "insufficient_evidence"`)
+- $S < 0.75$ with `iteration_count >= 3` (no conflict) $\rightarrow$ `generate_report` (`status = "insufficient_evidence"`)
 
 ---
 
 ## Deterministic Evidence Sufficiency Scoring
 
-Implemented in [`agent/confidence.py`](agent/confidence.py). Scores are computed using a deterministic heuristic, not an uncalibrated LLM probability estimate:
+Implemented in [`agent/confidence.py`](agent/confidence.py). Sufficiency scores use a deterministic ratio rather than a raw LLM confidence number:
 
 $$S = \min\left(0.95, \frac{\text{Supports}}{\text{Supports} + \text{Contradicts} + 1.0} \times \left(0.7 \text{ if Contradicts} > 0 \text{ else } 1.0\right)\right)$$
 
 ### Dual Contradiction Penalty Mechanism
 
-Contradictory evidence ($C$) is penalized through **two distinct mechanisms**:
-1. **Denominator dilution**: $C$ increases the denominator ($\text{Supports} + C + 1.0$), which dilutes the baseline support ratio.
-2. **Direct multiplier penalty**: If $C > 0$, the ratio is further multiplied by $0.7\times$.
+Contradictory evidence ($C$) penalizes confidence in two ways:
+1. **Denominator dilution**: $C$ increases the denominator ($\text{Supports} + C + 1.0$).
+2. **Direct multiplier penalty**: When $C > 0$, the ratio is multiplied by $0.7\times$.
 
 For example, with 3 supporting items and 1 contradiction:
 $$\text{Base ratio} = \frac{3}{3 + 1 + 1.0} = \frac{3}{5.0} = 0.60, \quad \text{Final score} = 0.60 \times 0.7 = 0.42$$
 
-### Boundary Behavior & Edge Cases
+### Boundary Behavior
 
 | Supporting Items ($S$) | Contradicting Items ($C$) | Raw Formula | With Penalty ($0.7\times$) | Final Score | Terminal Outcome |
 |---|---|---|---|---|---|
@@ -133,114 +131,146 @@ $$\text{Base ratio} = \frac{3}{3 + 1 + 1.0} = \frac{3}{5.0} = 0.60, \quad \text{
 | 3 | 1 | $3 / 5.0 = 0.60$ | $0.60 \times 0.7$ | **0.42** | `unresolved_conflict` (at max loops) |
 | 50 | 0 | $50 / 51.0 = 0.98$ | Capped at 0.95 | **0.95** | `resolved` (Upper bound cap) |
 
-> **Why call it an "Evidence Sufficiency Score" rather than "Confidence"?**  
-> Calling this metric "confidence" invites the question *"calibrated against what probability distribution?"* In this system, $S \ge 0.75$ means exactly **three uncontradicted pieces of evidence**. Calling it an evidence sufficiency score clearly communicates the deterministic threshold policy rather than a statistically calibrated probability.
+> **Why call it an Evidence Sufficiency Score instead of Confidence?**  
+> In this system, $S \ge 0.75$ means at least three uncontradicted supporting evidence items, not a calibrated statistical probability.
 
 ---
 
 ## 3-Level Citation Validation & Drift Detection
 
-Implemented in [`agent/citation.py`](agent/citation.py), the platform verifies citations against underlying telemetry and source files to catch stale or hallucinated citations:
+Implemented in [`agent/citation.py`](agent/citation.py), citations are checked structurally against telemetry and source files:
 
-1. **Level 1 (Existence)**: Verifies file existence on disk (or registered virtual source) and confirms line bounds are within total line counts.
-2. **Level 2 (Content Match & Drift Detection)**: Verifies that snippet text matches file content. Compares the stored 16-character SHA-256 hash (`snippet_hash`). If code was modified or refactored, the validator raises an explicit `drift detected` failure.
-3. **Level 3 (Fault-Signature Term Check)**: Deterministically validates that evidence terms corroborate the specific fault mode signature keywords.
+1. **Level 1 (Existence)**: Verifies file paths and line bounds on disk (or virtual sources).
+2. **Level 2 (Content Match & Drift Detection)**: Matches cited snippets against underlying content and verifies the stored 16-character SHA-256 `snippet_hash`, flagging drift if files changed.
+3. **Level 3 (Keyword Fault-Signature Check)**: Checks citation terms against legacy static fault rules (separate from semantic LLM reasoning).
 
 ---
 
 ## Diagnostic Tool Orchestration
 
-Registered in [`tools/registry.py`](tools/registry.py):
+Registered in [`tools/registry.py`](tools/registry.py) and wrapped with Langfuse observation spans (`fetch-logs`, `query-metrics`, `get-deployments`, `search-codebase`, `retrieve-similar-incidents`):
 
-| Tool | Signature | Modality | Output Payload |
-|---|---|---|---|
-| `fetch_logs` | `(service_name: str, level: str = "ERROR", lines: int = 50)` | Logs | Parsed JSON log events with timestamps and log levels. |
-| `query_metrics` | `(service_name: str)` | Metrics | Active telemetry gauges: `db_connections_active`, `latency_ms`, `error_rate`, `memory_usage_mb`, `dependency_latency_ms`. |
-| `get_deployments` | `(service_name: str)` | Deployments | Commit SHA, deploy timestamp, author, and configuration diffs. |
-| `search_codebase` | `(query: str, path_filter: Optional[str])` | Codebase | Source file matches, AST line references, and code context. |
-| `retrieve_similar_incidents` | `(query: str, match_threshold: float = 0.7)` | Past Incidents | Cosine similarity lookup via Supabase `pgvector` RPC. |
+| Tool | Modality | Role in Investigation |
+|---|---|---|
+| `fetch_logs` | Logs | Reads parsed JSON log entries (`read_all_log_entries`, plus `read_logs_in_window`) and legacy `limit=10` `ERROR`/`WARNING` slices. |
+| `query_metrics` | Metrics | Reads active gauges (`db_connections_active`, `latency_ms`, `error_rate`, `memory_usage_mb`, `dependency_latency_ms`). |
+| `get_deployments` | Deployments | Returns recent deployment version, change notes, and `config_diff`. |
+| `search_codebase` | Codebase | Searches service files and returns line references and code snippets. |
+| `retrieve_similar_incidents` | Past Incidents | Cosine similarity lookup via Supabase `pgvector` RPC (local fallback when unconfigured). |
 
 ---
 
 ## Execution Tracing & Cost Accounting
 
-Implemented in [`agent/tracer.py`](agent/tracer.py). Every investigation records a structured execution trace:
+Implemented in [`agent/observability.py`](agent/observability.py) (Langfuse hierarchy rooted under `incident-investigation` with PII/secret masking) alongside [`agent/tracer.py`](agent/tracer.py):
 
-- **Per-Node Spans**: Measures duration (ms) for all 6 workflow nodes.
-- **Tool Spans**: Measures individual tool execution latencies and arguments.
-- **Cost Calculation**: Computes estimated API list-price costs based on prompt and completion token counts:
-  $$\text{Cost} = \left(\frac{N_{\text{prompt}}}{1000} \times 0.00015\right) + \left(\frac{N_{\text{comp}}}{1000} \times 0.00060\right) \quad \text{(USD)}$$
-- **Trace Output**: Embedded in benchmark results and incident database records for observability audits.
+- **Hierarchy**: Captures `understand`, `plan`, `execute` (nesting tool spans), `observe` (including `judge-evidence-cache-hit`), `evaluate` (`evaluate-confidence`), and `report` under a single root trace.
+- **Cost Accounting**: Records per-run call counts, tokens, latency, and estimated dollar cost using list blended rates (`$0.15 / 1M` input tokens, `$0.60 / 1M` output tokens; `$0.075 / $0.30` per `1M` also tracked separately for Groq primary pricing in `eval/results/cost_latency.json`).
 
 ---
 
-## Evaluation Rigor: Baseline vs. Hardened Benchmark
+## Evaluation History and Current Results
 
-### Historical Baseline Audit (`baseline-v0`, Tagged at Commit `3eaffd9`)
+### 1. Why the First Benchmark Was Discarded
 
-The initial pre-audit codebase evaluated against 24 synthetic single-fault incidents across 4 fault modes.
-- **Audit Findings**: The baseline Node 4 relied on regex substring checks over `state["raw_description"]` rather than inspecting tool outputs.
-- When tested against natural descriptions without exact keywords, root cause accuracy was **0.0%**.
-- When tested against contradictory alerts, the false-confidence rate was **33.3%**.
+Earlier pre-audit evaluations (`eval/baseline_v0_raw.json` and early template suites in `eval/legacy/README.md`) achieved perfect scores because the fault simulator (`services/payment_service.py`), test incident descriptions, and rule matchers (`_observe_evidence_rules`) shared exact vocabulary (`"DB pool exhausted"`, `"ConfigurationError"`, `"GatewayTimeout"`, exact metric thresholds). Once documented in [`eval/audit.md`](eval/audit.md), those circular suites were discarded for claims and replaced with independently written prompts and multi-style telemetry under `eval/telemetry/`.
 
-### Hardened Robustness Benchmark (36 Cases Across 6 Categories)
+### 2. Three-Way Dev Ablation (`eval/dev_set.json`, `n = 30`)
 
-The benchmark was expanded to 36 structured test cases across 6 realistic failure modalities, partitioned into an 18-case development suite and an 18-case frozen holdout suite tagged `holdout-v1`:
+From [`eval/results/metrics_dev.json`](eval/results/metrics_dev.json) and [`eval/results/ablation_dev.json`](eval/results/ablation_dev.json):
 
-1. `clear_diagnosis` (6 cases): Definitive fault telemetry.
-2. `insufficient_evidence` (6 cases): Vague alert, normal telemetry.
-3. `noisy_evidence` (6 cases): Background warnings alongside real faults.
-4. `conflicting_evidence` (6 cases): Alert text contradicts telemetry.
-5. `red_herring` (6 cases): Cosmetic error without service impact.
-6. `missing_diagnostic_source` (6 cases): Tool downtime / missing data.
+| Configuration | Retrieval | Evidence Matching | Dev Accuracy | Classification Macro-F1 | False Confidence (`unresolved`) |
+|---|---|---|---:|---:|---:|
+| **Config A (`rules_last10`)** | Last 10 `ERROR`/`WARNING` lines | Hardcoded rules | `10/30` (`33.3%`) | `0.2333` | `1/6` (`16.7%`, small sample) |
+| **Config B (`rules_full_retrieval`)** | Full normalized index | Hardcoded rules | `10/30` (`33.3%`) | `0.2333` | `1/6` (`16.7%`, small sample) |
+| **Config C (`llm`)** | Full normalized index | Structured LLM judgment | **`24/30` (`80.0%`)** | **`0.7970`** | **`0/6`** *(none on unresolved)* |
 
-### Measured Benchmark Results
+Even though Config B retrieved strictly more raw log lines than Config A in `29/30` (`96.7%`) dev scenarios ([`eval/results/retrieval_counts.json`](eval/results/retrieval_counts.json)), retrieval alone (Config B) did not improve on rules alone (Config A), isolating the structured LLM judgment step as the source of the accuracy gain.
 
-| Metric | Formal Definition | Development Suite (18 Cases) | Frozen Holdout (`holdout-v1`, 18 Cases) |
-|---|---|---|---|
-| **Root-Cause Accuracy (RCA)** | $\frac{\text{Correct Definite Diagnoses}}{\text{Total Diagnostic Cases}}$ | **6 / 6 (100.0%)** | **6 / 6 (100.0%)** |
-| **Correct Abstention Rate (CAR)** | $\frac{\text{Safe Abstentions}}{\text{Total Non-Diagnostic Cases}}$ | **12 / 12 (100.0%)** | **12 / 12 (100.0%)** |
-| **False-Confidence Rate (FCR)** | $\frac{\text{Hallucinated Diagnoses on Ambiguous Cases}}{\text{Total Non-Diagnostic Cases}}$ | **0 / 12 (0.0%)** | **0 / 12 (0.0%)** |
-| **Citation Validity (CVR L1)** | $\frac{\text{Verified Grounded Citations}}{\text{Total Citations Generated}}$ | **50 / 50 (100.0%)** | **48 / 48 (100.0%)** |
-| **Investigation Efficiency (IE)** | $\text{Mean diagnostic loop count per incident}$ | **2.44 loops** | **2.39 loops** |
-| **Measured Engine Latency** | $\text{Mean graph traversal latency (local)}$ | **~1.4 ms** | **~1.5 ms** |
+### 3. Holdout Integrity
 
-> **Evaluation Scope Note**: The 18 development and 18 holdout cases are synthetic test cases generated across 6 structured failure templates with varied parameterizations and descriptions. Historical development progressions prior to the baseline commit cannot be reconstructed from repository records alone. The ~1.4 ms latency measures the local execution of the deterministic investigation engine, not external LLM API roundtrips.
+An audit in [`eval/holdout_audit.md`](eval/holdout_audit.md) found that the original `15`-scenario holdout (`eval/holdout_set.json`, `14/15` = `93.3%`, Wilson 95% CI `70.2%–98.8%`, small sample) shared exact telemetry SHA-256 content hashes with `eval/dev_set.json` across `279/450` (`62.0%`) pairs affecting `15/15` holdout scenarios ([`eval/results/leakage_check.json`](eval/results/leakage_check.json)), and `scn_hold_01` was read during post-run failure inspection. It is marked **`CONTAMINATED`** and excluded from headline claims.
+
+To replace it, a fresh, independently generated `30`-case holdout (`eval/holdout_v2.json`, `6` scenarios per class across `3` new handwritten log styles) was constructed, leakage-checked at **`0/1,350` (`0.0%`)** flagged pairs against both dev and the original holdout ([`eval/results/leakage_check_holdout_v2.json`](eval/results/leakage_check_holdout_v2.json)), frozen (`code_and_data_freeze_sha256=675428a6a96c63e155c2a4174278dffc9b007a581b3f1f20ff32169876007b1d`), and executed once (`CLEAN`).
+
+### 4. Headline `holdout_v2` Results (`n = 30`, Config C, `CLEAN`)
+
+From [`eval/results/holdout_v2_final.json`](eval/results/holdout_v2_final.json):
+
+- **Root-Cause Accuracy:** **`25/30` (`83.3%`)** (Wilson 95% CI **`66.4%–92.7%`**, `[0.6644, 0.9266]`; Classification Macro-F1 **`0.8381`**).
+- **False Confidence (Overall):** **`0/30` (`0.0%`)** resolved to a wrong hypothesis.
+- **False Confidence (`unresolved`):** **`0/6`** *(small sample; zero unresolved cases misclassified as faults)*.
+- **Correct Abstention (`actual = unresolved`):** **`6/6`** *(all unresolved scenarios safely abstained; small sample)*.
+- **Incorrect Abstention (`actual != unresolved`):** **`5/24` (`20.8%`, small sample)** — all `5` misses (`holdout2_03`, `holdout2_14`, `holdout2_19`, `holdout2_20`, `holdout2_24`) abstained conservatively as `unresolved`.
+
+### 5. Evidence Quality (Reported Separately From Label Accuracy)
+
+From [`eval/results/evidence_metrics.json`](eval/results/evidence_metrics.json) and [`eval/results/holdout_v2_final.json`](eval/results/holdout_v2_final.json):
+
+- **`holdout_v2` (`Config C`, unique `evidence_id`s):** Micro Precision **`85/101` (`84.2%`)**, Micro Recall **`85/120` (`70.8%`)**, Micro Evidence F1 **`0.7692`** (per-scenario macro mean F1 **`0.6102`**). *(Automated snippet matcher inside `metrics.py`: Precision `87/103` [`84.5%`], Recall `87/125` [`69.6%`].)*
+- **Dev (`Config C`, unique `evidence_id`s):** Micro Precision **`87/104` (`83.7%`)**, Micro Recall **`87/126` (`69.0%`)**, Micro Evidence F1 **`0.7565`** (per-scenario macro mean F1 **`0.6367`**). *(Automated snippet matcher in `metrics_dev.json`: Recall `92/126` [`73.0%`].)*
+- **Structural Citation Validity (ID, path, line bounds, verbatim snippet only):** **`104/104`** on `holdout_v2` and **`110/110`** on dev Config C (all cited items resolved verbatim to telemetry files).
+
+Evidence precision and recall measure a weaker property than final-label accuracy: in practice, the system frequently identifies the right root cause while citing only part of the expected supporting signals.
+
+### 6. Manual Semantic Review (`eval/results/manual_review.json`)
+
+Across `15` randomly sampled Config C LLM judgments from the dev run (`eval/manual_review.csv`), **`10/15` (`66.7%`, small sample)** agreed with human manual reading (`5/15` [`33.3%`, small sample] disagreements stemmed from over-crediting generic `error_rate` spikes or transient/moderate latencies). Semantic agreement measures reasoning quality and is strictly distinct from both final-label accuracy and structural citation validity; `holdout_v2` was left manually unreviewed to preserve blindness.
+
+### 7. Cost, Latency, and Fallbacks
+
+From [`eval/results/cost_latency.json`](eval/results/cost_latency.json), [`eval/results/metrics_dev.json`](eval/results/metrics_dev.json), and [`eval/results/holdout_v2_final.json`](eval/results/holdout_v2_final.json):
+
+| Run Set | Mean Latency | P50 / P95 Latency | Avg LLM Calls | Avg Blended Cost / Run | Fallbacks / Models Observed |
+|---|---:|---:|---:|---:|---|
+| **Dev Config A (`n = 30`)** | `10.73s` | `11.96s` / `16.86s` | `2.00` (`60/30`) | `$0.000724` | Rule-based Node 4 (`0/30` rule fallbacks from LLM failures) |
+| **Dev Config B (`n = 30`)** | `11.41s` | `11.76s` / `16.13s` | `2.00` (`60/30`) | `$0.000686` | Rule-based Node 4 (`0/30` rule fallbacks from LLM failures) |
+| **Dev Config C (`n = 30`)** | `38.97s` | `12.03s` / `214.57s` | `4.47` (`134/30`) | `$0.000962` | `5/30` (`16.7%`) hit `rules_fallback`; `5/30` (`16.7%`) traces fell back to `gemini-2.5-flash` |
+| **`holdout_v2` Config C (`n = 30`)** | `20.88s` | `17.69s` / `55.01s` | `6.40` (`192/30`) | `$0.000661` | `0/30` terminal `rules_fallback`; `30/30` (all scenarios) used `gemini-2.5-flash`, `5/30` (`16.7%`) also observed `openai/gpt-oss-20b` |
+
+### 8. Reproducing These Results
+
+Every number above can be verified directly from the saved JSON files via [`eval/conclusions.py`](eval/conclusions.py) (`eval/results/final_summary.txt`) and cross-checked against [`eval/REPORT.md`](eval/REPORT.md) with [`eval/check_report_numbers.py`](eval/check_report_numbers.py):
+
+```bash
+python eval/conclusions.py
+```
 
 ---
 
 ## System Limitations
 
-To maintain engineering transparency, the platform operates under the following explicit constraints:
-
-1. **Synthetic Evaluation Dataset**: Benchmarks use synthetic incidents and simulated telemetry generated from controlled fault models. Performance on unstructured production incident firehoses may vary.
-2. **Closed Hypothesis Set**: The system diagnoses faults matching four modeled failure hypotheses (`db_pool_exhaustion`, `bad_deployment`, `memory_leak`, `downstream_timeout`). Incidents outside this hypothesis set will trigger abstention (`insufficient_evidence`).
-3. **Static Tool Scheduling**: Tools are scheduled by loop iteration (Loop 1: logs/metrics, Loop 2: deployments/code, Loop 3: vector memory) rather than dynamically selected by an LLM based on interim evidence.
-4. **Heuristic Sufficiency Metric**: The evidence sufficiency score is a transparent ratio designed for threshold-based gating, not a statistically calibrated probability distribution.
-5. **Drift Detection vs. Security**: Snippet hashing detects accidental code drift across commits; it does not provide cryptographic tamper protection against intentional tampering on the host filesystem.
-6. **Deterministic Core with LLM Boundary**: The investigation core is primarily deterministic, with the LLM operating at the input/output edges. The LLM parsing and report-generation stages are not yet independently evaluated.
+1. **Evidence recall (`85/120` = `70.8%` micro on `holdout_v2`; `87/126` = `69.0%` on dev):** Evidence recall is the weakest measured property; the system often reaches the right hypothesis while under-citing expected telemetry items.
+2. **Unfixed empty-judgment caching defect:** In [`agent/judgment.py`](agent/judgment.py), `_JUDGMENT_CACHE` caches structured LLM responses even when `items=[]` (`git log` commit `8592cec` and timestamp history confirm this was not fixed before any reported dev, original holdout, or `holdout_v2` run), contributing to misses such as `scn_dev_03` and `holdout2_03`.
+3. **Mixed-method dev Config C run (`5/30` rules fallbacks):** `5/30` (`16.7%`) dev Config C runs fell back to legacy rule matching under provider rate limits (`eval/results/ablation_dev.json`), making `24/30` (`80.0%`) a mixed LLM + rules result rather than pure LLM performance.
+4. **Multi-provider `holdout_v2` execution:** Due to Groq daily token-limit (`200k` TPD) exhaustion mid-run, `holdout_v2` was not a single-model test: `gemini-2.5-flash` ran on all `30/30` scenarios while `openai/gpt-oss-20b` ran on `5/30` (`16.7%`) scenarios (`eval/results/holdout_v2_final.json`).
+5. **Semantic reasoning quality (`10/15` dev sample agreement):** Even when cited items structurally exist (`104/104` on `holdout_v2`), dev manual review found `5/15` (`33.3%`, small sample) reasoning disagreements.
+6. **Simulated, hand-written telemetry and small per-class samples:** All scenarios (`30` dev, `30` `holdout_v2`) use simulated files (`eval/telemetry/`) with `6` cases per fault class (`holdout_v2` Wilson 95% CI `66.4%–92.7%`).
+7. **Operational log wiping instead of scoped reads:** In [`api.py`](api.py), `setup_telemetry_for_request()` truncates `data/logs/payment_service.log` before each request rather than scoping reads via `read_logs_in_window()` by incident ID and timestamp. This works for sequential single-user runs and isolated `eval/` folders, but concurrent live API requests are unsafe.
+8. **Closed 4-hypothesis scope & static tool loop:** Only `db_pool_exhaustion`, `bad_deployment`, `memory_leak`, and `downstream_timeout` are modeled, and tools run on a fixed per-iteration schedule rather than dynamic agentic selection.
+9. **Heuristic threshold gating:** $S \ge 0.75$ checks uncontradicted support counts rather than a statistically calibrated probability distribution.
 
 ---
 
 ## Technical Interview FAQ & System Defenses
 
-### 1. "Why use a deterministic heuristic formula instead of an LLM judge for confidence?"
-> **Answer**: LLM confidence scores are uncalibrated and non-deterministic; identical prompts can yield 0.85 on one run and 0.65 on the next. In an SRE decision-support system, an engineer needs to know *why* an incident crossed the threshold. Our formula $S / (S + C + 1)$ is transparent: $S \ge 0.75$ means exactly three uncontradicted supporting citations. Contradictions explicitly penalize the score through both the denominator and a $0.7\times$ multiplier.
+### 1. "Why use a deterministic sufficiency formula instead of an LLM probability?"
+> **Answer**: Raw LLM probabilities fluctuate across runs and prompts. Using $S / (S + C + 1)$ (`agent/confidence.py`) makes threshold routing transparent and auditable: crossing $0.75$ requires at least three uncontradicted supporting citations, and contradictions reduce $S$ via both denominator dilution and a $0.7\times$ multiplier.
 
-### 2. "What prevents multiple identical log error lines from inflating confidence to 95%?"
-> **Answer**: Reaching the 0.75 sufficiency threshold requires $\ge 3$ uncontradicted supporting evidence items ($3 / (3 + 0 + 1) = 0.75$). While evidence records can be clustered into distinct observability modalities (`logs`, `metrics`, `deployments`, `codebase`) using `CitationRecord.group_by_source_type`, source diversity is not enforced as an algorithmic constraint in the formula. Deduplication prevents identical snippet ingestion, but multiple distinct log lines could contribute supporting evidence.
+### 2. "What prevents multiple identical log error lines from inflating confidence?"
+> **Answer**: Before judging, `agent/judgment.py` normalizes UUIDs/hex IDs/digits and deduplicates identical log patterns in `group_into_templates()`, and `build_citations()` drops duplicate `(evidence_id, hypothesis_id)` pairs. Multiple distinct templates (`L1`, `L2`) or metric anomalies (`M1`–`M3`) are required to accumulate support.
 
-### 3. "How do you protect against citation drift when code changes?"
-> **Answer**: Static line references (e.g. `file.py:L66`) rot when lines are added or removed. `agent/citation.py` generates a 16-character SHA-256 hash of the normalized snippet at citation time. When verified, the validator checks both line bounds and snippet hash consistency, raising a `drift detected` failure if the code has changed.
+### 3. "How do you detect citation drift when source code changes?"
+> **Answer**: `agent/citation.py` stores a 16-character SHA-256 `snippet_hash` alongside file paths and line bounds. On re-validation, mismatches raise an explicit drift detection failure.
 
-### 4. "Where does the LLM actually fit into this architecture?"
-> **Answer**: The investigation core is primarily deterministic, with the LLM operating at the input/output edges (parsing unstructured alerts in Node 1 and generating natural-language incident summaries in Node 6). Diagnostic tool execution, evidence classification, contradiction detection, and graph routing are kept strictly deterministic to prevent hallucinations and uncalibrated routing. For detailed architectural design records and trade-offs, see [DECISIONS.md](DECISIONS.md).
+### 4. "Where does the LLM fit into this architecture, and what changed after the initial audit?"
+> **Answer**: LLMs now operate at three bounded stages: `understand_incident` (Node 1 alert parsing), `judge_evidence` (Node 4 single-call structured stance classification over indexed telemetry wrapped in `<evidence>` tags, replacing broken keyword rules while preserving `_observe_evidence_rules` as an exception fallback), and `generate_report` (Node 6 narrative summary). Confidence math (`agent/confidence.py`), structural citation checks (`agent/citation.py`), and graph transitions remain strictly deterministic.
 
 ---
 
 ## Database Schema & Local Fallback
 
-Postgres (Supabase) + `pgvector`, implemented in [`database/connection.py`](database/connection.py) and [`database/repository.py`](database/repository.py). **Automatically falls back to local in-memory storage** when Supabase credentials are not present in `.env`.
+Postgres (Supabase) + `pgvector`, implemented in [`database/connection.py`](database/connection.py) and [`database/repository.py`](database/repository.py). **Automatically falls back to local in-memory storage** when Supabase credentials are not configured in `.env`.
 
 ```sql
 -- Incident Execution State Store
@@ -287,18 +317,21 @@ cp .env.example .env
 ### 2. Run Pure Unit Test Suite
 
 ```bash
-# Runs all 29 unit tests (confidence boundaries, state transitions, citation validators, tracers)
+# Runs all 55 unit tests (evidence judgment, confidence bounds, routing, citations, observability, holdout checks)
 python -m unittest discover tests
 ```
 
-### 3. Run Robustness Benchmarks
+### 3. Run Evaluations
 
 ```bash
-# Run Development Benchmark (18 cases)
-python eval/run_benchmark.py --suite dev
+# Run the three-way dev ablation (Config A / B / C)
+python eval/run_ablation.py
 
-# Run Frozen Holdout Benchmark (18 cases)
-python eval/run_benchmark.py --suite holdout
+# Run the frozen, leakage-checked holdout (run once; will refuse to overwrite existing results)
+python eval/run_holdout_v2.py
+
+# Regenerate the summary of all saved results
+python eval/conclusions.py
 ```
 
 ### 4. Start Local Development Server
