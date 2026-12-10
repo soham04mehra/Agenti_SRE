@@ -1,0 +1,6 @@
+{
+  "has_bad_deployment": false,
+  "version": "rel-2026.12.01",
+  "changes": "Routine dependency patch bump with no runtime config edits",
+  "config_diff": {}
+}

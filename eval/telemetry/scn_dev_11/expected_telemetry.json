@@ -1,0 +1,17 @@
+{
+  "scenario_id": "scn_dev_11",
+  "expected_evidence": [
+    "Outbound HTTPS settlement call to partner clearinghouse stalled past 28100ms with no response header before client cancellation.",
+    "External bank authorization socket hung beyond the 25000ms SLA.",
+    "error_rate=0.76",
+    "latency_ms=28600.0",
+    "dependency_latency_ms=28400.0"
+  ],
+  "expected_evidence_ids": [
+    "L1",
+    "L2",
+    "M1",
+    "M2",
+    "M3"
+  ]
+}

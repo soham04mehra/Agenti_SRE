@@ -1,0 +1,6 @@
+{"timestamp": "2026-12-10T12:00:00Z", "service": "payment_service", "level": "INFO", "message": "GET /healthz status=200 duration_ms=2"}
+{"timestamp": "2026-12-10T12:00:15Z", "service": "payment_service", "level": "ERROR", "message": "Card verification step kept spinning while waiting on the bank partner until the user attempt aborted."}
+{"timestamp": "2026-12-10T12:00:30Z", "service": "payment_service", "level": "WARNING", "message": "External clearing vendor stayed silent for almost half a minute on authorization requests."}
+{"timestamp": "2026-12-10T12:00:45Z", "service": "payment_service", "level": "INFO", "message": "Scheduled FX rate table sync finished in 11ms"}
+{"timestamp": "2026-12-10T12:01:00Z", "service": "payment_service", "level": "WARNING", "message": "Promo banner cache miss for key=hero_winter; serving static copy"}
+{"timestamp": "2026-12-10T12:01:15Z", "service": "payment_service", "level": "INFO", "message": "Background session cleanup evicted 4 expired guest tokens"}

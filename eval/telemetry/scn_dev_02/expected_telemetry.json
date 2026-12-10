@@ -1,0 +1,17 @@
+{
+  "scenario_id": "scn_dev_02",
+  "expected_evidence": [
+    "Worker process checkout-worker-04 failed to borrow a PostgreSQL handle within the 4500ms budget because all 10 pooled sockets are occupied.",
+    "Relational datastore connection queue backed up with 19 waiting payment writes.",
+    "error_rate=0.84",
+    "latency_ms=4350.0",
+    "db_connections_active=10"
+  ],
+  "expected_evidence_ids": [
+    "L1",
+    "L2",
+    "M1",
+    "M2",
+    "M3"
+  ]
+}

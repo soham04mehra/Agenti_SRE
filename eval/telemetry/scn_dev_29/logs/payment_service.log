@@ -1,0 +1,4 @@
+{"timestamp": "2026-12-10T12:00:00Z", "service": "payment_service", "level": "INFO", "message": "GET /healthz status=200 duration_ms=2"}
+{"timestamp": "2026-12-10T12:00:15Z", "service": "payment_service", "level": "ERROR", "message": "pg_pool: active=10/10 wait_q=19 err=ECONNWAIT elapsed=4400ms"}
+{"timestamp": "2026-12-10T12:00:30Z", "service": "payment_service", "level": "ERROR", "message": "egress_rpc: peer=acquirer-eu rtt=28400ms state=ABORT_READ"}
+{"timestamp": "2026-12-10T12:00:45Z", "service": "payment_service", "level": "INFO", "message": "Scheduled FX rate table sync finished in 11ms"}

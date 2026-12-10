@@ -1,0 +1,17 @@
+{
+  "scenario_id": "scn_hold_04",
+  "expected_evidence": [
+    "Card verification step kept spinning while waiting on the bank partner until the user attempt aborted.",
+    "External clearing vendor stayed silent for almost half a minute on authorization requests.",
+    "error_rate=0.76",
+    "latency_ms=28600.0",
+    "dependency_latency_ms=28400.0"
+  ],
+  "expected_evidence_ids": [
+    "L1",
+    "L2",
+    "M1",
+    "M2",
+    "M3"
+  ]
+}

@@ -1,0 +1,9 @@
+{
+  "scenario_id": "scn_dev_26",
+  "expected_evidence": [
+    "Unhandled HTTP 500 returned to client on POST /pay without detail"
+  ],
+  "expected_evidence_ids": [
+    "L1"
+  ]
+}

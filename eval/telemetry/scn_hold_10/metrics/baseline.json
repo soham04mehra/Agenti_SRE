@@ -1,0 +1,7 @@
+{
+  "error_rate": {"mean": 0.0, "std": 0.01},
+  "latency_ms": {"mean": 45.0, "std": 10.0},
+  "db_connections_active": {"mean": 3.0, "std": 1.0},
+  "memory_usage_mb": {"mean": 256.0, "std": 30.0},
+  "dependency_latency_ms": {"mean": 20.0, "std": 5.0}
+}

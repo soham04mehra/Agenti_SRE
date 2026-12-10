@@ -1,0 +1,17 @@
+{
+  "scenario_id": "scn_hold_07",
+  "expected_evidence": [
+    "Application container kept eating more RAM every ten minutes and stopped freeing old session buffers.",
+    "Payment worker grew sluggish as process memory climbed close to the container ceiling.",
+    "error_rate=0.08",
+    "latency_ms=910.0",
+    "memory_usage_mb=1935.0"
+  ],
+  "expected_evidence_ids": [
+    "L1",
+    "L2",
+    "M1",
+    "M2",
+    "M3"
+  ]
+}

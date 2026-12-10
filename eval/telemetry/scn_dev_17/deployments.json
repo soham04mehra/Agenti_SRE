@@ -1,0 +1,9 @@
+{
+  "has_bad_deployment": true,
+  "version": "rel-2026.12.03",
+  "changes": "Adjusted structured JSON log formatting and metrics flush interval",
+  "config_diff": {
+    "LOG_FORMAT_VER": "2",
+    "METRICS_FLUSH_SEC": 15
+  }
+}

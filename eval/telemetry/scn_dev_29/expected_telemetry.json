@@ -1,0 +1,11 @@
+{
+  "scenario_id": "scn_dev_29",
+  "expected_evidence": [
+    "pg_pool: active=10/10 wait_q=19 err=ECONNWAIT elapsed=4400ms",
+    "egress_rpc: peer=acquirer-eu rtt=28400ms state=ABORT_READ"
+  ],
+  "expected_evidence_ids": [
+    "L1",
+    "L2"
+  ]
+}

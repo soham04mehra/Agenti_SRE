@@ -1,0 +1,17 @@
+{
+  "scenario_id": "scn_dev_13",
+  "expected_evidence": [
+    "proc_mem: rss=1935MiB limit=2048MiB pause_ms=410 reclaim=0B",
+    "alloc_guard: worker heap headroom below 6% after sustained traffic",
+    "error_rate=0.08",
+    "latency_ms=910.0",
+    "memory_usage_mb=1935.0"
+  ],
+  "expected_evidence_ids": [
+    "L1",
+    "L2",
+    "M1",
+    "M2",
+    "M3"
+  ]
+}

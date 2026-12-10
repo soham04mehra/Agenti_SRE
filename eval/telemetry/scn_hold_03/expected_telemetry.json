@@ -1,0 +1,17 @@
+{
+  "scenario_id": "scn_hold_03",
+  "expected_evidence": [
+    "Checkout handler gave up after waiting too long for the shared ledger store to hand back a free slot.",
+    "Payment worker paused because every open storage slot was already busy.",
+    "error_rate=0.84",
+    "latency_ms=4350.0",
+    "db_connections_active=10"
+  ],
+  "expected_evidence_ids": [
+    "L1",
+    "L2",
+    "M1",
+    "M2",
+    "M3"
+  ]
+}

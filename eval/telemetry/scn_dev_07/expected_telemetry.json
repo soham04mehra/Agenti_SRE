@@ -1,0 +1,17 @@
+{
+  "scenario_id": "scn_dev_07",
+  "expected_evidence": [
+    "egress_rpc: peer=acquirer-eu rtt=28400ms state=ABORT_READ",
+    "bank_tls: outbound socket stalled awaiting response bytes",
+    "error_rate=0.76",
+    "latency_ms=28600.0",
+    "dependency_latency_ms=28400.0"
+  ],
+  "expected_evidence_ids": [
+    "L1",
+    "L2",
+    "M1",
+    "M2",
+    "M3"
+  ]
+}

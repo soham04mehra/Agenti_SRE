@@ -1,0 +1,17 @@
+{
+  "scenario_id": "scn_dev_24",
+  "expected_evidence": [
+    "Right after the afternoon update shipped, every payment attempt bounced immediately with a bad destination address.",
+    "New release pushed a broken target setting so checkout rejects every card dispatch at once.",
+    "error_rate=0.98",
+    "latency_ms=130.0",
+    "PAY_GW_ENDPOINT=http://bad-gw.internal:8443"
+  ],
+  "expected_evidence_ids": [
+    "L1",
+    "L2",
+    "M1",
+    "M2",
+    "D1"
+  ]
+}

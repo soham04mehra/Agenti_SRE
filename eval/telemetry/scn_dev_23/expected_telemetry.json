@@ -1,0 +1,17 @@
+{
+  "scenario_id": "scn_dev_23",
+  "expected_evidence": [
+    "Release rel-2026.12.04 changed service routing config to an unresolvable host address, causing immediate request failures.",
+    "Post-deploy synthetic check failed DNS resolution for updated payment processor endpoint.",
+    "error_rate=0.98",
+    "latency_ms=130.0",
+    "PAY_GW_ENDPOINT=http://bad-gw.internal:8443"
+  ],
+  "expected_evidence_ids": [
+    "L1",
+    "L2",
+    "M1",
+    "M2",
+    "D1"
+  ]
+}

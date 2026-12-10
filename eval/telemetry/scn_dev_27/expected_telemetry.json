@@ -1,0 +1,9 @@
+{
+  "scenario_id": "scn_dev_27",
+  "expected_evidence": [
+    "Brief latency bump to 620ms cleared after single retry; p95 back to 46ms"
+  ],
+  "expected_evidence_ids": [
+    "L1"
+  ]
+}

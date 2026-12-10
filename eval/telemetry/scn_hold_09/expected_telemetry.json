@@ -1,0 +1,17 @@
+{
+  "scenario_id": "scn_hold_09",
+  "expected_evidence": [
+    "Periodic runtime snapshot shows retained request cache objects grew to 1920MB out of 2048MB container limit without shrinking.",
+    "Worker pod hit stop-the-world collection stalls while memory consumption stayed pinned near 94%.",
+    "error_rate=0.08",
+    "latency_ms=910.0",
+    "memory_usage_mb=1935.0"
+  ],
+  "expected_evidence_ids": [
+    "L1",
+    "L2",
+    "M1",
+    "M2",
+    "M3"
+  ]
+}

@@ -1,0 +1,17 @@
+{
+  "scenario_id": "scn_dev_01",
+  "expected_evidence": [
+    "pg_pool: active=10/10 wait_q=23 err=ECONNWAIT elapsed=4600ms",
+    "sql_broker: checkout-worker-02 blocked acquiring backend slot",
+    "error_rate=0.84",
+    "latency_ms=4350.0",
+    "db_connections_active=10"
+  ],
+  "expected_evidence_ids": [
+    "L1",
+    "L2",
+    "M1",
+    "M2",
+    "M3"
+  ]
+}
