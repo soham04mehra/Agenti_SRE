@@ -1,0 +1,13 @@
+2026-12-10T12:51:05+05:30 [GENERATE] Created eval/dev_set.json (30), eval/holdout_set.json (15), eval/dataset_manifest.json (sha256=548bb2d1eaa37a9c8ac7d05f80f15cf5e60d3342ce160578e1fec819e4b28209)
+2026-12-10T17:43:52+05:30 [RUN_1] Executed eval/run_eval.py --suite holdout against eval/holdout_set.json once -> eval/results/holdout_final.json (14/15 = 93.33%)
+2026-12-10T17:43:53+05:30 [VIEW] Inspected scn_hold_01 failure record from eval/results/holdout_final.json; logged finding in eval/REPORT.md
+2026-12-10T18:15:54+05:30 [META] Added expected_evidence_ids to eval/telemetry/*/expected_telemetry.json for evidence scoring (raw logs/metrics/deployments unchanged)
+2026-12-10T19:14:00+05:30 [LEAKAGE_CHECK] Ran eval/check_leakage.py dev vs holdout_set -> 279 flagged pairs, 15/15 holdout scenarios sharing telemetry SHA-256 hashes (eval/results/leakage_check.json)
+2026-12-10T19:15:00+05:30 [AUDIT_VERDICT] Created eval/holdout_audit.md marking original holdout_set.json CONTAMINATED due to 15/15 telemetry hash leakage
+2026-12-10T19:16:00+05:30 [GENERATE_V2] Created eval/holdout_v2.json (30 scenarios, holdout2_01..30) sha256=e3d234d480d2b964ab173d8facf27be2312bac4f456bec6fee2622ad6bf80e0f and updated eval/dataset_manifest.json
+2026-12-10T19:16:15+05:30 [LEAKAGE_V2] Ran eval/check_leakage.py (dev+holdout vs holdout_v2) -> 0/1350 flagged pairs (eval/results/leakage_check_holdout_v2.json) and 0 intra-split collisions
+2026-12-10T19:16:30+05:30 [DIFFICULTY] Ran eval/difficulty_profile.py across dev, holdout, holdout_v2 -> eval/results/difficulty_profile.json
+2026-12-10T19:17:30+05:30 [FREEZE] Verified 55/55 unit tests passing; locked code_and_data_freeze_sha256=675428a6a96c63e155c2a4174278dffc9b007a581b3f1f20ff32169876007b1d
+2026-12-10T19:31:05+05:30 [RUN_V2_DONE] Executed eval/run_holdout_v2.py once on frozen eval/holdout_v2.json -> eval/results/holdout_v2_final.json (25/30 = 83.33%, Wilson 95% CI [66.44%, 92.66%], rules_fallback=0, gemini_fallback=30/30)
+2026-12-10T19:32:00+05:30 [VERIFY_FREEZE] Verified post-run code_and_data_freeze_sha256=675428a6a96c63e155c2a4174278dffc9b007a581b3f1f20ff32169876007b1d unchanged
+2026-12-10T19:33:00+05:30 [REPORT] Updated eval/holdout_audit.md and added Holdout integrity section to eval/REPORT.md
