@@ -1,10 +1,199 @@
 # Agentic SRE
 
-<div align="center">
 
-<a href="https://agenti-sre.vercel.app">
-  <img src="https://readme-typing-svg.demolab.com?font=Space+Grotesk&weight=600&size=28&duration=2800&pause=900&color=6366F1&center=true&vCenter=true&width=700&height=65&lines=Investigate+before+you+conclude.;Evidence+over+assumptions.;An+AI+incident+investigator." alt="Agentic SRE animated introduction" />
-</a>
+<svg xmlns="http://www.w3.org/2000/svg"
+     width="1200" height="360"
+     viewBox="0 0 1200 360"
+     fill="none">
+
+  <defs>
+    <linearGradient id="background" x1="0" y1="0" x2="1" y2="1">
+      <stop stop-color="#091720"/>
+      <stop offset="1" stop-color="#142733"/>
+    </linearGradient>
+
+    <pattern id="grid" width="40" height="40"
+             patternUnits="userSpaceOnUse">
+      <path d="M40 0H0V40"
+            stroke="#91A6B1"
+            stroke-opacity=".07"/>
+    </pattern>
+
+    <filter id="glow" x="-200%" y="-200%"
+            width="400%" height="400%">
+      <feGaussianBlur stdDeviation="4" result="blur"/>
+      <feMerge>
+        <feMergeNode in="blur"/>
+        <feMergeNode in="SourceGraphic"/>
+      </feMerge>
+    </filter>
+
+    <filter id="ambient" x="-100%" y="-100%"
+            width="300%" height="300%">
+      <feGaussianBlur stdDeviation="24"/>
+    </filter>
+  </defs>
+
+  <!-- Background -->
+  <rect width="1200" height="360" rx="18"
+        fill="url(#background)"/>
+  <rect width="1200" height="360" rx="18"
+        fill="url(#grid)"/>
+
+  <ellipse cx="900" cy="180" rx="230" ry="130"
+           fill="#14B8A6" opacity=".07"
+           filter="url(#ambient)"/>
+
+  <!-- Hero typography -->
+  <text x="82" y="153"
+        fill="#E6F0F2"
+        font-family="Arial, Helvetica, sans-serif"
+        font-size="55"
+        font-weight="700"
+        letter-spacing="-2">
+    Agentic SRE
+  </text>
+
+  <text x="85" y="198"
+        fill="#91A6B1"
+        font-family="Arial, Helvetica, sans-serif"
+        font-size="21"
+        letter-spacing=".2">
+    Trace the failure. Find the cause.
+  </text>
+
+  <path d="M85 225H290"
+        stroke="#14B8A6"
+        stroke-width="2"
+        stroke-opacity=".6"/>
+
+  <!-- Signal routes -->
+  <g id="routes" stroke="#5EEAD4"
+     stroke-width="1.5"
+     stroke-opacity=".25"
+     stroke-linecap="round"
+     stroke-linejoin="round">
+
+    <path id="route1"
+          d="M610 90 H700 L765 145 H850 L925 90 H1090"/>
+
+    <path id="route2"
+          d="M610 180 H700 L765 180 H850 L925 180 H1090"/>
+
+    <path id="route3"
+          d="M610 270 H700 L765 215 H850 L925 270 H1090"/>
+
+    <path d="M765 145 V180"/>
+    <path d="M765 180 V215"/>
+    <path d="M850 145 V215"/>
+  </g>
+
+  <!-- Animated line highlights -->
+  <g stroke="#14B8A6"
+     stroke-width="2.5"
+     stroke-linecap="round"
+     filter="url(#glow)">
+
+    <path d="M610 90 H700 L765 145 H850 L925 90 H1090"
+          stroke-dasharray="22 300">
+      <animate attributeName="stroke-dashoffset"
+               from="322" to="0"
+               dur="4s"
+               repeatCount="indefinite"/>
+    </path>
+
+    <path d="M610 180 H700 L765 180 H850 L925 180 H1090"
+          stroke-dasharray="28 300">
+      <animate attributeName="stroke-dashoffset"
+               from="328" to="0"
+               dur="3.2s"
+               repeatCount="indefinite"/>
+    </path>
+
+    <path d="M610 270 H700 L765 215 H850 L925 270 H1090"
+          stroke-dasharray="22 300">
+      <animate attributeName="stroke-dashoffset"
+               from="322" to="0"
+               dur="4.5s"
+               repeatCount="indefinite"/>
+    </path>
+  </g>
+
+  <!-- Moving signal particles -->
+  <g fill="#5EEAD4" filter="url(#glow)">
+
+    <circle r="4">
+      <animateMotion dur="4s" repeatCount="indefinite"
+        path="M610 90 H700 L765 145 H850 L925 90 H1090"/>
+    </circle>
+
+    <circle r="4">
+      <animateMotion dur="3.2s" repeatCount="indefinite"
+        path="M610 180 H700 L765 180 H850 L925 180 H1090"/>
+    </circle>
+
+    <circle r="4">
+      <animateMotion dur="4.5s" repeatCount="indefinite"
+        path="M610 270 H700 L765 215 H850 L925 270 H1090"/>
+    </circle>
+  </g>
+
+  <!-- Nodes -->
+  <g fill="#142733"
+     stroke="#14B8A6"
+     stroke-width="2">
+
+    <circle cx="610" cy="90" r="5"/>
+    <circle cx="610" cy="180" r="5"/>
+    <circle cx="610" cy="270" r="5"/>
+
+    <circle cx="765" cy="145" r="6"/>
+    <circle cx="765" cy="180" r="6"/>
+    <circle cx="765" cy="215" r="6"/>
+
+    <circle cx="850" cy="145" r="5"/>
+    <circle cx="850" cy="215" r="5"/>
+
+    <circle cx="1090" cy="90" r="5"/>
+    <circle cx="1090" cy="270" r="5"/>
+  </g>
+
+  <!-- Central investigation point -->
+  <circle cx="850" cy="180" r="8"
+          fill="#14B8A6" opacity=".13">
+    <animate attributeName="r"
+             values="9;24;9"
+             dur="2.8s"
+             repeatCount="indefinite"/>
+    <animate attributeName="opacity"
+             values=".25;.02;.25"
+             dur="2.8s"
+             repeatCount="indefinite"/>
+  </circle>
+
+  <circle cx="850" cy="180" r="5"
+          fill="#5EEAD4"
+          filter="url(#glow)"/>
+
+  <!-- Final signal endpoint -->
+  <circle cx="1090" cy="180" r="5"
+          fill="#5EEAD4"
+          filter="url(#glow)"/>
+
+  <circle cx="1090" cy="180" r="8"
+          stroke="#5EEAD4"
+          stroke-opacity=".45">
+    <animate attributeName="r"
+             values="7;17;7"
+             dur="2.5s"
+             repeatCount="indefinite"/>
+    <animate attributeName="opacity"
+             values=".6;0;.6"
+             dur="2.5s"
+             repeatCount="indefinite"/>
+  </circle>
+
+</svg>
 
 ### Evidence-Grounded AI Incident Investigation
 
