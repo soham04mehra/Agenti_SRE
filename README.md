@@ -64,51 +64,7 @@ Agentic SRE explores this problem through a bounded, evidence-grounded investiga
 
 The investigation is orchestrated through a six-stage LangGraph workflow.
 
-```mermaid
-flowchart TD
-    A([" INCIDENT ALERT "])
-
-    subgraph INVESTIGATION["AGENTIC INVESTIGATION · LANGGRAPH"]
-        direction TB
-        B["01 · Understand Incident"]
-        C["02 · Plan Investigation"]
-        D["03 · Execute Diagnostic Tools"]
-        E["04 · Observe & Judge Evidence"]
-        F["05 · Evaluate Confidence"]
-
-        B --> C
-        C --> D
-        D --> E
-        E --> F
-
-        F -->|"More evidence needed"| C
-    end
-
-    subgraph OUTCOME["DECISION & REPORTING"]
-        direction TB
-        G["06 · Generate Report"]
-        H(["Diagnosis / Abstention"])
-        I["Evidence-Linked Findings"]
-
-        G --> H
-        H --> I
-    end
-
-    A --> B
-    F -->|"Resolved / Conflict / Insufficient"| G
-
-    style A fill:#312e81,color:#fff,stroke:#818cf8,stroke-width:2px
-    style B fill:#172554,color:#e0e7ff,stroke:#6366f1
-    style C fill:#172554,color:#e0e7ff,stroke:#6366f1
-    style D fill:#172554,color:#e0e7ff,stroke:#6366f1
-    style E fill:#172554,color:#e0e7ff,stroke:#6366f1
-    style F fill:#312e81,color:#fff,stroke:#818cf8,stroke-width:2px
-    style G fill:#164e63,color:#cffafe,stroke:#06b6d4
-    style H fill:#164e63,color:#cffafe,stroke:#06b6d4
-    style I fill:#164e63,color:#cffafe,stroke:#06b6d4
-    style INVESTIGATION fill:#0f172a,stroke:#6366f1,color:#c7d2fe
-    style OUTCOME fill:#0c2430,stroke:#06b6d4,color:#cffafe
-```
+<img src="assets/workflow-architecture.svg" width="100%" alt="Agentic SRE — animated six-stage investigation architecture" />
 
 ### How the workflow operates
 
